@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the GKE database client and Apigee to OKE architecture overviews."""
+"""Build the GKE database client, Apigee to OKE, and Evaluation edge diagrams."""
 
 import argparse
 import importlib.util
@@ -130,9 +130,83 @@ def apigee_oke():
     return diagram
 
 
+def apigee_evaluation_edge():
+    title = "Apigee X Evaluation | Global HTTPS ingress through Private Service Connect"
+    diagram = Diagram(toolkit=TOOLKIT, title=title)
+    diagram.text(title, 32, 18, 1930, 46, size=26, bold=True)
+
+    client = diagram.box("API client", 32, 318, 136, 80, kind="thirdparty_component")
+    cloud = diagram.group("thirdparty", "Google Cloud", 267, 100, 1760, 480)
+    project = diagram.group("component", "", 24, 50, 1262, 403, parent=cloud)
+    edge = diagram.group("component", "", 24, 54, 820, 318, parent=project)
+    vpc = diagram.group("component", "", 882, 54, 352, 318, parent=project)
+    subnet = diagram.group("component", "", 24, 68, 304, 172, parent=vpc)
+    apigee = diagram.group("component", "", 1310, 50, 426, 403, parent=cloud)
+    runtime_region = diagram.group("component", "", 24, 54, 378, 318, parent=apigee)
+
+    diagram.text("Lab project", 24, 15, 380, 24, parent=project, size=17, bold=True)
+    diagram.text(
+        "Global external Application Load Balancer  /  EXTERNAL_MANAGED",
+        24, 15, 770, 26, parent=edge, size=16, bold=True,
+    )
+    diagram.text("Dedicated custom-mode VPC", 24, 15, 304, 26, parent=vpc, size=16, bold=True)
+    diagram.text(
+        "Subnet in the Apigee runtime region",
+        17, 10, 272, 22, parent=subnet, size=13, bold=True,
+    )
+    diagram.text(
+        "Apigee-managed producer", 24, 15, 370, 24, parent=apigee, size=17, bold=True,
+    )
+    diagram.text("Apigee runtime region", 24, 15, 330, 26, parent=runtime_region, size=16, bold=True)
+
+    forwarding_rule = diagram.box(
+        "Global public IPv4 address\nTCP 443 forwarding rule",
+        24, 114, 214, 80, parent=edge, kind="thirdparty_component",
+    )
+    proxy = diagram.box(
+        "Target HTTPS proxy\n+ URL map",
+        303, 114, 214, 80, parent=edge, kind="thirdparty_component",
+    )
+    backend = diagram.box(
+        "HTTPS backend service",
+        582, 114, 214, 80, parent=edge, kind="thirdparty_component",
+    )
+    certificate = diagram.box(
+        "Provided TLS certificate",
+        303, 235, 214, 60, parent=edge, kind="thirdparty_component",
+    )
+    neg = diagram.box(
+        "Regional Private Service Connect\nnetwork endpoint group",
+        30, 46, 244, 80, parent=subnet, kind="thirdparty_component",
+    )
+    attachment = diagram.box(
+        "Service attachment", 18, 114, 150, 80,
+        parent=runtime_region, kind="thirdparty_component",
+    )
+    runtime = diagram.box(
+        "Evaluation instance\nVPC peering disabled",
+        210, 114, 150, 80, parent=runtime_region, kind="thirdparty_component",
+    )
+
+    diagram.connect(
+        client, forwarding_rule, label="HTTPS", straight=True,
+        exit=(1, 0.5), entry=(0, 0.5), label_offset=(0, -14),
+    )
+    for source, destination in (
+        (forwarding_rule, proxy), (proxy, backend), (backend, neg),
+        (neg, attachment), (attachment, runtime),
+    ):
+        diagram.connect(source, destination, straight=True, exit=(1, 0.5), entry=(0, 0.5))
+    diagram.connect(
+        certificate, proxy, kind="dashed", straight=True, exit=(0.5, 0), entry=(0.5, 1),
+    )
+    return diagram
+
+
 BUILDERS = {
-    "data-platform/oracle-database-gcp-gke": database_gke,
-    "extensions/apigee-oke-api": apigee_oke,
+    "data-platform/oracle-database-gcp-gke/architecture/architecture.drawio": database_gke,
+    "extensions/apigee-oke-api/architecture/architecture.drawio": apigee_oke,
+    "extensions/apigee-oke-api/architecture/evaluation-edge.drawio": apigee_evaluation_edge,
 }
 
 
@@ -142,12 +216,12 @@ def main():
     parser.add_argument("--render", action="store_true", help="Export PNGs with draw.io Desktop")
     args = parser.parse_args()
 
-    for slug, build in BUILDERS.items():
+    for relative_path, build in BUILDERS.items():
         diagram = build()
         warnings = diagram.check()
         if warnings:
-            raise RuntimeError(f"{slug}: {warnings}")
-        path = args.output_dir / slug / "architecture/architecture.drawio"
+            raise RuntimeError(f"{relative_path}: {warnings}")
+        path = args.output_dir / relative_path
         path.parent.mkdir(parents=True, exist_ok=True)
         diagram.save(str(path))
         with path.open("a", encoding="utf-8") as stream:

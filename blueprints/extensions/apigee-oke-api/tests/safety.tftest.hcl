@@ -97,6 +97,7 @@ run "deploy_verified_ingress" {
       environment           = "test"
       edge_hostname         = "api.example.com"
       target_hostname       = "oke-api-origin.example.com"
+      target_base_path      = "/oke-lab"
       client_keystore_ref   = "oke-client-keystore"
       client_key_alias      = "oke-client"
       server_truststore_ref = "oke-server-truststore"
@@ -107,5 +108,10 @@ run "deploy_verified_ingress" {
   assert {
     condition     = length(google_apigee_api_deployment.proxy) == 1 && output.hello_url == "https://api.example.com/oke-api/hello"
     error_message = "An explicitly enabled and reviewed deployment must use the configured Apigee hostname and Hello World path."
+  }
+
+  assert {
+    condition     = strcontains(local.proxy_files["apiproxy/targets/oke.xml"], "<URL>https://oke-api-origin.example.com/oke-lab</URL>")
+    error_message = "The upstream prefix must be part of the origin URL independently of the client-facing route."
   }
 }

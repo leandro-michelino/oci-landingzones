@@ -8,6 +8,7 @@ apigee = {
   environment           = "dev"
   edge_hostname         = "api.example.com"
   target_hostname       = "oke-api-origin.example.com"
+  target_base_path      = ""
   client_keystore_ref   = "oke-client-keystore"
   client_key_alias      = "oke-client"
   server_truststore_ref = "oke-server-truststore"

@@ -5,6 +5,9 @@ This follow-up covers the OCI infrastructure for the
 at source commit `7656afd`. See the [lab runbook](multicloud/OKE-HELLO-API-LAB.md)
 and the earlier [repository integration review](REPOSITORY-DOCUMENTATION-REVIEW-20261229.md).
 
+The later [Evaluation and private OKE validation](APIGEE-OKE-EVALUATION-VALIDATION-20261229.md)
+records the successful workload and cross-cloud tests in a separate lab run.
+
 ## Scope and results
 
 | Check | Observed result |

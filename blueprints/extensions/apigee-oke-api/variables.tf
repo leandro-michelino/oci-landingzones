@@ -54,6 +54,7 @@ variable "apigee" {
     environment           = string
     edge_hostname         = string
     target_hostname       = string
+    target_base_path      = optional(string, "")
     client_keystore_ref   = string
     client_key_alias      = string
     server_truststore_ref = string
@@ -78,6 +79,13 @@ variable "apigee" {
       ]) && var.apigee.edge_hostname != var.apigee.target_hostname
     )
     error_message = "Supply distinct lowercase DNS hostnames for the Apigee edge and upstream. Omit schemes, ports and paths."
+  }
+
+  validation {
+    condition = var.apigee == null ? true : (
+      var.apigee.target_base_path == "" || can(regex("^/[a-z0-9-]+(/[a-z0-9-]+)*$", var.apigee.target_base_path))
+    )
+    error_message = "Leave the target base path empty or use slash-separated lowercase letters, digits and hyphens, such as /oke-lab."
   }
 
   validation {

@@ -10,7 +10,7 @@ locals {
       base_path = var.base_path
     })
     "apiproxy/targets/oke.xml" = templatefile("${path.module}/proxy/target-endpoint.xml.tftpl", {
-      target_hostname       = var.apigee.target_hostname
+      target_hostname       = "${var.apigee.target_hostname}${var.apigee.target_base_path}"
       client_keystore_ref   = var.apigee.client_keystore_ref
       client_key_alias      = var.apigee.client_key_alias
       server_truststore_ref = var.apigee.server_truststore_ref

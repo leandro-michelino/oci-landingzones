@@ -1,0 +1,6 @@
+project_id         = "replace-with-lab-project"
+name_prefix        = "apigee-eval-lab-example"
+runtime_region     = "us-central1"
+subnet_cidr        = "10.120.0.0/28"
+service_attachment = "projects/replace-with-producer-project/regions/us-central1/serviceAttachments/apigee-us-central1-example"
+ssl_certificate    = "https://www.googleapis.com/compute/v1/projects/replace-with-lab-project/global/sslCertificates/apigee-eval-lab-example-edge"

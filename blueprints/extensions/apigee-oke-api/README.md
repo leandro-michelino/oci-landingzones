@@ -60,6 +60,14 @@ infrastructure can incur charges. Verify the trial environment's ingress,
 origin routing, and certificate configuration before enabling a proxy
 deployment. See the [provisioning prerequisites](https://docs.cloud.google.com/apigee/docs/api-platform/get-started/prerequisites).
 
+For a disposable environment with approved networking costs, use the
+[Evaluation edge root](evaluation-edge/) to connect a non-peered Evaluation
+instance to a global external HTTPS load balancer through Private Service
+Connect. Follow the [Evaluation lab sequence](../../../docs/multicloud/OKE-HELLO-API-LAB.md#run-an-authorized-evaluation-test)
+for organization creation, testing, and cleanup. See the
+[December 29 Evaluation and OKE validation record](../../../docs/APIGEE-OKE-EVALUATION-VALIDATION-20261229.md)
+for the observed results.
+
 ## Inputs And Outputs
 
 | Input | Use |
@@ -68,6 +76,7 @@ deployment. See the [provisioning prerequisites](https://docs.cloud.google.com/a
 | `deploy_proxy` | Deploy the managed proxy revision after review. Requires `create_proxy`. |
 | `proxy_name`, `base_path` | Dedicated Apigee proxy name and edge route prefix. |
 | `apigee` | Existing organization, environment, edge/target hostnames and the references used for origin mTLS. |
+| `apigee.target_base_path` | Optional upstream route prefix, such as `/oke-lab` for an OCI API Gateway deployment. |
 | `apigee.ingress_verified` | Operator acknowledgment that runtime DNS, routing and origin authentication were reviewed. |
 
 `resource_ids` and `proxy_revision` describe managed Apigee resources.
@@ -100,9 +109,11 @@ and removes it from the request to OKE. Application authorization beyond the
 development API key, quotas, payload controls and production logging are
 separate operator decisions.
 
-The target URL consists of the HTTPS origin hostname. Apigee
+The target URL consists of the HTTPS origin hostname and optional upstream
+route prefix. Apigee
 [sends the path suffix](https://docs.cloud.google.com/apigee/docs/api-platform/fundamentals/understanding-handling-request-response-data#how-is-request-data-passed-to-the-backend-server),
-so a client call to `/oke-api/hello` reaches the origin at `/hello`.
+so a client call to `/oke-api/hello` reaches the origin at `/hello` by default,
+or at `/oke-lab/hello` when `apigee.target_base_path = "/oke-lab"`.
 
 Run the [sample API's local checks](sample-app/README.md) before deployment.
 After approval and deployment, check that an unauthenticated edge request is

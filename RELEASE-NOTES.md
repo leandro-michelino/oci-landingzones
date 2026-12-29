@@ -19,6 +19,12 @@
 - Added a local mTLS test for the Hello World API and an Apigee proxy XML check.
   The [lab runbook](docs/multicloud/OKE-HELLO-API-LAB.md) records the zero-GCP-cost
   test scope and the OCI Cloud Shell private-network option.
+- Added the optional [Apigee X Evaluation edge](blueprints/extensions/apigee-oke-api/evaluation-edge/)
+  Terraform root for a dedicated VPC, a regional Private Service Connect
+  endpoint group, and a global external HTTPS load balancer.
+- Verified the [Apigee Evaluation to OKE path](docs/APIGEE-OKE-EVALUATION-VALIDATION-20261229.md),
+  including the authorized Hello response, API key and client certificate
+  rejection checks, and infrastructure teardown in both clouds.
 - Updated changed-scope Terraform validation to check mocks for the providers
   declared by each root, including standalone Google Cloud roots.
 - Recorded [validation scope and limits](docs/REPOSITORY-DOCUMENTATION-REVIEW-20261229.md).

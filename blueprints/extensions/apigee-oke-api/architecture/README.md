@@ -23,6 +23,16 @@ Service through an existing mTLS-enabled origin ingress in OCI.
 
 [Editable draw.io source](architecture.drawio)
 
+## Evaluation Edge
+
+The [optional Evaluation edge root](../evaluation-edge/) connects a global
+external HTTPS load balancer to an Evaluation runtime through Private Service
+Connect. The Apigee-to-OKE path continues to use HTTPS with mTLS.
+
+![Global external HTTPS load balancer connected to the Apigee X Evaluation runtime through a regional PSC endpoint group](evaluation-edge.png)
+
+[Editable Evaluation edge diagram](evaluation-edge.drawio)
+
 ## Resource Detail And Coverage
 
 - [Google Cloud Terraform declarations](gcp-resources.png) and [editable page](gcp-resources.drawio)
