@@ -39,11 +39,12 @@ cd oci-landingzones/blueprints/core
 cp terraform.tfvars.example terraform.tfvars
 terraform init -backend=false
 terraform validate
-terraform plan
 ```
 
-That is the normal rhythm everywhere in the repo. Each deployable blueprint has
-the same basic shape, so once one folder makes sense, the rest feel familiar.
+This checks the configuration without initializing a remote backend. Before
+planning against OCI, replace the example identifiers, configure credentials,
+and initialize the backend you intend to use with `terraform init`. Review the
+[deployment guide](docs/DEPLOYMENT-GUIDE.md) for state and approval steps.
 
 If you are browsing first, open the [Blueprint Index](BLUEPRINTS.md). If you are
 ready to test the baseline, start with [Core Landing Zone](blueprints/core/).
@@ -59,6 +60,8 @@ ready to test the baseline, start with [Core Landing Zone](blueprints/core/).
 | DR pattern | [Full Stack DR](blueprints/disaster-recovery/fsdr/) |
 | Data platform foundations | [Autonomous DB](blueprints/data-platform/autonomous-database/), [PostgreSQL](blueprints/data-platform/postgresql/), [MySQL HeatWave](blueprints/data-platform/mysql-heatwave/), [OCI NoSQL](blueprints/data-platform/nosql/), [OCI + AWS MySQL HeatWave DR](blueprints/data-platform/oci-aws-mysql-heatwave-dr/) |
 | AI workloads | [GenAI Private](blueprints/ai/genai-private/), [GenAI Gateway](blueprints/ai/genai-gateway/), [AI Agents](blueprints/ai/agents/) |
+| GKE applications using Oracle Database@Google Cloud | [Private access and secret handoff](blueprints/data-platform/oracle-database-gcp-gke/) |
+| API management for an OKE workload | [Apigee X with an OKE Hello World API](blueprints/extensions/apigee-oke-api/) |
 | Patient data project | [Healthcare Platform](blueprints/industry/healthcare-platform/) |
 | Hospital/FHIR integration | [Hospital Integration and FHIR](blueprints/industry/healthcare-fhir-integration/) |
 | GCP and OCI counterparts | [Hybrid networking, DR, GKE, MySQL and AI](docs/multicloud/GCP-OCI-BLUEPRINTS.md) |
@@ -70,6 +73,7 @@ Full inventory:
 - [Blueprint Index](BLUEPRINTS.md)
 - [Deployment Pattern Catalog](docs/DEPLOYMENT-PATTERN-CATALOG.md)
 - [Architecture Index](docs/architecture/README.md)
+- [Terraform Module Catalog](modules/README.md)
 
 ## How The Repo Thinks
 
@@ -116,6 +120,8 @@ The goal is not to hide complexity. The goal is to put it in predictable places.
 | Kubernetes primary/standby infrastructure | [GKE + OKE Active Passive](blueprints/extensions/gke-oke-active-passive/) |
 | MySQL DR infrastructure | [OCI + GCP MySQL HeatWave DR](blueprints/data-platform/oci-gcp-mysql-heatwave-dr/) |
 | AI gateway infrastructure | [GCP + OCI AI Gateway](blueprints/ai/gcp-oci-ai-gateway/) |
+| GKE workload access to Oracle Database@Google Cloud | [Oracle Database@Google Cloud for GKE Applications](blueprints/data-platform/oracle-database-gcp-gke/) |
+| API key enforcement and mTLS to an OKE upstream | [Apigee X with an OKE Hello World API](blueprints/extensions/apigee-oke-api/) |
 
 See the [GCP + OCI guide](docs/multicloud/GCP-OCI-BLUEPRINTS.md) for enablement
 conditions, external connectivity and workload orchestration prerequisites.
@@ -150,8 +156,9 @@ blueprints/<family>/<deployment>/
     `-- destroy.yml
 ```
 
-The consistency is deliberate. It keeps review simple and makes sparse checkout
-usable when you only need one deployment pattern.
+Start with the main directory for the pattern. Where the README lists a
+separate Azure, AWS, or GCP companion deployment, follow that companion's guide
+for its template or Terraform root, credentials, and lifecycle.
 
 ## Pick By Family
 
@@ -177,6 +184,12 @@ usable when you only need one deployment pattern.
 The repo is wired to catch missing architecture files, stale blueprint indexes,
 bad Markdown links, mutable module refs, Terraform format or validation errors,
 scanner findings, and Ansible syntax drift.
+
+Run the local link and anchor check for documentation edits:
+
+```bash
+make links
+```
 
 Run checks for changed work:
 
@@ -211,4 +224,6 @@ Networking source review, corrections and local validation: [2026-11-03 review](
 
 Repository-wide source/transport review and local evidence: [2026-11-04 review](docs/REPOSITORY-REVIEW-20261104.md).
 
-Latest blueprint-by-blueprint update and validation evidence: [2026-12-29 review](docs/REPOSITORY-REVIEW-20261229.md).
+The [blueprint-by-blueprint update](docs/REPOSITORY-REVIEW-20261229.md) and the
+[repository documentation and integration review](docs/REPOSITORY-DOCUMENTATION-REVIEW-20261229.md)
+record their respective validation results.

@@ -26,6 +26,8 @@ base=importlib.util.module_from_spec(spec); spec.loader.exec_module(base)
 icon_spec=importlib.util.spec_from_file_location('cloud_icons',Path(__file__).with_name('cloud-icons.py'))
 cloud_icons=importlib.util.module_from_spec(icon_spec); icon_spec.loader.exec_module(cloud_icons)
 DEFAULTS=[
+ 'data-platform/oracle-database-gcp-gke',
+ 'extensions/apigee-oke-api',
  'networking/gcp-oci-hybrid-network-backbone',
  'disaster-recovery/gcp-oci-cross-cloud-dr',
  'extensions/gke-oke-active-passive',
@@ -289,6 +291,8 @@ def render_map(slug,cloud,entries,lookups,render,page_number=1):
 
 # Additional references, including collections with nested IDs and name/URL selectors.
 COLLECTION_REFERENCE_INPUTS = {
+ 'blueprints/data-platform/oracle-database-gcp-gke': {'gke_project_number', 'namespace', 'service_account_name', 'autonomous_database'},
+ 'blueprints/extensions/apigee-oke-api': {'apigee'},
  'blueprints/networking/gcp-oci-hybrid-network-backbone': {'circuits', 'vpn_tunnels', 'vpn_psks', 'gcp_vpn_public_ips'},
  'blueprints/ai/gcp-oci-ai-gateway': {'invoker_members'},
  'blueprints/operations/cost-optimization': {'notification_subscriptions', 'notification_event_rules', 'monitoring_alarms', 'budgets', 'optimizer_profiles'},

@@ -6,7 +6,10 @@ Copy the disabled example inputs, enable only approved APIs and review `terrafor
 
 Use `ansible/gcp-plan.yml`, `gcp-apply.yml` and `gcp-destroy.yml` from the parent blueprint. The shared Terraform runner enforces apply/destroy confirmation. Do not point this directory at OCI deployment state.
 
-All creation flags default false. Protected inputs, credentials and saved plans must remain out of Git. Deletion protection and non-empty versioned buckets require explicit reviewed removal and data handling before teardown; do not force-destroy backups.
+Set `enabled = true` and `costs_approved = true` for the private network.
+Set `enable_workload = true` to add Private Service Access, the Cloud SQL
+standby, and its admin user. Keep credentials, protected inputs, and saved
+plans out of Git.
 
 `cloud_sql_database_version` accepts `MYSQL_8_0` (default) and `MYSQL_8_4`.
 The 8.4 example explicitly selects Cloud SQL Enterprise so the existing custom

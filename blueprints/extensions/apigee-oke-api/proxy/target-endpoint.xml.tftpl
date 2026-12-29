@@ -1,0 +1,13 @@
+<TargetEndpoint name="oke">
+  <HTTPTargetConnection>
+    <URL>https://${target_hostname}</URL>
+    <SSLInfo>
+      <Enabled>true</Enabled>
+      <Enforce>true</Enforce>
+      <ClientAuthEnabled>true</ClientAuthEnabled>
+      <KeyStore>ref://${client_keystore_ref}</KeyStore>
+      <KeyAlias>${client_key_alias}</KeyAlias>
+      <TrustStore>ref://${server_truststore_ref}</TrustStore>
+    </SSLInfo>
+  </HTTPTargetConnection>
+</TargetEndpoint>

@@ -15,7 +15,7 @@ customer review.
 Status `Available` means the folder has deployable foundation wiring, even
 when some expensive or external resources are disabled by default. Status
 `Planned` is reserved for future patterns that do not yet have a blueprint
-folder.
+folder. `Legacy` identifies a retained workflow for existing deployments.
 
 ## Pattern Families
 
@@ -51,6 +51,7 @@ folder.
 | Networking | Hub-spoke with multicloud interconnect | `blueprints/networking/hub-spoke-with-multicloud-interconnect/` | Available |
 | Networking | OCI + AWS managed Interconnect (both cloud foundations; operator create/accept activation) | `blueprints/networking/aws-oci-managed-interconnect/` | Available, schema/mock validation only |
 | Networking | OCI + GCP Partner Interconnect (both cloud foundations; two VLAN attachments and optional BGP) | `blueprints/networking/gcp-oci-partner-interconnect/` | Available, schema/mock validation only |
+| Networking | GCP + OCI hybrid network backbone (private Interconnect with separately configured HA VPN) | `blueprints/networking/gcp-oci-hybrid-network-backbone/` | Available foundation |
 | Networking | AWS + OCI hybrid network backbone (OCI DRG primary, VPN and Direct Connect/FastConnect contracts) | `blueprints/networking/aws-oci-hybrid-network-backbone/` | Available |
 | Networking | Azure + OCI dual connectivity hardening (OCI DRG primary, Interconnect default when present, IPSec/BGP backup contract, `without-interconnect` test mode) | `blueprints/networking/azure-oci-dual-connectivity/` | Available |
 | Networking | Azure vWAN + OCI DRG transit backbone (OCI DRG primary, vWAN/vHub route domain, Interconnect default when present, IPSec/BGP backup and test mode) | `blueprints/networking/azure-vwan-oci-drg-transit/` | Available |
@@ -64,6 +65,7 @@ folder.
 | Disaster recovery | Full Stack Disaster Recovery | `blueprints/disaster-recovery/fsdr/` | Available |
 | Disaster recovery | Azure + OCI cross-cloud DR | `blueprints/disaster-recovery/azure-oci-cross-cloud-dr/` | Available |
 | Disaster recovery | AWS + OCI cross-cloud DR | `blueprints/disaster-recovery/aws-oci-cross-cloud-dr/` | Available |
+| Disaster recovery | GCP + OCI cross-cloud DR | `blueprints/disaster-recovery/gcp-oci-cross-cloud-dr/` | Available foundation |
 | Data platform | Autonomous Database ATP / ADW | `blueprints/data-platform/autonomous-database/` | Available |
 | Data platform | Private data platform landing zone | `blueprints/data-platform/private-data-platform/` | Available |
 | Data platform | PostgreSQL landing zone | `blueprints/data-platform/postgresql/` | Available |
@@ -71,10 +73,14 @@ folder.
 | Data platform | OpenSearch search and vector platform | `blueprints/data-platform/opensearch/` | Available; includes sample tfvars and a real lifecycle test runner |
 | Data platform | MySQL HeatWave | `blueprints/data-platform/mysql-heatwave/` | Available |
 | Data platform | OCI + AWS MySQL HeatWave DR (OCI primary, IPSec connectivity, standby endpoint contracts) | `blueprints/data-platform/oci-aws-mysql-heatwave-dr/` | Available |
+| Data platform | OCI + GCP MySQL DR (MySQL HeatWave and Cloud SQL foundations) | `blueprints/data-platform/oci-gcp-mysql-heatwave-dr/` | Available foundation |
+| Data platform | Oracle Database@Google Cloud for private GKE workloads | `blueprints/data-platform/oracle-database-gcp-gke/` | Available integration for existing services |
+| Data platform | Autonomous Database with MongoDB-compatible API | `blueprints/data-platform/mongodb-api/` | Available |
 | AI | OCI Generative AI private landing zone | `blueprints/ai/genai-private/` | Available |
 | AI | OCI AI Services (Vision, Language, Speech, Document Understanding, Anomaly Detection) | `blueprints/ai/ai-services/` | Available |
 | AI | GenAI multi-model gateway (API Gateway routing, per-team quotas, cost tagging, audit log) | `blueprints/ai/genai-gateway/` | Available |
 | AI | Azure + OCI AI gateway (Azure OpenAI + OCI Generative AI routing by region, cost, and data residency) | `blueprints/ai/azure-oci-ai-gateway/` | Available |
+| AI | GCP + OCI AI gateway (OCI Generative AI and Vertex AI adapter foundations) | `blueprints/ai/gcp-oci-ai-gateway/` | Available foundation |
 | AI | GenAI fine-tuning and dedicated AI cluster (training data bucket, custom model endpoint) | `blueprints/ai/genai-fine-tuning/` | Available |
 | AI | GenAI guardrails and observability (PII redaction, token alarms, audit trail, Cloud Guard) | `blueprints/ai/genai-guardrails/` | Available |
 | AI | Document intelligence pipeline (Document Understanding + GenAI, intake/output buckets) | `blueprints/ai/document-intelligence/` | Available |
@@ -84,10 +90,14 @@ folder.
 | DevOps | OCI DevOps pipeline | `blueprints/devops/oci-devops-pipeline/` | Available |
 | Industry | Telco cloud-native landing zone | `blueprints/industry/telco-cloud-native/` | Available |
 | Industry | OCI Secure Desktops (VDI, private network, IAM, session policies) | `blueprints/industry/secure-desktops/` | Available |
+| Industry | Healthcare platform foundation | `blueprints/industry/healthcare-platform/` | Available foundation |
+| Industry | Healthcare FHIR integration foundation | `blueprints/industry/healthcare-fhir-integration/` | Available foundation |
 | Extensions | OKE extension | `blueprints/extensions/oke/` | Available |
+| Extensions | Apigee X with an OKE Hello World API | `blueprints/extensions/apigee-oke-api/` | Available integration for existing services |
 | Extensions | AKS + OKE active/passive (OCI primary, interconnect-only, no IPSec backup) | `blueprints/extensions/aks-oke-active-passive/` | Available |
 | Extensions | EKS + OKE active/passive (OCI primary, interconnect-only, no IPSec backup) | `blueprints/extensions/eks-oke-active-passive/` | Available |
-| Extensions | OKE service mesh | `blueprints/extensions/oke-service-mesh/` | Available |
+| Extensions | GKE + OKE active/passive | `blueprints/extensions/gke-oke-active-passive/` | Available foundation |
+| Extensions | OKE service mesh | `blueprints/extensions/oke-service-mesh/` | Legacy, for existing OCI Service Mesh deployments only |
 | Extensions | Exadata extension | `blueprints/extensions/exadata/` | Available |
 | Extensions | API Gateway extension | `blueprints/extensions/apigw/` | Available |
 | Extensions | Oracle Analytics Cloud | `blueprints/extensions/oac/` | Available |

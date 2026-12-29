@@ -1,9 +1,23 @@
-# OCI private DNS module
+# OCI Private DNS Module
 
-Creates optional private views/zones, manages selected VCN resolver associations and optionally creates listening/forwarding endpoints. Networks, subnets, IAM and remote DNS services are caller prerequisites. This module does not create cross-cloud transport.
+Creates optional private views and zones, manages selected VCN resolver
+settings, and optionally creates listening and forwarding endpoints. Networks,
+subnets, IAM, remote DNS services, and cross-cloud transport are caller
+prerequisites.
 
-Forwarding rules reference endpoints by a string name. Resolver updates explicitly depend on this module's endpoint resources so the API cannot receive a forwarding rule before its source endpoint exists; destroy reverses that order. Two local mocked plan cases cover disabled DNS and an endpoint/rule created together. This is dependency/schema evidence, not DNS query or network reachability evidence.
+- Set `enable_private_dns=true` for the view and zones. Set
+  `attach_private_view_to_vcn_resolvers=true` and supply `vcn_ids` to discover
+  resolvers and attach the view.
+- Set `enable_resolver_endpoints=true` and supply a resolver ID or a
+  discovered `vcn_key` for each endpoint. A forwarding rule references the
+  source endpoint by its string name. The resolver configuration depends on
+  module-managed endpoints so Terraform creates them before configuring rules.
+- Review state and resolver ownership before enabling the attachment.
+  Terraform manages the resolver's `attached_views` and `rules` as configured
+  here, which can replace settings managed elsewhere.
 
-Wrappers pinned to an earlier module commit retain that exact implementation. This working-tree correction applies when calling this module at a revision containing it; existing DNS wrappers do not expose endpoint creation and were not silently repinned. Review state and resolver ownership before adopting a new revision: managing `attached_views` and `rules` can replace configurations owned elsewhere.
-
-Validation details: [networking review](../../../docs/NETWORKING-REVIEW-20261103.md).
+See [module inputs](variables.tf) and [outputs](outputs.tf). Check the caller's
+pinned module revision and exposed inputs before adopting endpoint creation.
+The [mocked plan cases](tests/forwarding-order.tftest.hcl) cover disabled DNS and
+an endpoint and rule planned together. The [networking review](../../../docs/NETWORKING-REVIEW-20261103.md)
+records the validation and its limits.

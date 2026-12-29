@@ -1,0 +1,14 @@
+gke_project_id                = "example-gke-project"
+enable_workload_secret_access = false
+namespace                     = "oracle-app"
+service_account_name          = "oracle-client"
+
+# Supply real identifiers only in an ignored local terraform.tfvars.
+# gke_project_number = "123456789012"
+# secret_project_id  = "example-secrets-project"
+# secret_ids         = ["oracle-app-user", "oracle-app-password", "oracle-app-wallet"]
+# autonomous_database = {
+#   project_id = "example-database-project"
+#   location   = "us-east4"
+#   id         = "oracleapp"
+# }

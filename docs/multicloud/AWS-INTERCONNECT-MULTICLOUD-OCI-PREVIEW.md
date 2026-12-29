@@ -1,15 +1,12 @@
 # AWS Interconnect Multicloud with OCI Preview Draft
 
-This document defines a preview-only design draft for AWS Interconnect -
-multicloud connectivity with Oracle Cloud Infrastructure (OCI).
+This document preserves the May 2026 preview design for AWS Interconnect -
+multicloud connectivity with Oracle Cloud Infrastructure (OCI). For current
+repository inputs, operator activation, and teardown, use the
+[managed Interconnect blueprint](../../blueprints/networking/aws-oci-managed-interconnect/README.md).
+The blueprint requests the OCI side and relies on operator activation in AWS.
 
-This is intentionally not a available blueprint. AWS announced OCI support in
-public preview, and Oracle documents Interconnect for AWS as Limited
-Availability. Treat this note as architecture tracking material until the
-service has production-ready availability, regional coverage, automation
-surfaces, and operational limits that can be safely codified in this repo.
-
-## Preview Status
+## May 2026 Preview Status
 
 | Item | Status |
 | --- | --- |
@@ -22,13 +19,11 @@ surfaces, and operational limits that can be safely codified in this repo.
 
 ## Service Region Availability
 
-As per today date, 19/May/26, the documented Oracle Interconnect for AWS
-region availability is:
+On May 19, 2026, this design recorded the following documented region
+availability for Oracle Interconnect for AWS.
 
-Oracle Interconnect for AWS is currently in Limited Availability. The only
-publicly documented paired region is listed below. Treat this as a hard
-preview constraint and do not generalize the pattern to other regions until
-Oracle and AWS publish broader availability.
+Limited Availability applied at the time of this design. Confirm current
+account and region eligibility with both providers when ordering a connection.
 
 ### North America (NA)
 
@@ -170,10 +165,13 @@ Promote to a deployable blueprint only when:
 - Network operations owners approve the route, security, observability, and
   support model.
 
-## Target Deployment Folder
+## Original Proposed Deployment Folder
 
-Candidate path after promotion:
+The original draft proposed this path:
 
 ```text
 blueprints/networking/aws-interconnect-multicloud-oci/
 ```
+
+The implementation was delivered in
+[`blueprints/networking/aws-oci-managed-interconnect/`](../../blueprints/networking/aws-oci-managed-interconnect/README.md).

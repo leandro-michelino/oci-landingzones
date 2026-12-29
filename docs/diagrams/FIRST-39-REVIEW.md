@@ -89,5 +89,6 @@ No provisioning, provider upgrade/revalidation, traffic test, login test, securi
 assessment, compliance certification, replication test or recovery drill was run.
 Historical Terraform/provider success metadata remains unchanged.
 
-Overall conversion progress remains **44 of 80**, with **36** pending. This review
-improves the original 39 diagrams; it does not count them as new conversions.
+At the time of this review, **44 of 80** original entries had been converted,
+with **36** pending. See the [diagram catalog](README.md#catalog-and-maintenance)
+for current coverage.

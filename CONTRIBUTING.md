@@ -33,9 +33,14 @@ changes to shared validation behavior:
 ```
 
 The full validation helper runs Terraform formatting, discovers available
-blueprints, initializes and validates them without a backend, runs optional
-local scanners when installed, checks Ansible playbook syntax, and removes
-generated Terraform artifacts.
+blueprint and module roots, initializes and validates them without a backend,
+runs optional local scanners when installed, and checks Ansible playbook
+syntax. It preserves existing deployment state, saved plans, and lock files.
+Set `VALIDATION_CLEAN_TERRAFORM_WORKDIRS=1` to remove disposable `.terraform`
+directories after validation.
+
+For a documentation-only check, run `make links`. If a blueprint title or
+catalog summary changes, run `make blueprints` to regenerate the index.
 
 When Azure or AWS wrapper behavior changes, run the cloud simulation helper:
 
@@ -54,10 +59,9 @@ terraform init -backend=false
 terraform validate
 ```
 
-Generated Terraform folders, lock files, plans, state files, local tfvars, and
-`.leo-local/` or `.claude/` workspace data are workstation-only artifacts.
-Clean them before committing so reviews stay focused on source, examples, and
-documentation.
+Keep generated Terraform folders, lock files, plans, state files, local tfvars,
+and `.leo-local/` or `.claude/` workspace data out of commits. Keep any local
+state and saved plans needed to operate the deployment.
 
 ## Architecture Gate
 
@@ -84,7 +88,7 @@ patterns.
 
 ## Pull Request Checklist
 
-- The change is scoped to one blueprint, module family, or documentation area.
+- The scope of the change and the checks run are recorded for reviewers.
 - Architecture notes are updated when relevant.
 - Naming follows `docs/NAMING-CONVENTIONS.md`.
 - New variables are documented in `VARIABLES.md` or the blueprint README.

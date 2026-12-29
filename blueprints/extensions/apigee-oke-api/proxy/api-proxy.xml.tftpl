@@ -1,0 +1,13 @@
+<APIProxy name="${name}">
+  <Description>API access for the OCI Kubernetes upstream</Description>
+  <Policies>
+    <Policy>Verify-Client-Key</Policy>
+    <Policy>Remove-Client-Key</Policy>
+  </Policies>
+  <ProxyEndpoints>
+    <ProxyEndpoint>default</ProxyEndpoint>
+  </ProxyEndpoints>
+  <TargetEndpoints>
+    <TargetEndpoint>oke</TargetEndpoint>
+  </TargetEndpoints>
+</APIProxy>

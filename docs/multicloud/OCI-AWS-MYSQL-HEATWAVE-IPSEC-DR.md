@@ -125,19 +125,21 @@ keeping OCI as the default primary production system.
 
 ## Outputs And Hand-Off
 
-The deployment hand-off should include:
+OCI Terraform outputs for the database hand-off:
 
 ```text
-oci_mysql_primary_endpoint
-aws_mysql_secondary_endpoint
-oci_drg_id
-aws_transit_gateway_id
-ipsec_tunnel_ids
-replication_channel_identifier
-replication_lag_alarm_ids
-dns_failover_record_ids
-dr_runbook_evidence_location
+oci_mysql_primary_endpoints
+oci_mysql_primary_db_system_id
+resource_ids
+connectivity_contract
+replication_contract
+dns_failover_contract
+runbook_contract
 ```
+
+Read `AwsStandbyEndpoint` and `AwsStandbyPort` from the separate AWS
+CloudFormation stack. Record tunnel validation, replication channel and lag
+results, DNS cutover, and drill evidence in the operator runbook.
 
 ## Rollout Plan
 

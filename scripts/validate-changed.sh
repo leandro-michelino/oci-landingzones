@@ -121,6 +121,40 @@ add_unique() {
   return 0
 }
 
+check_mocked_test_providers() {
+  local terraform_root="$1"
+  local required_providers
+  local provider
+  local test_file
+
+  # This repository uses each registry source basename as its local provider name.
+  if ! required_providers="$(
+    rg --no-filename --only-matching --replace '$1' \
+      'source[[:space:]]*=[[:space:]]*"(?:registry\.terraform\.io/)?[[:alnum:]_-]+/([[:alnum:]_-]+)"' \
+      "$terraform_root/versions.tf" | sort -u
+  )"; then
+    echo "ERROR: Cannot determine required providers for Terraform tests: $terraform_root" >&2
+    return 1
+  fi
+
+  # Terraform loads tests from both the configuration root and its tests directory.
+  for test_file in "$terraform_root"/*.tftest.hcl "$terraform_root"/tests/*.tftest.hcl; do
+    [[ -f "$test_file" ]] || continue
+
+    if rg -q '^[[:space:]]*provider[[:space:]]+"' "$test_file"; then
+      echo "ERROR: Terraform tests must not contain a real provider block: $test_file" >&2
+      return 1
+    fi
+
+    while IFS= read -r provider; do
+      if ! rg -q "^[[:space:]]*mock_provider[[:space:]]+\"$provider\"[[:space:]]*\{" "$test_file"; then
+        echo "ERROR: Terraform test requires a mocked $provider provider: $test_file" >&2
+        return 1
+      fi
+    done <<< "$required_providers"
+  done
+}
+
 changed_files=()
 while IFS= read -r changed_file; do
   changed_files+=("$changed_file")
@@ -191,17 +225,7 @@ if command -v terraform >/dev/null 2>&1 && [[ "${#terraform_roots[@]}" -gt 0 ]];
     (cd "$terraform_root" && terraform validate -no-color)
 
     if ! add_unique "$terraform_root" "${terraform_test_roots[@]}"; then
-      # A test may use `command = apply`; require mocked cloud providers before running it.
-      while IFS= read -r test_file; do
-        if ! rg -q '^mock_provider[[:space:]]+"oci"' "$test_file" || rg -q '^provider[[:space:]]+"' "$test_file"; then
-          echo "ERROR: Terraform test requires a mocked OCI provider and no real provider block: $test_file" >&2
-          exit 1
-        fi
-        if rg -q 'source[[:space:]]*=[[:space:]]*"cloudflare/cloudflare"' "$terraform_root/versions.tf" && ! rg -q '^mock_provider[[:space:]]+"cloudflare"' "$test_file"; then
-          echo "ERROR: Terraform test requires a mocked Cloudflare provider: $test_file" >&2
-          exit 1
-        fi
-      done < <(rg --files -g '*.tftest.hcl' "$terraform_root/tests")
+      check_mocked_test_providers "$terraform_root"
       echo "==> terraform test ${terraform_label} (mocked providers)"
       (cd "$terraform_root" && terraform test -no-color)
     fi

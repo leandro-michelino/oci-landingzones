@@ -10,7 +10,7 @@ topics, useful README text, real links, and regular updates.
 Use this as the repository description:
 
 ```text
-OCI-primary multicloud landing zones with Terraform blueprints, Ansible workflows, and Architecture docs for OCI, Azure, and AWS across networking, security, data, AI, Kubernetes, disaster recovery, and FinOps.
+OCI-primary landing zones for Oracle Cloud, Azure, AWS, and Google Cloud. Terraform blueprints, Ansible workflows, and architecture guides for networking, security, data, AI, Kubernetes, disaster recovery, and FinOps.
 ```
 
 ## Recommended GitHub Topics

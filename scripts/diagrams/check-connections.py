@@ -57,6 +57,8 @@ def diagrams():
  yield m.SLUG,m.build()
  m=load('healthcare-fhir-integration')
  yield m.SLUG,m.build()
+ m=load('gcp-oci-application-integrations')
+ for slug,build in m.BUILDERS.items():yield slug,build()
 
 def cloud_boundary(node):
  while node.parent is not None:node=node.parent

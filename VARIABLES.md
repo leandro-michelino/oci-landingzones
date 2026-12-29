@@ -1,7 +1,8 @@
 # Variables Reference
 
-This file tracks global variables shared by blueprints and modules. Blueprint
-READMEs may define additional variables for local behavior.
+This file summarizes commonly used blueprint inputs. The selected blueprint's
+`variables.tf` defines the actual variables, types, defaults, and validation
+rules. Its README and sample tfvars show how to use that contract.
 
 ## Core Identity
 
@@ -40,9 +41,10 @@ READMEs may define additional variables for local behavior.
 | `iam_dynamic_groups` | `map(object)` | No | Additional or overriding dynamic groups keyed by logical role. |
 | `enable_default_iam_policies` | `bool` | No | Create default least-privilege IAM policies for the core landing zone. |
 | `iam_policies` | `map(object)` | No | Additional or overriding IAM policies keyed by logical role. |
-| `cost_center` | `string` | No | Finance or chargeback cost center. |
-| `owner` | `string` | No | Owning team or operating entity. |
-| `project` | `string` | No | Project or workload identifier. |
+
+The Core example sets `CostCenter`, `Owner`, and `Project` as keys in
+`tag_default_values`. Supply per-resource tags through the blueprint's
+`defined_tags` or `freeform_tags` inputs where supported.
 
 ## Networking
 
@@ -215,7 +217,7 @@ READMEs may define additional variables for local behavior.
 | `license_model` | `string` | For Autonomous Database | `LICENSE_INCLUDED` or `BRING_YOUR_OWN_LICENSE`; confirm Oracle Database rights before BYOL. |
 | `license_type` | `string` | For Oracle Analytics Cloud | `LICENSE_INCLUDED` or `BRING_YOUR_OWN_LICENSE`; confirm Oracle Analytics rights before BYOL. |
 | `is_byol` | `bool` | For Oracle Integration Cloud | Uses BYOL licensing when the customer has eligible OIC rights. |
-| `licensing_configs` | `list(object)` | For NVA Compute appliances | Optional OCI Compute licensing config, mainly for eligible Windows BYOL images. |
+| `appliances[*].licensing_configs` | `list(object)` | No | Optional licensing configuration for each NVA Compute appliance. Use `OCI_PROVIDED` or `BRING_YOUR_OWN_LICENSE` where eligible. |
 | `create_desktop_pool` | `bool` | For Secure Desktops | Creates the Secure Desktops pool. Disabled by default. |
 | `device_policy` | `object` | For Secure Desktops | Controls clipboard, drive mapping, audio, printing, display, and input behavior. |
 | `windows_10_11_byol_acknowledged` | `bool` | For Secure Desktops | Required acknowledgement for Windows 10/11 BYOL images; adds the Secure Desktops BYOL pool tag. |

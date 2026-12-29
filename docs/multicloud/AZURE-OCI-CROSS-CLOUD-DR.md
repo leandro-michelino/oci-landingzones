@@ -23,8 +23,8 @@ RPO, ownership boundaries, and repeatable runbooks for failover and failback.
 
 | Item | Details |
 | --- | --- |
-| Primary workload | Azure or OCI (pattern supports either direction) |
-| Standby workload | Opposite cloud with warm or pilot-light footprint |
+| Primary workload | The deployed blueprint uses OCI as primary. A reverse-direction design requires its own recovery review. |
+| Standby workload | Azure Container Apps foundation with application deployment handled by the workload owner. |
 | Replication | Database, object, and configuration replication lanes |
 | Failover control | Runbook-driven with approvals and health checks |
 | Traffic steering | DNS or global traffic manager cutover |
@@ -87,17 +87,21 @@ RPO, ownership boundaries, and repeatable runbooks for failover and failback.
 
 ## Output Contract
 
-The deployable blueprint should return:
+OCI Terraform outputs for the DR hand-off:
 
 ```text
-primary_service_endpoints
-standby_service_endpoints
-replication_channel_ids
-dr_health_monitor_ids
-dns_failover_controls
-runbook_execution_contract
-audit_evidence_location
+primary_target
+standby_target
+connectivity_contract
+dns_failover_contract
+runbook_contract
+dr_evidence_bucket_name
+dr_alert_topic_id
 ```
+
+Read `azureStandbyEndpoint`, `containerAppId`, and `managedEnvironmentId`
+from the separate Azure Bicep deployment. Record replication channels, health
+results, and audit evidence in the workload runbook.
 
 ## Rollout Plan
 
@@ -118,9 +122,10 @@ Approve production runbook, monitoring, and evidence workflow.
 - DNS or traffic steering cutover is deterministic.
 - Audit evidence captures approval, timing, and outcome details.
 
-## Promotion Criteria To Deployable Blueprint
+## Production Readiness Criteria
 
-Promote to `blueprints/disaster-recovery/azure-oci-cross-cloud-dr/` when:
+The [deployable foundation](../../blueprints/disaster-recovery/azure-oci-cross-cloud-dr/README.md)
+provides the OCI and Azure deployment entry points. Before production use:
 
 - Tiered RTO/RPO policy is approved.
 - Replication mechanism and ownership are finalized.

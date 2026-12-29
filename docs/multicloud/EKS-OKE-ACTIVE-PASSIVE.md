@@ -109,7 +109,7 @@ layer controls application failover.
 
 ## Outputs And Hand-Off
 
-The deployable blueprint should return:
+OCI Terraform outputs for the cluster and steering hand-off:
 
 ```text
 primary_cluster
@@ -118,11 +118,13 @@ interconnect_contract
 gitops_contract
 traffic_steering_contract
 dns_failover_contract
-eks_cluster_arn
-eks_cluster_endpoint
-oke_cluster_id
+resource_ids
 operator_summary
 ```
+
+Read the OKE cluster ID from `primary_cluster` or `resource_ids`. Read
+`EksClusterArn` and `EksClusterEndpoint` from the separate AWS CloudFormation
+stack.
 
 ## Rollout Plan
 

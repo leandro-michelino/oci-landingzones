@@ -45,6 +45,7 @@ See the [GCP delivery and limits record](GCP-COUNTERPARTS-20261028.md).
 | [AWS + OCI Cross-Cloud DR](AWS-OCI-CROSS-CLOUD-DR.md) | OCI-primary, AWS-standby DR design record with DNS failover, evidence, alerting, and runbook contracts. | `blueprints/disaster-recovery/aws-oci-cross-cloud-dr/` |
 | [EKS + OKE Active Passive](EKS-OKE-ACTIVE-PASSIVE.md) | OCI-primary OKE and AWS-standby EKS active/passive design record with GitOps and OCI Traffic Management failover contracts. | `blueprints/extensions/eks-oke-active-passive/` |
 | [OCI + AWS MySQL HeatWave DR](OCI-AWS-MYSQL-HEATWAVE-IPSEC-DR.md) | OCI-primary MySQL HeatWave DR over IPSec with AWS standby database, replication, and failover contracts. | `blueprints/data-platform/oci-aws-mysql-heatwave-dr/` |
+| [AWS Interconnect Multicloud with OCI Preview](AWS-INTERCONNECT-MULTICLOUD-OCI-PREVIEW.md) | Historical preview design. The current blueprint implements private foundations and an OCI-first circuit request, with operator activation on AWS. | [OCI + AWS managed Interconnect](../../blueprints/networking/aws-oci-managed-interconnect/README.md) |
 | [GCP + OCI counterpart batch](GCP-OCI-BLUEPRINTS.md) | Implemented infrastructure counterparts for networking, DR, Kubernetes, MySQL and AI; runtime limits are documented separately. | [Delivered scope](GCP-OCI-BLUEPRINTS.md) |
 
 ## Backlog Drafts
@@ -52,7 +53,6 @@ See the [GCP delivery and limits record](GCP-COUNTERPARTS-20261028.md).
 | Note | Focus | Target Path |
 | --- | --- | --- |
 | [Identity Federation](AZURE-OCI-IDENTITY-FEDERATION.md) | Microsoft Entra ID federation into OCI IAM with mapped RBAC and conditional access alignment. | `blueprints/identity/azure-entra-federation/` |
-| [AWS Interconnect Multicloud with OCI Preview](AWS-INTERCONNECT-MULTICLOUD-OCI-PREVIEW.md) | Preview-only AWS Interconnect - multicloud with OCI design note and current Limited Availability region pair; OCI support is not treated as production-ready repo automation yet. | `blueprints/networking/aws-interconnect-multicloud-oci/` |
 
 ## How To Use This Folder
 

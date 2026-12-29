@@ -7,8 +7,10 @@ This design record maps to the available networking blueprints:
 ## Deployment Purpose
 
 Provide deterministic and auditable network connectivity between Azure and OCI
-with OCI as primary routing hub, Interconnect as the default path when present,
-and IPSec/BGP as backup path.
+with OCI as primary routing hub, Interconnect as the preferred transport when
+available, and a separately configured IPSec path. The vWAN transit blueprint
+uses a classic VPN topology as an alternative to its direct virtual hub
+attachment. See the [transit design record](AZURE-VWAN-OCI-DRG-TRANSIT.md).
 
 ## Primary Outcomes
 
@@ -26,18 +28,14 @@ and IPSec/BGP as backup path.
 | Azure side | Azure VNet connectivity edge + optional VPN Gateway resources; vWAN and vHub transit route-domain option in the transit blueprint |
 | OCI side | OCI primary VCN + DRG + optional CPE/IPSec fallback resources |
 | Primary path when present | ExpressRoute + FastConnect via approved partner |
-| Backup path | IPSec VPN + BGP between Azure VPN edge and OCI DRG |
+| IPSec path | Optional separate VPN resources in the dual-connectivity design; classic VPN alternative in the vWAN transit design. |
 | Routing model | BGP-oriented route exchange with explicit CIDR contracts |
 | DNS model | Private DNS forwarding and health-probe contract metadata |
 
 ## Service Region Availability
 
-As of May 23, 2026, Oracle Interconnect for Azure has region-pair constraints.
-Always validate official current region support before production placement.
-
-Reference:
-- Oracle Interconnect for Azure: `docs.oracle.com/en-us/iaas/Content/Network/Concepts/azure.htm`
-- Azure ExpressRoute locations: `learn.microsoft.com/azure/expressroute/`
+Check the [connection location matrix](INTERCONNECT-REGIONS.md#azure-12-oci-locations-and-expressroute-peering-locations)
+and the provider sources linked there before production placement.
 
 ## Architecture
 
@@ -87,18 +85,11 @@ Reference:
 
 ## Outputs And Hand-Off
 
-The available blueprints publish:
-
-```text
-oci_network_contract
-interconnect or connectivity contract
-ipsec_fallback_contract
-routing or transit contract
-dns_contract
-runbook_contract
-```
-
-These outputs are the source of truth for operations runbooks.
+Both Terraform roots publish `resource_ids`, `ipsec_fallback_contract`,
+`dns_contract`, and `runbook_contract`. The dual-connectivity root also
+publishes `connectivity_contract` and `routing_contract`. The transit root
+publishes `interconnect_contract` and `transit_contract`. Read the Azure-side
+gateway and VNet IDs from the corresponding Bicep deployment outputs.
 
 ## Validation Checklist
 

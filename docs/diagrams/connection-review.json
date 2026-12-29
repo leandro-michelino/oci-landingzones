@@ -11,13 +11,13 @@
     "Subnet routing and DNS-view semantic regression checks",
     "Dedicated Interconnect and VPN use separate cross-cloud transport labels"
   ],
-  "overview_count": 93,
+  "overview_count": 95,
   "conceptual_overviews": 1,
   "presentation_assets": 1,
-  "native_documents": 348,
-  "main_document_pages": 348,
-  "connector_count": 735,
-  "cross_cloud_overviews": 20,
+  "native_documents": 354,
+  "main_document_pages": 354,
+  "connector_count": 741,
+  "cross_cloud_overviews": 22,
   "blueprints": [
     {
       "blueprint": "networking/standalone-three-tier-vcn-defaults",
@@ -931,6 +931,40 @@
       "connections": 16,
       "cross_cloud_bridges": [],
       "overview_png_sha256": "25683493b7d148abee67f6b3ddb2b138a39d39666f704809c4016f3843dec7c4",
+      "layout_warnings": []
+    },
+    {
+      "blueprint": "data-platform/oracle-database-gcp-gke",
+      "connections": 2,
+      "cross_cloud_bridges": [
+        {
+          "source": "n12",
+          "target": "n13",
+          "label": "Private TCPS\nApproved VPC routes and DNS",
+          "clouds": [
+            "GCP",
+            "OCI"
+          ]
+        }
+      ],
+      "overview_png_sha256": "d5353e2ad6fa0b2aec692126f74faf2f20b3bd5a8843789c6ff5e8db24915dc9",
+      "layout_warnings": []
+    },
+    {
+      "blueprint": "extensions/apigee-oke-api",
+      "connections": 4,
+      "cross_cloud_bridges": [
+        {
+          "source": "n6",
+          "target": "n7",
+          "label": "HTTPS + mTLS / TCP 443",
+          "clouds": [
+            "GCP",
+            "OCI"
+          ]
+        }
+      ],
+      "overview_png_sha256": "8389a792596a65e4ec0924f6046ff73c0ed98c568ac6138c362626c830436740",
       "layout_warnings": []
     }
   ]

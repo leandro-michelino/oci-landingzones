@@ -26,9 +26,10 @@ pre-commit install
 Ansible is available. The shell fallback only validates arguments and prints
 the prerequisite checklist.
 
-Local validation can create `.terraform/`, `.terraform.lock.hcl`, plans, and
-state files in many blueprint folders. They are intentionally ignored and should
-be removed from the workspace before committing.
+Local validation can create `.terraform/` and `.terraform.lock.hcl` in
+Terraform working directories. Keep these files, deployment state, and saved
+plans out of commits. Preserve state and saved plans needed to manage an
+existing deployment.
 
 Use the changed-scope validation entry point while iterating:
 
@@ -39,8 +40,9 @@ Use the changed-scope validation entry point while iterating:
 This first runs a fast repository contract guard, then maps changed files to the
 nearest touched Terraform root and local Ansible playbook. It validates only
 that changed surface. By default it keeps local `.terraform/` and
-`.terraform.lock.hcl` for faster reruns; use
-`VALIDATION_CLEAN_TERRAFORM_WORKDIRS=1` when you want full local cleanup.
+`.terraform.lock.hcl` for faster reruns. Set
+`VALIDATION_CLEAN_TERRAFORM_WORKDIRS=1` to remove disposable `.terraform/`
+directories after validation. Locks, saved plans, and state are preserved.
 
 Run the full validation entry point before broad refactors, release work, or
 changes to shared validation behavior:
@@ -49,9 +51,9 @@ changes to shared validation behavior:
 ./scripts/validate-all.sh
 ```
 
-The full validator auto-discovers Terraform blueprints under `blueprints/`,
-validates them without a remote backend, runs optional scanners when installed,
-and syntax-checks Ansible playbooks. Blueprint
+The full validator discovers Terraform roots under `blueprints/` and
+`modules/`, initializes them without configuring a remote backend, runs
+optional scanners when installed, and syntax-checks Ansible playbooks. Blueprint
 folders with scaffold markers fail validation, because every architecture is
 expected to have real Terraform wiring.
 
@@ -71,8 +73,8 @@ It blocks repeated documentation fragments, missing blueprint files, and local
 Ansible runners that drift away from their Terraform working directory or
 action.
 
-The default Ansible plan artifact is `tfplan.tfplan`. It is ignored and removed
-by validation cleanup, along with older `tfplan` artifacts from previous runs.
+The default Ansible plan artifact is `tfplan.tfplan`. It is ignored by Git and
+preserved by validation cleanup.
 
 Azure and AWS wrapper wiring can be simulated without provider credentials:
 
@@ -201,9 +203,10 @@ ansible-playbook -i localhost, ansible/plan.yml
 CONFIRM_APPLY=true ansible-playbook -i localhost, ansible/apply.yml
 ```
 
-For review or CI checks that should not configure remote state, use
-`terraform init -backend=false` before `terraform validate` or `terraform plan`.
-For production use, configure state deliberately before apply.
+For source checks that should skip backend initialization, run
+`terraform init -backend=false` followed by `terraform validate`. For an
+environment plan or apply, initialize the intended backend and select the
+correct state and credentials first.
 
 Validation blocks local `../` Terraform module sources in deployable blueprints.
 This keeps every blueprint portable for sparse-checkout customers.
@@ -461,16 +464,20 @@ Architecture notes live in each operating-entity blueprint's
 
 | Family | Terraform Entry Points | Ansible Coverage |
 |---|---|---|
-| Core | `blueprints/core/` | Initialized and validated without backend; local plan/apply/destroy runners are syntax-checked. |
-| CIS and compliance | `blueprints/cis/*` and `blueprints/compliance/*` | CIS, SCCA, Zero Trust, Healthcare PCI, and Security Posture Automation are validated with the rest of the catalog. |
-| Identity and operating entity | `blueprints/identity/*` and `blueprints/operating-entity/*` | Identity domain, CIS basic identity, single entity, multi-entity, and workload vending entry points are validated. |
-| Networking | `blueprints/networking/*` | Every standalone, hub-spoke, DNS, firewall, NVA, ZPR, multicloud, NLB, and regional networking blueprint is validated. |
-| Operations and extensions | `blueprints/operations/*` and `blueprints/extensions/*` | Cost Optimization plus API Gateway, Container Instances, Event-Driven Platform, Exadata, Functions, OAC, Observability, OIC, OKE, OKE Service Mesh, Redis Cache, Streaming, and WAF are validated. |
-| Data, AI, DevOps, DR, and industry | `blueprints/data-platform/*`, `blueprints/ai/*`, `blueprints/devops/*`, `blueprints/disaster-recovery/*`, and `blueprints/industry/*` | Service-specific blueprints are initialized and validated without backend and must keep local Architecture notes. |
+| Core | `blueprints/core/` | Local plan/apply/destroy runners. |
+| CIS and compliance | `blueprints/cis/*` and `blueprints/compliance/*` | Local runners including CIS wrappers and compliance foundations. |
+| Identity and operating entity | `blueprints/identity/*` and `blueprints/operating-entity/*` | Local runners for identity domains, delegated administration, and workload vending. |
+| Networking | `blueprints/networking/*` | Local Terraform runners and provider-specific runners where present. |
+| Operations and extensions | `blueprints/operations/*` and `blueprints/extensions/*` | Local Terraform runners and provider-specific runners where present. |
+| Data, AI, DevOps, DR, and industry | `blueprints/data-platform/*`, `blueprints/ai/*`, `blueprints/devops/*`, `blueprints/disaster-recovery/*`, and `blueprints/industry/*` | Local runners for service-specific blueprints. |
+| VMware | `blueprints/vmware/*` | Local runners for OCVS and hybrid foundations. |
 
-The full catalog currently contains 78 deployable blueprint entry points across
-13 families. The complete architecture inventory is in
-`docs/architecture/README.md`.
+The catalog contains 95 blueprint entry points across 14 families. Five have
+separate GCP Terraform execution roots. Use the
+[architecture inventory](architecture/README.md#blueprint-architecture-inventory)
+for the full path list and the
+[December review](REPOSITORY-REVIEW-20261229.md#validation) for recorded checks
+and limitations.
 
 ## Step 5 - Operations
 
@@ -514,8 +521,9 @@ Available extension entry points:
   private outbound connectivity.
 - `blueprints/extensions/oac/` creates optional Oracle Analytics Cloud and a
   private access channel.
-- `blueprints/extensions/oke-service-mesh/` creates an optional OKE service mesh
-  add-on shell and optional APM tracing domain.
+- `blueprints/extensions/oke-service-mesh/` preserves the retired OCI Service
+  Mesh workflow for existing deployments. Use the blueprint's legacy guidance
+  and review the separately gated APM tracing option.
 - `blueprints/extensions/container-instances/` creates a private serverless
   container runtime with VNIC, NSGs, optional pull secrets, volumes, and IAM
   policy statements.
@@ -582,8 +590,9 @@ Ansible is the local orchestration layer for bootstrap checks, repository
 validation, Terraform plan, guarded apply, guarded destroy, and ephemeral test
 deployments. Terraform remains the source of truth for OCI resources.
 
-Use plan for non-destructive checks. It initializes without a backend by
-default. If the selected inventory's `terraform_environment_dir` contains a
+Use plan to review changes before apply. The wrapper skips backend
+initialization by default. Confirm the intended state backend before planning an
+existing deployment. If the selected inventory's `terraform_environment_dir` contains a
 local `terraform.tfvars`, Ansible passes that file to `terraform plan`; the
 committed `terraform.tfvars.example` files are templates only:
 
@@ -594,8 +603,9 @@ ANSIBLE_CONFIG=ansible/ansible.cfg \
   -e "terraform_working_dir=$PWD/blueprints/core"
 ```
 
-Apply is guarded. It requires an explicit confirmation and production applies
-are blocked from Ansible for now:
+Apply requires explicit confirmation and produces a fresh plan by default.
+The production inventory blocks apply and destroy by default. Review the
+planned changes before setting `CONFIRM_APPLY=true`:
 
 ```bash
 CONFIRM_APPLY=true \

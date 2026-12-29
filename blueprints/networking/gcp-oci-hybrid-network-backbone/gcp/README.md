@@ -6,7 +6,12 @@ Copy the disabled example inputs, enable only approved APIs and review `terrafor
 
 Use `ansible/gcp-plan.yml`, `gcp-apply.yml` and `gcp-destroy.yml` from the parent blueprint. The shared Terraform runner enforces apply/destroy confirmation. Do not point this directory at OCI deployment state.
 
-All creation flags default false. Protected inputs, credentials and saved plans must remain out of Git. Deletion protection and non-empty versioned buckets require explicit reviewed removal and data handling before teardown; do not force-destroy backups.
+Set `enabled = true` and `costs_approved = true` for the private network and
+both Partner Interconnect VLAN attachments. Pair the attachments through the
+provider workflow before enabling `enable_bgp` with the assigned peer addresses.
+Use `enable_vpn` to create the separate HA VPN gateway and router, then request
+the tunnels with `enable_vpn_tunnels` after obtaining the OCI endpoints. Keep
+pairing keys, tunnel secrets, credentials, and saved plans out of Git.
 
 Local schema/mocked checks are configuration evidence only. No Google API discovery, deployment, workload execution, connectivity, replication or recovery test has been run.
 

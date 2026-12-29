@@ -1,15 +1,18 @@
 # GCP + OCI Blueprint Counterparts: Final Phase
 
-Status: **All five first-batch infrastructure counterparts implemented and locally validated; runtime acceptance remains external.** Requested by the user on October 28, 2026.
+## Application Integrations
 
-Implement this phase after the current diagram conversion and resource-coverage
-work for the original 80 blueprint entry points is complete. Continue that work
-in batches of five. The original diagram queue is now complete: 80/80. The retrospective review
-of the original 39 and the subsequent connector reviews are complete.
-These GCP additions do not count toward completion of the original 80.
+| Blueprint | Scope |
+| --- | --- |
+| [Oracle Database@Google Cloud for GKE Applications](../../blueprints/data-platform/oracle-database-gcp-gke/) | Private database connectivity and workload identity for secrets on existing GKE and Oracle Database@Google Cloud services. |
+| [Apigee X with an OKE Hello World API](../../blueprints/extensions/apigee-oke-api/) | API key validation at the Apigee edge, TLS with client authentication at the OKE ingress, and a sample API behind a ClusterIP Service. |
 
-The request includes deployable infrastructure blueprints and the complete GCP
-side of each architecture. It does not authorize cloud provisioning or charges.
+Status: **All five first-batch infrastructure counterparts implemented.** See
+the dated implementation result below for local validation scope.
+
+This phase followed the completed diagram conversion and resource-coverage
+work for the original 80 blueprint entry points. It delivered separate GCP
+execution roots in addition to the OCI foundations.
 
 The later explicit request brought forward [GCP Partner Interconnect](../../blueprints/networking/gcp-oci-partner-interconnect/README.md), with both cloud foundations, optional circuits/BGP, diagrams and local schema/mock validation. It covers the dedicated-connectivity base of the planned hybrid backbone; the broader hybrid/VPN extension and four workload counterparts are now delivered in the batch below.
 
@@ -18,7 +21,7 @@ The later explicit request brought forward [GCP Partner Interconnect](../../blue
 Use these existing deployment patterns as structural references. The target
 paths below are now implemented blueprint folders.
 
-| Outcome | Existing counterpart | Planned target |
+| Outcome | Existing counterpart | Delivered blueprint |
 | --- | --- | --- |
 | GCP + OCI hybrid network backbone | [AWS backbone](../../blueprints/networking/aws-oci-hybrid-network-backbone/README.md), [Azure dual connectivity](../../blueprints/networking/azure-oci-dual-connectivity/README.md) | [networking/gcp-oci-hybrid-network-backbone](../../blueprints/networking/gcp-oci-hybrid-network-backbone/README.md) |
 | GCP + OCI cross-cloud DR | [AWS DR](../../blueprints/disaster-recovery/aws-oci-cross-cloud-dr/README.md), [Azure DR](../../blueprints/disaster-recovery/azure-oci-cross-cloud-dr/README.md) | [disaster-recovery/gcp-oci-cross-cloud-dr](../../blueprints/disaster-recovery/gcp-oci-cross-cloud-dr/README.md) |

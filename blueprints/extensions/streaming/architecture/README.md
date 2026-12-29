@@ -12,7 +12,7 @@ Creates an OCI Streaming stream pool and streams, with optional KMS encryption a
 | --- | --- |
 | Boundary | `blueprints/extensions/streaming` owns this deployment folder and its Terraform + Ansible runners. |
 | Purpose | Creates an OCI Streaming stream pool and streams, with optional KMS encryption and private endpoint settings. |
-| Terraform components | `oci_streaming_stream_pool.this`, `oci_streaming_stream.this` |
+| Terraform components | `oci_streaming_stream_pool.this`, `oci_streaming_stream.in_pool`, `oci_streaming_stream.in_compartment` |
 | Primary architecture view | The diagram shows source-defined components and configuration associations; it is not runtime evidence. |
 
 
@@ -29,10 +29,9 @@ They describe declaration coverage, not expanded deployed resource counts.
 
 | Kind | Name | Source Or Role |
 | --- | --- | --- |
-| Resource | `oci_streaming_stream_pool.this` | `Declared directly in main.tf` |
-| Resource | `oci_streaming_stream.this` | `Declared directly in main.tf` |
-| Resource | `oci_streaming_stream.in_pool` | Declared in this blueprint; creation depends on its count or for_each inputs. |
-| Resource | `oci_streaming_stream.in_compartment` | Declared in this blueprint; creation depends on its count or for_each inputs. |
+| Resource | `oci_streaming_stream_pool.this` | Creates a pool when streaming and pool creation are enabled. |
+| Resource | `oci_streaming_stream.in_pool` | Creates streams in a new or supplied pool when streaming is enabled. |
+| Resource | `oci_streaming_stream.in_compartment` | Creates streams in the compartment when streaming is enabled and neither a new nor an existing pool is selected. |
 
 ## Request And Deployment Flow
 
@@ -72,7 +71,7 @@ Diagram/source review: 2026-10-28. Historical infrastructure/provider validation
 
 ## Review Checklist
 
-- Confirm the diagram matches `main.tf`: `oci_streaming_stream_pool.this`, `oci_streaming_stream.this`.
+- Confirm the diagram matches the optional pool and the two mutually exclusive stream declarations in `main.tf`.
 - Confirm the described traffic path is the path you want in OCI before apply.
 - Confirm public exposure, private endpoint access, DNS behavior, DRG routing, and inspection points are intentional where present.
 - Confirm IAM scopes, compartment boundaries, tags, and operational outputs match the deployment README.

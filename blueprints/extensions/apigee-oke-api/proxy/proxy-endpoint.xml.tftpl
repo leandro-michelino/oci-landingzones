@@ -1,0 +1,19 @@
+<ProxyEndpoint name="default">
+  <PreFlow name="PreFlow">
+    <Request>
+      <Step>
+        <Name>Verify-Client-Key</Name>
+      </Step>
+      <Step>
+        <Name>Remove-Client-Key</Name>
+      </Step>
+    </Request>
+    <Response/>
+  </PreFlow>
+  <HTTPProxyConnection>
+    <BasePath>${base_path}</BasePath>
+  </HTTPProxyConnection>
+  <RouteRule name="oke">
+    <TargetEndpoint>oke</TargetEndpoint>
+  </RouteRule>
+</ProxyEndpoint>

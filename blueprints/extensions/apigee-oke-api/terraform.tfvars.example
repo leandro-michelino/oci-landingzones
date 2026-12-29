@@ -1,0 +1,15 @@
+create_proxy = false
+deploy_proxy = false
+proxy_name   = "oci-oke-hello"
+base_path    = "/oke-api"
+
+apigee = {
+  organization          = "example-apigee-project"
+  environment           = "dev"
+  edge_hostname         = "api.example.com"
+  target_hostname       = "oke-api-origin.example.com"
+  client_keystore_ref   = "oke-client-keystore"
+  client_key_alias      = "oke-client"
+  server_truststore_ref = "oke-server-truststore"
+  ingress_verified      = false
+}

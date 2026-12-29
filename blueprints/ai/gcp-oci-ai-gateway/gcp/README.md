@@ -6,7 +6,11 @@ Copy the disabled example inputs, enable only approved APIs and review `terrafor
 
 Use `ansible/gcp-plan.yml`, `gcp-apply.yml` and `gcp-destroy.yml` from the parent blueprint. The shared Terraform runner enforces apply/destroy confirmation. Do not point this directory at OCI deployment state.
 
-All creation flags default false. Protected inputs, credentials and saved plans must remain out of Git. Deletion protection and non-empty versioned buckets require explicit reviewed removal and data handling before teardown; do not force-destroy backups.
+Set `enabled = true` and `costs_approved = true` for the private network.
+Set `enable_workload = true` to add the internal Cloud Run service, its service
+account, Vertex AI access, and optional invoker bindings. Supply the adapter
+image and the OCI adapter URL for that workload. Keep credentials, protected
+inputs, and saved plans out of Git.
 
 ## Approved Teardown
 

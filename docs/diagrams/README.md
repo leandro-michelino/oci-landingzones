@@ -2,6 +2,52 @@
 
 [oci-3tier-adb.drawio](oci-3tier-adb.drawio) and its [PNG preview](oci-3tier-adb.png) show an illustrative three-tier architecture with web/app VMs, a public load balancer and an Autonomous Database private endpoint. The diagram was regenerated with the official OCI toolkit and visually reviewed on October 28, 2026. Oracle services use the Service Gateway path; database sessions use the separate private endpoint path. This is a conceptual design, not deployment evidence for a Terraform blueprint. Routes, security, DNS, certificates and availability placement require separate configuration and validation.
 
+## Catalog And Maintenance
+
+The [architecture index](../architecture/README.md) links to the published
+overviews, resource details, and inventories for all 95 main blueprints.
+The [connector audit](connection-review.json) records 95 blueprint overviews,
+one conceptual overview, 354 editable diagrams with paired PNGs,
+741 reviewed connectors, and 22 cross-cloud overviews.
+
+The [December 29 review](../REPOSITORY-REVIEW-20261229.md) records the source
+and geometry checks for the initial 93 blueprints. The follow-up added matched
+draw.io and PNG views for [Oracle Database@Google Cloud with GKE](../../blueprints/data-platform/oracle-database-gcp-gke/architecture/README.md)
+and [Apigee X with OKE](../../blueprints/extensions/apigee-oke-api/architecture/README.md).
+The follow-up compared their six connectors and source hashes directly against
+the generated XML and visually inspected all six PNGs exported by draw.io
+Desktop 32.6.1.
+
+Set `OCI_DIAGRAM_SKILL` to a compatible Diagram builder checkout and
+`OCI_TOOLKIT` to the local Oracle toolkit folder. From the repository root,
+check an existing blueprint against its declarations with `--blueprint`.
+The default and `--first-39` selections together check all 95 inventories.
+
+```bash
+python3 scripts/diagrams/multicloud-resource-coverage.py --blueprint networking/aws-oci-managed-interconnect --check
+python3 scripts/diagrams/multicloud-resource-coverage.py --check
+python3 scripts/diagrams/multicloud-resource-coverage.py --first-39 --check
+python3 -m unittest discover -s scripts/diagrams -p 'test_*.py'
+```
+
+To change a diagram, edit its authoring script, regenerate its editable
+overview and PNG, and then regenerate its resource and input pages with
+`multicloud-resource-coverage.py --blueprint <family>/<blueprint> --render`.
+Install draw.io Desktop for PNG export. Rebuild the full set with
+`regenerate-all.py --render` when a shared change affects every registered
+drawing.
+
+`check-connections.py` checks the connector contract without writing reports
+by default. The checker and full regeneration depend on internal Diagram
+builder methods. If the installed builder is incompatible, record the checker
+as blocked and preserve the reviewed connector contract. After any topology
+change, inspect the edited source and all affected PNGs before updating the
+[review contract](reviewed-connectors.json). See
+[provider icon sources](../../scripts/diagrams/assets/README.md) for icon
+provenance.
+
+The sections below record prior diagram batches. Their counts describe the
+catalog at the time of each batch.
 
 ## Networking Draw.io Diagrams
 

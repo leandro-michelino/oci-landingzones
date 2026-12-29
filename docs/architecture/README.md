@@ -1,113 +1,52 @@
 # Architecture Index
 
-This folder is the repository-level architecture index. The authoritative
-architecture for a deployable pattern still lives beside that pattern at
-`blueprints/<family>/<deployment>/architecture/README.md`.
-
-If you are new here, start with this file to understand how the repo is wired,
-then jump into a specific blueprint Architecture file for delivery detail.
+Use the [blueprint catalog](../../BLUEPRINTS.md) to select a deployable pattern.
+Each blueprint keeps its operating guide, architecture overview, editable
+draw.io source, and resource inventory beside its Terraform configuration.
 
 ## Repository Architecture
 
-```text
-+--------------------------------------------------------------------------------+
-|                         OCI Landing Zones Repository                            |
-+--------------------------------------------------------------------------------+
-|                                                                                |
-|  Operator / CI                                                                 |
-|      |                                                                         |
-|      v                                                                         |
-|  scripts/validate-all.sh                                                       |
-|      |                                                                         |
-|      +--> scripts/check-repo-contracts.sh                                      |
-|      |       |                                                                 |
-|      |       +--> forbidden doc and local module source checks                |
-|      |       `--> blueprint TF + Ansible file contract checks                 |
-|      |                                                                         |
-|      +--> ansible/playbooks/validate.yml                                       |
-|      |       |                                                                 |
-|      |       +--> Terraform fmt, init -backend=false, validate                 |
-|      |       +--> README and Architecture contract checks                |
-|      |       +--> Ansible syntax checks                                        |
-|      |       `--> generated artifact cleanup                                  |
-|      |                                                                         |
-|      +--> fallback shell checks when Ansible is unavailable                    |
-|      `--> scripts/simulate-cloud-deployments.sh for Azure/AWS wrappers        |
-|                                                                                |
-|  Deployable blueprints                                                         |
-|      |                                                                         |
-|      +--> blueprints/core                                                      |
-|      +--> blueprints/cis/*                                                     |
-|      +--> blueprints/networking/*                                              |
-|      +--> blueprints/identity/*                                                |
-|      +--> blueprints/operating-entity/*                                        |
-|      +--> blueprints/operations/*                                              |
-|      +--> blueprints/compliance/*                                              |
-|      +--> blueprints/extensions/*                                              |
-|      +--> blueprints/data-platform/*                                           |
-|      +--> blueprints/ai/*                                                      |
-|      +--> blueprints/devops/*                                                  |
-|      +--> blueprints/disaster-recovery/*                                       |
-|      `--> blueprints/industry/*                                                |
-|              |                                                                 |
-|              v                                                                 |
-|      reusable modules under modules/                                           |
-|              |                                                                 |
-|              v                                                                 |
-|      OCI resources in the selected tenancy and region                          |
-|                                                                                |
-+--------------------------------------------------------------------------------+
-```
+| Layer | Role |
+|---|---|
+| [Blueprints](../../BLUEPRINTS.md) | Terraform deployment entry points. Some link separate AWS CloudFormation, Azure Bicep, or Google Cloud Terraform companions. |
+| [Terraform modules](../../modules/README.md) | Reusable components with version constraints and explicit inputs and outputs. Blueprint module calls select their own pinned revisions. |
+| [Ansible](../../ansible/) | Blueprint-local and repository-level orchestration for Terraform and separate cloud deployments. |
+| [Repository contracts](../../scripts/check-repo-contracts.sh) | Required blueprint files, Markdown restrictions, pinned module sources, and runner wiring. |
+| [Validation entry point](../../scripts/validate-all.sh) | Terraform formatting, backend-disabled initialization, and validation across blueprint and module roots. The default path also runs installed linters, Ansible syntax checks, AWS/Azure wrapper simulations, and pre-commit. Set `VALIDATE_ALL_ANSIBLE_ROLE=1` to select the Ansible validation role after the shell Terraform checks. |
+| [Diagram sources](../diagrams/README.md) | Local generation and inspection of topology overviews and resource/input diagrams. |
 
 ## Architecture Contract
 
-Each deployable blueprint must include:
+Each main blueprint follows this file contract.
 
 | Artifact | Purpose |
 |---|---|
 | `README.md` | Operator-facing deployment purpose, inputs, outputs, workflow, validation, and review notes. |
 | `architecture/README.md` | Detailed Architecture, Terraform components, request flow, design notes, trust boundaries, and review checklist. |
-| `main.tf` | The Terraform composition that matches the documented architecture. |
+| `main.tf`, `variables.tf`, `outputs.tf`, `providers.tf`, `versions.tf` | Terraform composition, input/output contracts, provider configuration, and version constraints. |
 | `terraform.tfvars.example` | Safe input shape without real tenancy secrets or OCIDs. |
 | `ansible/plan.yml`, `ansible/apply.yml`, `ansible/destroy.yml` | Local orchestration entry points for the blueprint. |
 
-Deployable blueprint Terraform sources must use pinned Git module references,
-not local `../` paths. That keeps a customer able to sparse-checkout only one
-blueprint, such as `blueprints/networking/hub-spoke-with-drg-and-three-tier-vcns/`,
-and still run `terraform init` from that folder.
+Blueprint calls into this repository use pinned Git module references. A
+sparse checkout can initialize a blueprint from its own folder when the
+required module revisions and provider registries are reachable. Include any
+companion or shared orchestration paths required by the operator guide.
 
 ## Review Flow
 
-```text
-choose blueprint
-  |
-  v
-choose customer path
-  |-- extension-only: bring existing compartment/network/service IDs
-  `-- base-plus-extension: deploy base outputs before extension inputs
-  |
-  v
-sparse-checkout only the needed blueprint folders
-  |
-  v
-read blueprint README.md
-  |
-  v
-review blueprint architecture/README.md
-  |
-  v
-copy terraform.tfvars.example to ignored terraform.tfvars
-  |
-  v
-terraform init -backend=false && terraform validate
-  |
-  v
-terraform plan or ansible/plan.yml
-```
+1. Choose a blueprint and read its operator guide and architecture together.
+2. Identify which resources the blueprint creates and which existing IDs,
+   credentials, or companion deployments it requires.
+3. For a local configuration check, run `terraform init -backend=false` and
+   `terraform validate` from the selected Terraform root.
+4. For a deployment plan, configure the backend and credentials per that
+   blueprint's guide. Copy `terraform.tfvars.example` to ignored
+   `terraform.tfvars`, fill in deployment values, and use the documented
+   Terraform or Ansible plan command for that root.
 
 ## Blueprint Architecture Inventory
 
-The current catalog has 93 deployable blueprint entry points across 14
+The current catalog has 95 deployable blueprint entry points across 14
 families. Each entry point owns its local Architecture in
 `architecture/README.md`.
 
@@ -206,7 +145,21 @@ families. Each entry point owns its local Architecture in
 | extensions | [GKE and OKE Active Passive](../../blueprints/extensions/gke-oke-active-passive/) | [Architecture](../../blueprints/extensions/gke-oke-active-passive/architecture/) |
 | data-platform | [OCI HeatWave and GCP MySQL DR](../../blueprints/data-platform/oci-gcp-mysql-heatwave-dr/) | [Architecture](../../blueprints/data-platform/oci-gcp-mysql-heatwave-dr/architecture/) |
 | ai | [GCP and OCI AI Gateway](../../blueprints/ai/gcp-oci-ai-gateway/) | [Architecture](../../blueprints/ai/gcp-oci-ai-gateway/architecture/) |
+| data-platform | [Oracle Database@Google Cloud for GKE Applications](../../blueprints/data-platform/oracle-database-gcp-gke/) | [Architecture](../../blueprints/data-platform/oracle-database-gcp-gke/architecture/) |
+| extensions | [Apigee X with an OKE Hello World API](../../blueprints/extensions/apigee-oke-api/) | [Architecture](../../blueprints/extensions/apigee-oke-api/architecture/) |
 
+
+### Standalone Google Cloud Terraform Roots
+
+These five Google Cloud roots each have their own state, provider configuration,
+inputs, and orchestration. Their resources appear in the parent blueprint's
+architecture inventory.
+
+- [Cloud Run and Vertex AI](../../blueprints/ai/gcp-oci-ai-gateway/gcp/README.md) for the GCP and OCI AI Gateway
+- [Cloud SQL for MySQL](../../blueprints/data-platform/oci-gcp-mysql-heatwave-dr/gcp/README.md) for OCI HeatWave and GCP MySQL DR
+- [Google Cloud recovery foundation](../../blueprints/disaster-recovery/gcp-oci-cross-cloud-dr/gcp/README.md) for GCP and OCI Cross-Cloud DR
+- [GKE standby foundation](../../blueprints/extensions/gke-oke-active-passive/gcp/README.md) for GKE and OKE Active Passive
+- [Partner Interconnect and HA VPN](../../blueprints/networking/gcp-oci-hybrid-network-backbone/gcp/README.md) for the GCP and OCI Hybrid Network Backbone
 
 ## Maintenance Notes
 
@@ -218,8 +171,8 @@ families. Each entry point owns its local Architecture in
   checks the repository contract plus the touched Terraform and Ansible surface.
 - Run `./scripts/validate-all.sh` before release work or broad shared changes
   that should exercise every blueprint together.
-- Run service-specific real lifecycle tests when a blueprint has one. For
-  OpenSearch, use `scripts/test-opensearch-lifecycle.sh` with an ignored local
+- Cloud lifecycle tests require an approved account, region, scope, and cost
+  limit. For OpenSearch, use `scripts/test-opensearch-lifecycle.sh` with an ignored local
   tfvars file; committed samples live under
   `blueprints/data-platform/opensearch/samples/`.
 - For NoSQL, use `scripts/test-nosql-lifecycle.sh` with an ignored local tfvars
@@ -230,6 +183,11 @@ families. Each entry point owns its local Architecture in
   `scripts/test-cdn-static-assets-lifecycle.sh` with an ignored local tfvars
   file; committed samples live under
   `blueprints/extensions/cdn-static-assets/samples/`.
+
+Read the [December 29 repository review](../REPOSITORY-REVIEW-20261229.md) for
+validation scope and results across 93 main blueprint entry points, five
+standalone Google Cloud roots, and 25 reusable modules. Earlier evidence is
+recorded below.
 
 ## Review On 2026-10-13
 

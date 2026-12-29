@@ -1,5 +1,10 @@
 # Full Connector Review
 
+This document records the October review and its follow-up batches. See
+[connection-review.json](connection-review.json) for the current audit snapshot
+and the [December 29 repository review](../REPOSITORY-REVIEW-20261229.md) for
+the latest source comparison and checker limitations.
+
 Review date: October 28, 2026. Scope: every published architecture overview in
 this repository, including the standalone conceptual three-tier drawing.
 

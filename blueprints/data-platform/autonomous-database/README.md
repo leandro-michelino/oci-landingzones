@@ -9,8 +9,8 @@ Start here for `blueprints/data-platform/autonomous-database`: what it builds, w
 | Folder | `blueprints/data-platform/autonomous-database` |
 | Best fit | Private ATP or ADW database for application and data-platform landing zones. |
 | Terraform shape | Optional private VCN/subnet/NSG, `oci_database_autonomous_database.this`, optional manual backup |
-| Inputs to settle first | Private network mode, workload, admin password, compute/storage sizing, license model, backup policy, KMS, and IAM statements. |
-| Outputs to hand off | `blueprint_name`, `name_prefix`, `resource_ids`, `private_network`, `autonomous_database_id`, `autonomous_database_state`, `autonomous_database_connection_strings`, `private_endpoint`, `private_endpoint_ip`, `manual_backup_id` |
+| Inputs to settle first | Private network mode, workload, admin password, compute/storage sizing, license model, backup policy, and KMS. |
+| Outputs to hand off | `blueprint_name`, `name_prefix`, `resource_ids`, `private_network`, `autonomous_database_id`, `autonomous_database_connection_strings`, `manual_backup_id` |
 | Local runner | `terraform plan` for quick iteration; `ansible/plan.yml` and guarded `ansible/apply.yml` for the repo-standard flow. |
 
 ## Deployment Purpose
@@ -29,11 +29,11 @@ endpoint inputs, and explicit license model selection.
 
 | Use Case | Why This Blueprint Fits |
 |---|---|
-| Private application database | Creates an Autonomous Database with optional private network resources and endpoint outputs for app-team hand-off. |
+| Private application database | Creates an Autonomous Database with optional private network resources and connection profiles for app-team hand-off. |
 | Data warehouse landing zone | Supports ADW-style workloads, private endpoint placement, storage sizing, backup retention, and license review in one folder. |
 | Rapid proof of value | Can create a compact private VCN/subnet/NSG plus database for isolated demos or short-lived validation. |
-| Secure database foundation | Captures KMS, NSG, admin password, backup, and IAM decisions before apply. |
-| Downstream data-platform dependency | Produces ADB IDs, connection strings, private endpoint values, and backup IDs for APEX, analytics, and integration blueprints. |
+| Secure database foundation | Captures KMS, NSG, admin password, and backup decisions before apply. |
+| Downstream data-platform dependency | Produces database IDs, connection strings, and optional backup IDs for APEX, analytics, and integration blueprints. |
 
 ## Deployment Modes
 
@@ -74,7 +74,8 @@ Everything needed for this deployment starts in this folder: Terraform composes 
 
 | Kind | Name | Source Or Role |
 |---|---|---|
-| Resource | `oci_core_vcn.autonomous`, `oci_core_subnet.autonomous`, `oci_core_network_security_group.autonomous` | Optional private network created when `create_private_network` is enabled. |
+| Resource | `oci_core_vcn.adb`, `oci_core_subnet.adb`, `oci_core_security_list.adb`, `oci_core_network_security_group.adb` | Optional private network created when `create_private_network` is enabled. |
+| Resource | `oci_core_network_security_group_security_rule.database_ingress` | Optional database ingress from the configured client CIDRs when the private network is created. |
 | Resource | `oci_database_autonomous_database.this` | Declared directly in `main.tf` |
 | Resource | `oci_database_autonomous_database_backup.manual` | Declared directly in `main.tf` |
 
@@ -130,7 +131,9 @@ Start with `terraform.tfvars.example`, then create a local ignored `terraform.tf
 | `kms_key_id` | Optional customer-managed encryption key. |
 | `license_model` | Use `LICENSE_INCLUDED` or `BRING_YOUR_OWN_LICENSE` after DBA and commercial review. |
 | `backup_retention_period_in_days`, `create_manual_backup` | Automatic retention and optional first manual backup. |
-| `policy_statements` | Optional IAM statements for DBAs, operators, or app groups. |
+
+Manage access policies for DBAs, operators, and application groups in the
+landing-zone IAM deployment.
 
 ### Enable Flags And Switches
 
@@ -140,16 +143,13 @@ All cost-bearing resources are disabled by default where possible. Turn on only 
 
 | Output | Hand-Off Meaning |
 |---|---|
-| `blueprint_name` | Hand-off value for Autonomous Database. |
-| `name_prefix` | Hand-off value for Autonomous Database. |
-| `resource_ids` | Hand-off value for Autonomous Database. |
+| `blueprint_name` | Stable deployment identifier for runbooks and reporting. |
+| `name_prefix` | Resolved prefix for downstream naming. |
+| `resource_ids` | Consolidated network, database, and backup OCIDs when created. |
 | `private_network` | Optional VCN, subnet, and NSG OCIDs created by this blueprint. |
-| `autonomous_database_id` | Hand-off value for Autonomous Database. |
-| `autonomous_database_state` | Current ADB lifecycle state. |
-| `autonomous_database_connection_strings` | Hand-off value for Autonomous Database. |
-| `private_endpoint` | Private endpoint FQDN when configured. |
-| `private_endpoint_ip` | Private endpoint IP when configured. |
-| `manual_backup_id` | Hand-off value for Autonomous Database. |
+| `autonomous_database_id` | OCID to use when inspecting the deployed database or wiring downstream services. |
+| `autonomous_database_connection_strings` | Connection profiles returned by the database. |
+| `manual_backup_id` | OCID of the manual backup when requested. |
 
 ## Terraform And Ansible Workflow
 
@@ -174,8 +174,8 @@ CONFIRM_DESTROY=true ansible-playbook -i localhost, -c local ansible/destroy.yml
    approved subnet and NSGs.
 2. Confirm database workload, compute/storage sizing, license model, and KMS.
 3. Populate `terraform.tfvars` with real values from approved sources.
-4. Run plan and review endpoint placement, credential source, backup retention,
-   and IAM policy statements.
+4. Run plan and review endpoint placement, credential source, and backup
+   retention. Confirm the required IAM permissions with the tenancy owner.
 5. Apply only after the platform, DBA, or application owner approves the output
    shape.
 

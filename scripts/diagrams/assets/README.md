@@ -4,6 +4,10 @@ OCI diagrams continue to use Oracle's official Architecture Diagram Toolkit v24.
 through the installed `oci-architecture-diagrams` skill. External cloud resources
 use the respective provider's icon vocabulary from draw.io, as requested.
 
+The [diagram catalog](../../../docs/diagrams/README.md#catalog-and-maintenance)
+describes the local authoring prerequisites, generation commands, and review
+workflow. Keep this asset guide focused on icon provenance and mappings.
+
 - Azure SVGs in `azure/` preserve unmodified icon artwork from draw.io Desktop 32.6.1,
   `drawio/src/main/webapp/img/lib/azure2/`. They are embedded into generated
   draw.io files as SVG data URLs so PNG export needs no remote image request.

@@ -11,9 +11,16 @@ provider/module work directories after validation.
 For normal small edits, use `./scripts/validate-changed.sh` first. It compares
 the current branch and working tree to `origin/main`, maps changed files to the
 nearest blueprint or module Terraform root, and validates only that touched
-surface while still running the repository contract guard. Changed
-`.tftest.hcl` files also run `terraform test` after a mock-provider safety
-check; ignored local `terraform.tfvars` files must not control test defaults.
+surface while still running the repository contract guard. If a
+`.tftest.hcl` file changes, the script checks that the test files mock the
+providers declared in that root's `versions.tf` and then runs
+`terraform test` for the root. Keep safe defaults explicit in the tests so
+ignored local `terraform.tfvars` files cannot change those defaults.
+
+The December 29 inventory contains 270 `run` blocks in 63 Terraform test
+files across blueprints and modules. The inventory counts declared tests.
+See the [latest review](../docs/REPOSITORY-DOCUMENTATION-REVIEW-20261229.md)
+for the checks executed in the current pass.
 
 OpenSearch fixture samples live under `fixtures/opensearch/`:
 
@@ -141,4 +148,5 @@ not create OCI resources and do not establish live database or network behavior.
 A follow-up added two plan-only, mocked networking cases. One checks that the
 private-endpoint foundation exports no internet or NAT gateway and only private
 subnets; the other checks distinct production and nonproduction hub/DRG output
-contracts. Both passed. The repository now has 121 cases in 39 test files.
+contracts. Both passed. The follow-up brought the inventory at the time to
+121 cases in 39 test files.

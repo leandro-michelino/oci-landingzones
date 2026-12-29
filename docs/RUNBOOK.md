@@ -20,13 +20,10 @@ cloud output evidence.
    Terraform or Ansible failures.
 5. Review Terraform fmt/init/validate output for failed blueprint directories.
 6. Review Ansible syntax-check output for shared and blueprint-local playbooks.
-7. Confirm generated artifacts are either intentionally retained for local
-   Terraform speed or cleaned when required:
-   - `.terraform/`
-   - `.terraform.lock.hcl`
-   - `terraform.tfstate*`
-   - `tfplan` and `*.tfplan`
-   - `.DS_Store`
+7. Check that local Terraform work directories, locks, state, and saved plans
+   are outside the commit. Retain deployment state and saved plans needed for
+   follow-up operations. Use [Clean Generated Files](#clean-generated-files)
+   to remove disposable work directories.
 8. Re-run validation after fixing any Terraform, Ansible, README, or
    architecture contract failures.
 
@@ -136,9 +133,11 @@ Behavior:
 ### Azure + OCI Transit VM Packet Test
 
 For `blueprints/networking/azure-vwan-oci-drg-transit/` in
-`connectivity_mode="without-interconnect"`:
+`connectivity_mode="without-interconnect"`, enable the OCI IPSec fallback and
+set Azure `deployVpnGateway=true`. This uses the classic VNet VPN topology.
+The direct connection from the workload VNet to the virtual hub is omitted.
 
-1. Apply OCI and Azure transit sessions first.
+1. Apply the OCI and Azure VPN sessions in the approved lab.
 2. Create one Linux VM in OCI transit subnet and one in Azure workload subnet.
 3. Confirm route and security wiring before ping:
    - Azure route table: OCI CIDR via `VirtualNetworkGateway`
@@ -253,12 +252,11 @@ change.
    purpose. Public web-tier examples may intentionally allow HTTP/HTTPS, but
    administrative access should use specific CIDRs.
 5. Run `./scripts/validate-all.sh` for Terraform fmt/init/validate and Ansible
-   syntax checks across every deployable blueprint. The validation playbook is
-   intentionally not part of its own syntax-check loop; it is parsed at the
-   start of the run, which avoids recursive Ansible execution. Terraform
-   init/validate and Ansible syntax checks are driven directly by
-   `scripts/validate-all.sh`; set `VALIDATE_ALL_ANSIBLE_ROLE=1` only when
-   deliberately testing the validation role itself.
+   syntax checks across the repository, including the shared validation
+   playbook. The script drives Terraform and Ansible checks directly by
+   default. Set `VALIDATE_ALL_ANSIBLE_ROLE=1` to run the shared validation
+   role after Terraform validation as an alternative to the subsequent
+   scanner, syntax, and wrapper simulation steps.
 
 ### Terraform Registry TLS Behind Corporate Proxies
 
@@ -335,23 +333,22 @@ should deploy the full base first.
 ## Clean Generated Files
 
 1. Validation keeps local `.terraform/` and `.terraform.lock.hcl` by default
-   for faster reruns. Force cleanup when required:
+   for faster reruns. To remove disposable Terraform work directories after
+   a check, use:
 
    ```bash
    VALIDATION_CLEAN_TERRAFORM_WORKDIRS=1 ./scripts/validate-all.sh
    VALIDATION_CLEAN_TERRAFORM_WORKDIRS=1 ./scripts/validate-changed.sh
    ```
-2. For manual cleanup, run:
+2. For manual cleanup of Terraform work directories and Finder metadata under
+   `blueprints/` and `modules/`, run:
 
    ```bash
-   find . -name ".terraform" -type d -prune -exec rm -rf {} +
-   find . -name ".terraform.lock.hcl" -type f -delete
-   find . -name "terraform.tfstate*" -type f -delete
-   find . -name "tfplan*" -type f -delete
-   find . -name ".DS_Store" -type f -delete
+   make clean
    ```
 
-3. Confirm `git status --short` does not show generated local artifacts.
+3. Keep deployment state, saved plans, and dependency locks in their approved
+   locations. Run `git status --short` before committing.
 
 ## Add A New Operating Entity
 

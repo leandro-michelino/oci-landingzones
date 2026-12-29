@@ -1,0 +1,122 @@
+{
+  "schema_version": 2,
+  "blueprint": "extensions/apigee-oke-api",
+  "review_date": "2026-12-29",
+  "scope": "Root resource declarations, transitive pinned same-repository Terraform modules, and separately deployed companion templates. Not a resolved plan or deployment inventory.",
+  "counts_by_cloud": {
+    "GCP": 2
+  },
+  "resources": [
+    {
+      "cloud": "GCP",
+      "kind": "resource",
+      "address": "google_apigee_api.proxy",
+      "type": "google_apigee_api",
+      "symbol": "proxy",
+      "source": "blueprints/extensions/apigee-oke-api/main.tf",
+      "revision": "working-tree",
+      "condition": "count = local.import_enabled ? 1 : 0",
+      "creation_expression": {
+        "count": "local.import_enabled ? 1 : 0"
+      },
+      "diagram": {
+        "file": "gcp-resources.drawio",
+        "page_name": "GCP resources",
+        "node_id": "n4",
+        "source_symbol": "proxy",
+        "provider_icon": null,
+        "oci_icon": null
+      }
+    },
+    {
+      "cloud": "GCP",
+      "kind": "resource",
+      "address": "google_apigee_api_deployment.proxy",
+      "type": "google_apigee_api_deployment",
+      "symbol": "proxy",
+      "source": "blueprints/extensions/apigee-oke-api/main.tf",
+      "revision": "working-tree",
+      "condition": "count = local.deployment_enabled ? 1 : 0",
+      "creation_expression": {
+        "count": "local.deployment_enabled ? 1 : 0"
+      },
+      "diagram": {
+        "file": "gcp-resources.drawio",
+        "page_name": "GCP resources",
+        "node_id": "n6",
+        "source_symbol": "proxy",
+        "provider_icon": null,
+        "oci_icon": null
+      }
+    }
+  ],
+  "resource_pages": [
+    {
+      "file": "gcp-resources.drawio",
+      "page_name": "GCP resources",
+      "declarations": 2
+    }
+  ],
+  "input_references": [
+    {
+      "address": "var.apigee",
+      "source": "blueprints/extensions/apigee-oke-api/variables.tf",
+      "description": "Existing Apigee X environment, HTTPS hostnames and southbound TLS references.",
+      "default_expression": "null",
+      "type_expression": "object({\n    organization          = string\n    environment           = string\n    edge_hostname         = string\n    target_hostname       = string\n    client_keystore_ref   = string\n    client_key_alias      = string\n    server_truststore_ref = string\n    ingress_verified      = optional(bool, false)\n  })",
+      "scope": "Input reference; may reuse an existing resource or override a created-resource selection. Not a created resource.",
+      "diagram": {
+        "file": "existing-resources.drawio",
+        "page_name": "Existing resources / inputs",
+        "node_id": "n3"
+      }
+    }
+  ],
+  "input_page": {
+    "file": "existing-resources.drawio",
+    "page_name": "Existing resources / inputs",
+    "references": 1
+  },
+  "data_lookups": [
+    {
+      "cloud": "Contracts",
+      "kind": "data",
+      "address": "archive_file.proxy",
+      "type": "archive_file",
+      "symbol": "proxy",
+      "source": "blueprints/extensions/apigee-oke-api/main.tf",
+      "revision": "working-tree",
+      "condition": "count = local.import_enabled ? 1 : 0",
+      "creation_expression": {
+        "count": "local.import_enabled ? 1 : 0"
+      }
+    }
+  ],
+  "source_files": [
+    {
+      "path": "blueprints/extensions/apigee-oke-api/main.tf",
+      "revision": "working-tree",
+      "sha256": "8de60515a801c9c6e367eab7bc9c0d4f43e88239fd4cc2844ce2849160b44add"
+    },
+    {
+      "path": "blueprints/extensions/apigee-oke-api/outputs.tf",
+      "revision": "working-tree",
+      "sha256": "a2bbfda0dd8597d68ce75fb6eb2c0a8898a6f0c035a0359757de91e4845d4d50"
+    },
+    {
+      "path": "blueprints/extensions/apigee-oke-api/providers.tf",
+      "revision": "working-tree",
+      "sha256": "b1e7f5d04dd795aeabbc19763e71a494cd5ee0e37475211a1776b8fd459a7a92"
+    },
+    {
+      "path": "blueprints/extensions/apigee-oke-api/variables.tf",
+      "revision": "working-tree",
+      "sha256": "d76af1df7688184b09c5f7eb7d3a46fe7a434ad6efbf95cf4ddff7b283694caf"
+    },
+    {
+      "path": "blueprints/extensions/apigee-oke-api/versions.tf",
+      "revision": "working-tree",
+      "sha256": "a0aa745d43042281a11a62dece561b3cb310855f048bc72bbeb63f915883eb4c"
+    }
+  ]
+}

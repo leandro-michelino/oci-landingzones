@@ -91,7 +91,7 @@ connectivity, evidence capture, and runbook contracts made explicit.
 
 ## Outputs And Hand-Off
 
-The deployable blueprint should return:
+OCI Terraform outputs for the DR hand-off:
 
 ```text
 primary_target
@@ -101,9 +101,10 @@ dns_failover_contract
 runbook_contract
 dr_evidence_bucket_name
 dr_alert_topic_id
-aws_standby_endpoint
-aws_standby_instance_id
 ```
+
+Read `AwsStandbyEndpoint` and `AwsStandbyInstanceId` from the separate AWS
+CloudFormation stack.
 
 ## Rollout Plan
 

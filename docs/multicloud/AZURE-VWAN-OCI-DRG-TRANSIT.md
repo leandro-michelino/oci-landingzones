@@ -17,8 +17,8 @@ organize Azure-side route domains.
 | --- | --- |
 | Primary control plane | OCI DRG and OCI route policy remain primary. |
 | Azure transit domain | Azure Virtual WAN plus Virtual Hub route domain. |
-| Default path when present | Interconnect (ExpressRoute + FastConnect). |
-| Test and backup path | IPSec + BGP with operator-controlled failover and failback. |
+| Preferred dedicated path | Interconnect (ExpressRoute + FastConnect), with activated circuits and an externally managed Azure hub ExpressRoute gateway and connection. |
+| VPN alternative | Classic VNet VPN Gateway plus site-to-site IPSec. Its mode excludes the direct workload VNet connection to the virtual hub. |
 | Route governance | Segment metadata for prod, nonprod, and management lanes. |
 | DNS and probes | DNS contract plus probe FQDN for health validation and cutover checks. |
 
@@ -33,15 +33,22 @@ OCI DRG (primary transit control)
            |
            v
 Azure vWAN + vHub
-  |-- vHub route table and VNet connection
-  `-- optional VPN fallback resources
+  |-- direct workload VNet connection (deployVpnGateway=false)
+  `-- alternative: workload VNet with classic VPN Gateway (deployVpnGateway=true)
 ```
 
 ## Operational Notes
 
 - Keep OCI as primary (`oci_is_primary=true`) for this variant.
-- Use `without-interconnect` for rollout tests where dedicated circuits are intentionally not provisioned.
-- For `connectivity_mode=interconnect`, provide FastConnect and ExpressRoute IDs.
+- For a VPN-only rollout, set `connectivity_mode="without-interconnect"`,
+  `enable_ipsec_fallback=true` on OCI and `deployVpnGateway=true` in Bicep.
+- For dedicated mode, set `connectivity_mode="interconnect"`, pass the
+  FastConnect, ExpressRoute, virtual WAN, and virtual hub IDs, and keep
+  `deployVpnGateway=false`. Confirm the externally managed ExpressRoute
+  gateway and circuit connection before routing workload traffic.
+- Review topology and ownership before switching modes. Inspect the deployment
+  plan for removal of the direct hub connection. A concurrent native vWAN
+  VPN backup requires a separately managed gateway and site connection.
 - Keep vWAN and vHub IDs in local ignored tfvars or secure pipeline variables.
 - Use blueprint outputs as the contract source for NOC and SRE handoff.
 - Use Brazil regions as baseline for multicloud validation in this repository:
@@ -58,7 +65,8 @@ Use this for real packet-path verification in `without-interconnect` mode:
 
 1. Apply OCI side and Azure side resources from the blueprint runbooks.
 2. Create one Linux VM in OCI transit workload subnet.
-3. Create one Linux VM in Azure workload subnet connected to vWAN domain.
+3. Create one Linux VM in the Azure workload subnet behind the classic VPN
+   gateway. In this mode, `azureVirtualHubConnectionId` is empty.
 4. Verify control-plane health:
    - Azure VPN connection state is `Connected`.
    - At least one OCI IPSec tunnel is `UP`.

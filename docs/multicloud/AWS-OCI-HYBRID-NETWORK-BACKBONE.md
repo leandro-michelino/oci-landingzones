@@ -82,7 +82,7 @@ interconnect contracts.
 
 ## Outputs And Hand-Off
 
-The deployable blueprint should return:
+OCI Terraform outputs for the network hand-off:
 
 ```text
 oci_drg_id
@@ -90,10 +90,10 @@ oci_ipsec_id
 oci_network_contract
 connectivity_contract
 routing_contract
-aws_transit_gateway_id
-aws_transit_gateway_attachment_id
-aws_backbone_vpc_id
 ```
+
+Read `AwsTransitGatewayId`, `AwsTransitGatewayAttachmentId`, and
+`AwsBackboneVpcId` from the separate AWS CloudFormation stack.
 
 ## Rollout Plan
 

@@ -16,14 +16,18 @@ authenticated and authorized the end user.
 
 ## Local Test
 
+From the repository root, enter the sample directory. The commands read the
+bucket and namespace from the deployed parent Terraform configuration.
+
 ```bash
+cd blueprints/extensions/cdn-static-assets/samples/python-par-broker
 python3 -m venv .venv
 . .venv/bin/activate
 pip install -r requirements.txt
 
 export OCI_CONFIG_PROFILE=DEFAULT
-export OCI_ASSET_BUCKET=demo-dev-iad-bkt-assets-origin
-export OCI_OBJECT_STORAGE_NAMESPACE="$(terraform output -raw namespace)"
+export OCI_ASSET_BUCKET="$(terraform -chdir=../.. output -raw asset_bucket_name)"
+export OCI_OBJECT_STORAGE_NAMESPACE="$(terraform -chdir=../.. output -raw namespace)"
 export PAR_TTL_MINUTES=15
 
 python app.py private/demo-statement.txt

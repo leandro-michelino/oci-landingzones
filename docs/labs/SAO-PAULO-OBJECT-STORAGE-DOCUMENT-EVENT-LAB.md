@@ -20,9 +20,8 @@ used in resource names is:
 leandro-michelino
 ```
 
-Every lab resource also carries the freeform tag `Owner = Leandro_Michelino`.
-Use `Leandro_Michelino` for owner metadata, not for provider resource-name
-segments that prohibit underscores or uppercase characters.
+Set the `Owner` freeform tag through each blueprint's `freeform_tags` input.
+Use the lowercase, hyphenated `org` value for provider resource names.
 
 ## Scope
 
@@ -52,20 +51,26 @@ blueprints/ai/document-intelligence/terraform.tfvars
 blueprints/extensions/event-driven-platform/terraform.tfvars
 ```
 
-Both files target:
+Set the same profile, region, region key, and owner tag in both files:
 
-```text
-profile: DEFAULT
-region: sa-saopaulo-1
-region_key: gru
-owner: Leandro_Michelino
+```hcl
+oci_config_profile = "DEFAULT"
+region             = "sa-saopaulo-1"
+region_key         = "gru"
+org                = "leandro-michelino"
+freeform_tags      = { Owner = "Leandro_Michelino" }
 ```
+
+Supply the actual lab `compartment_ocid` in both files. Enable the intended
+resources explicitly from the local examples. Keep the Document Intelligence
+Events-to-Functions rule disabled for the direct CLI processor-job test.
 
 ## Real Test Flow
 
 1. Apply `blueprints/ai/document-intelligence`.
 2. Apply `blueprints/extensions/event-driven-platform`.
-3. Upload a real text document to the Document Intelligence intake bucket.
+3. Upload a test document in an approved format to the Document Intelligence
+   intake bucket.
 4. Run a real OCI Document Understanding processor job against that object.
 5. Confirm a result object appears in the Document Intelligence output bucket.
 6. Confirm the Object Storage create-object event reaches the configured stream.

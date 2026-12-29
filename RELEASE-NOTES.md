@@ -2,6 +2,21 @@
 
 ## Unreleased
 
+### Repository documentation and OCI/GCP integrations
+
+- Reconciled the blueprint, architecture and reusable module inventories with
+  the deployment sources. Corrected active operator guides, input and output
+  references, and the guidance for preserving local deployment artifacts.
+- Added an Oracle Database@Google Cloud integration for workloads on an existing
+  private GKE cluster, with opt-in, per-secret access for the application's
+  Kubernetes service account.
+- Added Apigee X and OKE integration for an existing environment and cluster,
+  including a Hello World API and a temporary OKE smoke-test runner that verifies
+  namespace cleanup.
+- Updated changed-scope Terraform validation to check mocks for the providers
+  declared by each root, including standalone Google Cloud roots.
+- Recorded [validation scope and limits](docs/REPOSITORY-DOCUMENTATION-REVIEW-20261229.md).
+
 ### December 2026 review
 
 - Refreshed cloud service guidance for OKE versions, OCI Service Mesh retirement,

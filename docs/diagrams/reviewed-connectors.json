@@ -26783,6 +26783,188 @@
       }
     ]
   },
+  "data-platform/oracle-database-gcp-gke": {
+    "relationships": [
+      {
+        "source": "Application Pod\nExample service account oracle-client\nExample namespace oracle-app",
+        "target": "Existing Secret Manager secrets\nDatabase user/password and optional wallet",
+        "source_kind": "group:component",
+        "target_kind": "group:thirdparty_component",
+        "label": "GKE Workload Identity Federation / Secret Manager CSI mount",
+        "dashed": false,
+        "start_arrow": "none",
+        "end_arrow": "open",
+        "exit": [
+          0.5,
+          0.0
+        ],
+        "entry": [
+          0.5,
+          1.0
+        ],
+        "waypoints": null,
+        "straight": true
+      },
+      {
+        "source": "Application Pod\nExample service account oracle-client\nExample namespace oracle-app",
+        "target": "Existing Autonomous AI Database\nPrivate TCPS endpoint",
+        "source_kind": "group:component",
+        "target_kind": "icon",
+        "label": "Private TCPS\nApproved VPC routes and DNS",
+        "dashed": false,
+        "start_arrow": "none",
+        "end_arrow": "open",
+        "exit": [
+          1.0,
+          0.5
+        ],
+        "entry": [
+          0.0,
+          0.5
+        ],
+        "waypoints": null,
+        "straight": true
+      }
+    ],
+    "source_files": [
+      {
+        "path": "blueprints/data-platform/oracle-database-gcp-gke/main.tf",
+        "revision": "working-tree",
+        "sha256": "9373656ff30634b60c8d9e84fd421fb73ea870db93c6eb472e79c97d698d5316"
+      },
+      {
+        "path": "blueprints/data-platform/oracle-database-gcp-gke/outputs.tf",
+        "revision": "working-tree",
+        "sha256": "f984e55095d0aa930a10521713efea59ba4cab9867eed0bde54d05ec6de37935"
+      },
+      {
+        "path": "blueprints/data-platform/oracle-database-gcp-gke/providers.tf",
+        "revision": "working-tree",
+        "sha256": "2979b223fc5ab650641b0b379a9b9ff4bae5d87f4de8be9a5e004bdb8b880d54"
+      },
+      {
+        "path": "blueprints/data-platform/oracle-database-gcp-gke/variables.tf",
+        "revision": "working-tree",
+        "sha256": "98d57ed767f3bf5d469dfd314e1946e4d71d86d9bbeda04aa1843c92065d19cd"
+      },
+      {
+        "path": "blueprints/data-platform/oracle-database-gcp-gke/versions.tf",
+        "revision": "working-tree",
+        "sha256": "617367cb37571065ae81053f64dfd62588972820f3a4b3948bae1cbc402646e2"
+      }
+    ]
+  },
+  "extensions/apigee-oke-api": {
+    "relationships": [
+      {
+        "source": "API client",
+        "target": "Apigee API proxy\nExisting environment group hostname",
+        "source_kind": "group:thirdparty_component",
+        "target_kind": "group:thirdparty_component",
+        "label": "HTTPS / x-api-key",
+        "dashed": false,
+        "start_arrow": "none",
+        "end_arrow": "open",
+        "exit": [
+          1.0,
+          0.5
+        ],
+        "entry": [
+          0.0,
+          0.5
+        ],
+        "waypoints": null,
+        "straight": true
+      },
+      {
+        "source": "Apigee API proxy\nExisting environment group hostname",
+        "target": "Existing OCI ingress\nRequires the Apigee client certificate",
+        "source_kind": "group:thirdparty_component",
+        "target_kind": "group:component",
+        "label": "HTTPS + mTLS / TCP 443",
+        "dashed": false,
+        "start_arrow": "none",
+        "end_arrow": "open",
+        "exit": [
+          1.0,
+          0.5
+        ],
+        "entry": [
+          0.0,
+          0.5
+        ],
+        "waypoints": null,
+        "straight": true
+      },
+      {
+        "source": "Existing OCI ingress\nRequires the Apigee client certificate",
+        "target": "Kubernetes ClusterIP\nhello-api:8080",
+        "source_kind": "group:component",
+        "target_kind": "group:component",
+        "label": "Service routing",
+        "dashed": false,
+        "start_arrow": "none",
+        "end_arrow": "open",
+        "exit": [
+          1.0,
+          0.5
+        ],
+        "entry": [
+          0.0,
+          0.5
+        ],
+        "waypoints": null,
+        "straight": true
+      },
+      {
+        "source": "Kubernetes ClusterIP\nhello-api:8080",
+        "target": "Ready Hello API Pods\nGET /hello",
+        "source_kind": "group:component",
+        "target_kind": "group:component",
+        "label": "Ready endpoints",
+        "dashed": false,
+        "start_arrow": "none",
+        "end_arrow": "open",
+        "exit": [
+          1.0,
+          0.5
+        ],
+        "entry": [
+          0.0,
+          0.5
+        ],
+        "waypoints": null,
+        "straight": true
+      }
+    ],
+    "source_files": [
+      {
+        "path": "blueprints/extensions/apigee-oke-api/main.tf",
+        "revision": "working-tree",
+        "sha256": "8de60515a801c9c6e367eab7bc9c0d4f43e88239fd4cc2844ce2849160b44add"
+      },
+      {
+        "path": "blueprints/extensions/apigee-oke-api/outputs.tf",
+        "revision": "working-tree",
+        "sha256": "a2bbfda0dd8597d68ce75fb6eb2c0a8898a6f0c035a0359757de91e4845d4d50"
+      },
+      {
+        "path": "blueprints/extensions/apigee-oke-api/providers.tf",
+        "revision": "working-tree",
+        "sha256": "b1e7f5d04dd795aeabbc19763e71a494cd5ee0e37475211a1776b8fd459a7a92"
+      },
+      {
+        "path": "blueprints/extensions/apigee-oke-api/variables.tf",
+        "revision": "working-tree",
+        "sha256": "d76af1df7688184b09c5f7eb7d3a46fe7a434ad6efbf95cf4ddff7b283694caf"
+      },
+      {
+        "path": "blueprints/extensions/apigee-oke-api/versions.tf",
+        "revision": "working-tree",
+        "sha256": "a0aa745d43042281a11a62dece561b3cb310855f048bc72bbeb63f915883eb4c"
+      }
+    ]
+  },
   "docs/diagrams/oci-3tier-adb": {
     "relationships": [
       {

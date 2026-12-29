@@ -61,14 +61,13 @@ provider-icon mappings, embedded SVG syntax and inclusion in the main draw.io pa
 | Resource | `oci_core_subnet.adb` | Declared in this blueprint; creation depends on its count or for_each inputs. |
 | Resource | `oci_core_network_security_group.adb` | Declared in this blueprint; creation depends on its count or for_each inputs. |
 | Resource | `oci_core_network_security_group_security_rule.database_ingress` | Optional stateful TCP ingress from explicit client CIDRs on database_port. |
-
 | Resource | `oci_core_security_list.adb` | Explicit empty security list prevents inherited default SSH ingress. |
 
 ## Request And Deployment Flow
 
 - Operator supplies the existing network, compartment, service, or backend IDs required by the deployment.
 - Terraform creates the optional service resource graph declared in `main.tf`.
-- Outputs expose service IDs, endpoint names, or attachment IDs for applications and runbooks.
+- Outputs expose created network and database IDs, database connection profiles, and the optional manual backup ID.
 
 ## Traffic And Trust Boundaries
 

@@ -1,0 +1,179 @@
+{
+  "schema_version": 2,
+  "blueprint": "data-platform/oracle-database-gcp-gke",
+  "review_date": "2026-12-29",
+  "scope": "Root resource declarations, transitive pinned same-repository Terraform modules, and separately deployed companion templates. Not a resolved plan or deployment inventory.",
+  "counts_by_cloud": {
+    "GCP": 1
+  },
+  "resources": [
+    {
+      "cloud": "GCP",
+      "kind": "resource",
+      "address": "google_secret_manager_secret_iam_member.workload",
+      "type": "google_secret_manager_secret_iam_member",
+      "symbol": "workload",
+      "source": "blueprints/data-platform/oracle-database-gcp-gke/main.tf",
+      "revision": "working-tree",
+      "condition": "for_each = var.enable_workload_secret_access ? var.secret_ids : toset([])",
+      "creation_expression": {
+        "for_each": "var.enable_workload_secret_access ? var.secret_ids : toset([])"
+      },
+      "diagram": {
+        "file": "gcp-resources.drawio",
+        "page_name": "GCP resources",
+        "node_id": "n4",
+        "source_symbol": "workload",
+        "provider_icon": null,
+        "oci_icon": null
+      }
+    }
+  ],
+  "resource_pages": [
+    {
+      "file": "gcp-resources.drawio",
+      "page_name": "GCP resources",
+      "declarations": 1
+    }
+  ],
+  "input_references": [
+    {
+      "address": "var.gke_project_id",
+      "source": "blueprints/data-platform/oracle-database-gcp-gke/variables.tf",
+      "description": "Project ID of the existing GKE cluster and its Workload Identity Federation pool.",
+      "default_expression": "REQUIRED",
+      "type_expression": "string",
+      "scope": "Input reference; may reuse an existing resource or override a created-resource selection. Not a created resource.",
+      "diagram": {
+        "file": "existing-resources.drawio",
+        "page_name": "Existing resources / inputs",
+        "node_id": "n3"
+      }
+    },
+    {
+      "address": "var.gke_project_number",
+      "source": "blueprints/data-platform/oracle-database-gcp-gke/variables.tf",
+      "description": "Numeric Google Cloud project number for the GKE workload identity pool.",
+      "default_expression": "null",
+      "type_expression": "string",
+      "scope": "Input reference; may reuse an existing resource or override a created-resource selection. Not a created resource.",
+      "diagram": {
+        "file": "existing-resources.drawio",
+        "page_name": "Existing resources / inputs",
+        "node_id": "n5"
+      }
+    },
+    {
+      "address": "var.namespace",
+      "source": "blueprints/data-platform/oracle-database-gcp-gke/variables.tf",
+      "description": "Kubernetes namespace for the application's dedicated service account.",
+      "default_expression": "\"oracle-app\"",
+      "type_expression": "string",
+      "scope": "Input reference; may reuse an existing resource or override a created-resource selection. Not a created resource.",
+      "diagram": {
+        "file": "existing-resources.drawio",
+        "page_name": "Existing resources / inputs",
+        "node_id": "n7"
+      }
+    },
+    {
+      "address": "var.service_account_name",
+      "source": "blueprints/data-platform/oracle-database-gcp-gke/variables.tf",
+      "description": "Name of the application's dedicated Kubernetes service account.",
+      "default_expression": "\"oracle-client\"",
+      "type_expression": "string",
+      "scope": "Input reference; may reuse an existing resource or override a created-resource selection. Not a created resource.",
+      "diagram": {
+        "file": "existing-resources.drawio",
+        "page_name": "Existing resources / inputs",
+        "node_id": "n9"
+      }
+    },
+    {
+      "address": "var.secret_project_id",
+      "source": "blueprints/data-platform/oracle-database-gcp-gke/variables.tf",
+      "description": "Project ID containing the existing global Secret Manager secrets. Defaults to the GKE project.",
+      "default_expression": "null",
+      "type_expression": "string",
+      "scope": "Input reference; may reuse an existing resource or override a created-resource selection. Not a created resource.",
+      "diagram": {
+        "file": "existing-resources.drawio",
+        "page_name": "Existing resources / inputs",
+        "node_id": "n11"
+      }
+    },
+    {
+      "address": "var.secret_ids",
+      "source": "blueprints/data-platform/oracle-database-gcp-gke/variables.tf",
+      "description": "Short IDs of the existing global secrets dedicated to this application. Supply identifiers only.",
+      "default_expression": "[]",
+      "type_expression": "set(string)",
+      "scope": "Input reference; may reuse an existing resource or override a created-resource selection. Not a created resource.",
+      "diagram": {
+        "file": "existing-resources.drawio",
+        "page_name": "Existing resources / inputs",
+        "node_id": "n13"
+      }
+    },
+    {
+      "address": "var.autonomous_database",
+      "source": "blueprints/data-platform/oracle-database-gcp-gke/variables.tf",
+      "description": "Optional Oracle Database@Google Cloud Autonomous AI Database reference for a read-only metadata lookup.",
+      "default_expression": "null",
+      "type_expression": "object({\n    project_id = string\n    location   = string\n    id         = string\n  })",
+      "scope": "Input reference; may reuse an existing resource or override a created-resource selection. Not a created resource.",
+      "diagram": {
+        "file": "existing-resources.drawio",
+        "page_name": "Existing resources / inputs",
+        "node_id": "n15"
+      }
+    }
+  ],
+  "input_page": {
+    "file": "existing-resources.drawio",
+    "page_name": "Existing resources / inputs",
+    "references": 7
+  },
+  "data_lookups": [
+    {
+      "cloud": "GCP",
+      "kind": "data",
+      "address": "google_oracle_database_autonomous_database.existing",
+      "type": "google_oracle_database_autonomous_database",
+      "symbol": "existing",
+      "source": "blueprints/data-platform/oracle-database-gcp-gke/main.tf",
+      "revision": "working-tree",
+      "condition": "count = var.autonomous_database == null ? 0 : 1",
+      "creation_expression": {
+        "count": "var.autonomous_database == null ? 0 : 1"
+      }
+    }
+  ],
+  "source_files": [
+    {
+      "path": "blueprints/data-platform/oracle-database-gcp-gke/main.tf",
+      "revision": "working-tree",
+      "sha256": "9373656ff30634b60c8d9e84fd421fb73ea870db93c6eb472e79c97d698d5316"
+    },
+    {
+      "path": "blueprints/data-platform/oracle-database-gcp-gke/outputs.tf",
+      "revision": "working-tree",
+      "sha256": "f984e55095d0aa930a10521713efea59ba4cab9867eed0bde54d05ec6de37935"
+    },
+    {
+      "path": "blueprints/data-platform/oracle-database-gcp-gke/providers.tf",
+      "revision": "working-tree",
+      "sha256": "2979b223fc5ab650641b0b379a9b9ff4bae5d87f4de8be9a5e004bdb8b880d54"
+    },
+    {
+      "path": "blueprints/data-platform/oracle-database-gcp-gke/variables.tf",
+      "revision": "working-tree",
+      "sha256": "98d57ed767f3bf5d469dfd314e1946e4d71d86d9bbeda04aa1843c92065d19cd"
+    },
+    {
+      "path": "blueprints/data-platform/oracle-database-gcp-gke/versions.tf",
+      "revision": "working-tree",
+      "sha256": "617367cb37571065ae81053f64dfd62588972820f3a4b3948bae1cbc402646e2"
+    }
+  ]
+}

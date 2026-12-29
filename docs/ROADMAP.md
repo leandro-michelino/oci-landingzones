@@ -39,41 +39,38 @@ compliance, or workload platform pattern.
 
 ## Final Phase: GCP Counterparts
 
-The user requested GCP blueprints on October 28, 2026, after completing the
-current architecture-diagram work. Finish conversion and resource coverage for
-the original 80 entry points first (80/80 complete; zero pending); then
-implement the [GCP counterpart batch](multicloud/GCP-OCI-BLUEPRINTS.md).
-
-This is a commitment to new blueprint implementation, including the GCP-side
-infrastructure templates, not just diagrams. The planned first batch mirrors
-existing AWS/Azure outcomes: hybrid networking, cross-cloud DR, Kubernetes
-active/passive, MySQL DR and AI gateway. All five infrastructure counterparts are now implemented and locally validated;
-runtime acceptance remains separately scoped. This request does not authorize provisioning or billed services.
+The original 80 diagram conversions and the first
+[GCP counterpart batch](multicloud/GCP-OCI-BLUEPRINTS.md) are complete. The
+batch includes separate infrastructure roots for hybrid networking,
+cross-cloud DR, Kubernetes active/passive, MySQL DR, and an AI gateway.
+See the [implementation and validation record](multicloud/GCP-COUNTERPARTS-20261028.md)
+for source checks and runtime work that remains external.
 
 ---
 
 ## Current Blueprint Inventory
 
-The repository currently contains 76 available blueprint
-entry points. See [Architecture Index](architecture/README.md#blueprint-architecture-inventory)
-for the complete folder-by-folder list with links to each local Architecture
-file.
+The repository contains 95 blueprint entry points. Five blueprints also have
+separate GCP execution roots. See the
+[architecture inventory](architecture/README.md#blueprint-architecture-inventory)
+for the folder-by-folder list with links to each local architecture guide.
 
 | Family | Available Entry Points |
 | --- | ---: |
-| `blueprints/ai/` | 9 |
+| `blueprints/ai/` | 11 |
 | `blueprints/cis/` | 2 |
 | `blueprints/compliance/` | 4 |
 | `blueprints/core/` | 1 |
-| `blueprints/data-platform/` | 8 |
+| `blueprints/data-platform/` | 11 |
 | `blueprints/devops/` | 1 |
-| `blueprints/disaster-recovery/` | 3 |
-| `blueprints/extensions/` | 16 |
+| `blueprints/disaster-recovery/` | 4 |
+| `blueprints/extensions/` | 19 |
 | `blueprints/identity/` | 3 |
-| `blueprints/industry/` | 2 |
-| `blueprints/networking/` | 22 |
+| `blueprints/industry/` | 4 |
+| `blueprints/networking/` | 27 |
 | `blueprints/operating-entity/` | 3 |
 | `blueprints/operations/` | 1 |
+| `blueprints/vmware/` | 4 |
 
 ---
 
@@ -796,7 +793,7 @@ clouds.
 - Centralized observability: CloudWatch/CloudTrail + OCI Logging/Audit into unified SIEM pipelines and correlated alerting.
 - FinOps governance: Cross-cloud tagging taxonomy, allocation dimensions, and anomaly detection across AWS and OCI.
 - AI gateway routing: Amazon Bedrock + OCI Generative AI routing by region, cost, latency, and residency policy.
-- Preview only: AWS Interconnect - multicloud with OCI / Oracle Interconnect for AWS managed private connectivity, tracked in `docs/multicloud/AWS-INTERCONNECT-MULTICLOUD-OCI-PREVIEW.md`; do not promote until OCI support is GA or an approved preview exception is documented.
+- Available foundation: [OCI + AWS managed Interconnect](../blueprints/networking/aws-oci-managed-interconnect/README.md) prepares both private networks and requests the OCI circuit. AWS activation remains an operator step subject to account and region eligibility.
 - Golden landing zone framework: Shared Terraform pattern with OCI and AWS provider modules and consistent output contracts.
 
 ---

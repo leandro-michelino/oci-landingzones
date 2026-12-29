@@ -1,7 +1,8 @@
 # Dedicated Interconnect Coverage And Local Validation
 
-Reviewed October 28, 2026. Source implementation, cloud provisioning and runtime
-connectivity are separate evidence categories. No cloud resource was provisioned.
+This records the October 28, 2026 review. Source implementation, cloud
+provisioning and runtime connectivity are separate evidence categories. No
+cloud resources were provisioned during that review.
 
 ## Existing And Added Coverage
 
@@ -65,10 +66,11 @@ resources expand only from enabled inputs; these are not deployed instance count
 The AWS managed object/activation is explicitly described as externally managed.
 No imaginary customer-managed VIF, BGP peer or physical cross-connect is added.
 
-The original 80-entry conversion backlog stays at 49 complete / 31 pending.
-The catalog now has 82 entry points and 51 complete overview pairs. This specific
-request brings the GCP networking base forward; other planned GCP counterparts
-remain pending in the [follow-on plan](GCP-OCI-BLUEPRINTS.md).
+At that checkpoint, 49 of the original 80 conversions were complete and the
+82 blueprint entry points had 51 complete overview pairs. The original
+conversion queue was subsequently completed. See the
+[GCP delivery record](GCP-OCI-BLUEPRINTS.md) for the five follow-on
+counterparts.
 
 Diagram layout/export, visual review, source-to-node inventory checks and native
 XML reference checks passed for all ten new pages. Six Ansible playbooks passed
