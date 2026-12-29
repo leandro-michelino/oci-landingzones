@@ -1,4 +1,4 @@
-# Cloud Naming Conventions (OCI, Azure, AWS)
+# Cloud Naming Conventions (OCI, Azure, AWS, GCP)
 
 These naming conventions are mandatory for this repository.
 
@@ -155,7 +155,16 @@ acme-prod-fra-nfw-hub
 acme-prod-fra-cmp-oe-finance
 acme-prod-fra-bkt-agents-source
 acme-prod-mad-fn-payments-01
+lz-dev-jnb-oke-hello-a1b2c3
+lz-dev-jnb-np-hello-a1b2c3
 ```
+
+Use at most 32 characters for OKE node pool names. Keep the names OCI assigns
+to managed worker nodes so the cluster lifecycle can track them. A VCN or
+subnet DNS label starts with a letter and uses only letters and digits, up to
+15 characters. See [the December 29 OKE lab](OKE-HELLO-API-VALIDATION-20261229.md),
+[OKE worker name formats](https://docs.oracle.com/en-us/iaas/Content/ContEng/Reference/contenggeneratednodenames.htm),
+and [OCI VCN DNS labels](https://docs.oracle.com/en-us/iaas/Content/Network/Concepts/dns.htm).
 
 ## Validation
 
@@ -205,3 +214,19 @@ Reference examples:
 
 - [AWS CloudFormation custom naming constraints](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-name.html)
 - [AWS tagging guidance for reserved `aws:` prefix](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_tags.html)
+
+## GCP Naming Baseline
+
+- Use globally unique, lowercase project IDs between 6 and 30 characters.
+  Start with a letter and finish with a letter or digit.
+- For Compute Engine resource names, use 1 to 63 lowercase letters, digits, and
+  hyphens. Start with a letter and finish with a letter or digit.
+- For this repository's [Apigee proxy](../blueprints/extensions/apigee-oke-api/),
+  use 3 to 40 lowercase letters, digits, or hyphens, starting with a letter and
+  ending with a letter or digit. For example, use `oci-oke-hello`.
+- Apply the API restrictions for each Google Cloud service when choosing names
+  and labels.
+
+See [Google Cloud project IDs](https://docs.cloud.google.com/resource-manager/docs/creating-managing-projects),
+[Compute Engine names](https://docs.cloud.google.com/compute/docs/naming-resources),
+and [Apigee proxy creation](https://docs.cloud.google.com/apigee/docs/reference/apis/apigee/rest/v1/organizations.apis/create).

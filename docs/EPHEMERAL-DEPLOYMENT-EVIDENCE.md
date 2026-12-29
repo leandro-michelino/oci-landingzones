@@ -5,6 +5,10 @@ blueprints during repository validation. Raw Terraform logs and outputs are kept
 the local ignored `.leo-local/deployment-evidence/` tree because they can contain
 tenant-specific OCIDs and operator metadata.
 
+The [December 29 OKE Hello World lab record](OKE-HELLO-API-VALIDATION-20261229.md)
+covers the later Basic cluster and worker lifecycle in Johannesburg, the
+Kubernetes API TLS blocker, and the independent cleanup checks.
+
 ## Historical Scope (May 2026)
 
 The deployment checks use short-lived Terraform runs with unique `TestRun` tags.

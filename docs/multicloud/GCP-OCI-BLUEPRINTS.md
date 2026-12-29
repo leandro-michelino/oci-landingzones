@@ -7,6 +7,9 @@
 | [Oracle Database@Google Cloud for GKE Applications](../../blueprints/data-platform/oracle-database-gcp-gke/) | Private database connectivity and workload identity for secrets on existing GKE and Oracle Database@Google Cloud services. |
 | [Apigee X with an OKE Hello World API](../../blueprints/extensions/apigee-oke-api/) | API key validation at the Apigee edge, TLS with client authentication at the OKE ingress, and a sample API behind a ClusterIP Service. |
 
+The [OKE Hello World lab runbook](OKE-HELLO-API-LAB.md) covers an OCI-only test
+and local Apigee checks for a zero-GCP-cost scope.
+
 Status: **All five first-batch infrastructure counterparts implemented.** See
 the dated implementation result below for local validation scope.
 

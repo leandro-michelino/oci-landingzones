@@ -56,6 +56,9 @@ oci ce cluster create-kubeconfig \
   --kube-endpoint "${OKE_KUBE_ENDPOINT:-PRIVATE_ENDPOINT}" \
   --with-auth-context
 
+# Verify the generated endpoint, certificate and credentials before any write.
+kubectl --request-timeout=15s get --raw=/version >/dev/null
+
 attempted_namespace=true
 kubectl create --request-timeout=30s -f - <<EOF
 apiVersion: v1

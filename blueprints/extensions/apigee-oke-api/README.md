@@ -15,6 +15,9 @@ and Kubernetes manifests for a separate OKE deployment.
 
 See [architecture](architecture/README.md) for the request path and the
 separate Google Cloud and OCI ownership boundaries.
+Use the [OKE lab runbook](../../../docs/multicloud/OKE-HELLO-API-LAB.md) to
+prepare a disposable origin and review the
+[live OCI validation record](../../../docs/OKE-HELLO-API-VALIDATION-20261229.md).
 
 ## Prerequisites
 

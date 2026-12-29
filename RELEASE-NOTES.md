@@ -13,6 +13,9 @@
 - Added Apigee X and OKE integration for an existing environment and cluster,
   including a Hello World API and a temporary OKE smoke-test runner that verifies
   namespace cleanup.
+- Documented the [disposable OKE lab](docs/multicloud/OKE-HELLO-API-LAB.md),
+  including OCI and GCP naming rules, a Kubernetes API TLS preflight, and the
+  [live infrastructure and cleanup results](docs/OKE-HELLO-API-VALIDATION-20261229.md).
 - Updated changed-scope Terraform validation to check mocks for the providers
   declared by each root, including standalone Google Cloud roots.
 - Recorded [validation scope and limits](docs/REPOSITORY-DOCUMENTATION-REVIEW-20261229.md).

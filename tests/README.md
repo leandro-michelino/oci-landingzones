@@ -22,6 +22,11 @@ files across blueprints and modules. The inventory counts declared tests.
 See the [latest review](../docs/REPOSITORY-DOCUMENTATION-REVIEW-20261229.md)
 for the checks executed in the current pass.
 
+For the Hello World workload, the [OKE lab runbook](../docs/multicloud/OKE-HELLO-API-LAB.md)
+describes a temporary namespace smoke test with a Kubernetes API TLS
+preflight. The [live validation record](../docs/OKE-HELLO-API-VALIDATION-20261229.md)
+records the infrastructure creation, workload blocker, and verified cleanup.
+
 OpenSearch fixture samples live under `fixtures/opensearch/`:
 
 - `validation-only.tfvars.example` keeps every cost-bearing flag disabled for

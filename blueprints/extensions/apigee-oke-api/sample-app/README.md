@@ -36,11 +36,17 @@ bash smoke-oke.sh
 ```
 
 Set `OKE_KUBE_ENDPOINT=PUBLIC_ENDPOINT` if the approved cluster uses a public
-Kubernetes endpoint. The runner creates a temporary kubeconfig, deploys the API
-in a unique namespace, verifies both endpoints through the Service, and then
-deletes that namespace and checks that it is absent. It uses an ownership
-label before deletion and leaves the existing cluster and node pools in place.
+Kubernetes endpoint. The runner creates a temporary kubeconfig and checks the
+Kubernetes API server over TLS. It then deploys the API in a unique namespace,
+verifies both endpoints through the Service, and deletes the namespace after
+checking its ownership label. It checks that the namespace is absent after
+deletion.
 See the [OCI CLI kubeconfig command](https://docs.oracle.com/en-us/iaas/tools/oci-cli/latest/oci_cli_docs/cmdref/ce/cluster/create-kubeconfig.html).
+
+For a new disposable cluster, follow the
+[OKE lab runbook](../../../../docs/multicloud/OKE-HELLO-API-LAB.md). The
+[December 29 evidence](../../../../docs/OKE-HELLO-API-VALIDATION-20261229.md)
+records the live infrastructure checks, workload blocker, and teardown.
 
 ## Apigee Upstream
 
