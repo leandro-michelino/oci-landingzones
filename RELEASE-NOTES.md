@@ -16,6 +16,9 @@
 - Documented the [disposable OKE lab](docs/multicloud/OKE-HELLO-API-LAB.md),
   including OCI and GCP naming rules, a Kubernetes API TLS preflight, and the
   [live infrastructure and cleanup results](docs/OKE-HELLO-API-VALIDATION-20261229.md).
+- Added a local mTLS test for the Hello World API and an Apigee proxy XML check.
+  The [lab runbook](docs/multicloud/OKE-HELLO-API-LAB.md) records the zero-GCP-cost
+  test scope and the OCI Cloud Shell private-network option.
 - Updated changed-scope Terraform validation to check mocks for the providers
   declared by each root, including standalone Google Cloud roots.
 - Recorded [validation scope and limits](docs/REPOSITORY-DOCUMENTATION-REVIEW-20261229.md).

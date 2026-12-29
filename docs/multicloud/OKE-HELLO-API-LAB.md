@@ -55,6 +55,15 @@ namespace, the runner checks `GET /healthz` and `GET /hello` through the
 `hello-api` ClusterIP Service. It checks the temporary namespace is absent
 after deletion.
 
+For a private endpoint, start a regional OCI Cloud Shell session and attach
+an approved private network. Select the worker subnet or another subnet
+whose DNS and ingress rules allow access to the OKE API. Generate a kubeconfig
+with `--kube-endpoint VCN_HOSTNAME` and verify `kubectl get --raw=/version`
+with the generated CA before starting the smoke test. This requires a
+Console session and permission to attach Cloud Shell to that subnet.
+[OCI Cloud Shell](https://docs.oracle.com/en-us/iaas/Content/API/Concepts/cloudshellintro.htm)
+and [Cloud Shell private networking](https://docs.oracle.com/en-us/iaas/Content/API/Concepts/cloudshellintro_topic-Cloud_Shell_Networking.htm).
+
 ## Handle GCP costs and access
 
 For a test with a zero-GCP-cost requirement, validate the Apigee proxy bundle
@@ -62,6 +71,28 @@ locally and limit GCP steps to authorized metadata reads. The evaluation
 organization has no charge by itself, while supporting Compute Engine and
 network resources can incur charges. Budget alerts report usage. [Apigee evaluation prerequisites](https://docs.cloud.google.com/apigee/docs/api-platform/get-started/prerequisites)
 and [Google Cloud budget behavior](https://docs.cloud.google.com/billing/docs/how-to/budgets).
+
+Private Service Connect and load balancer resources can incur hourly or
+traffic charges. Internal-only peered deployments require a client with VPC
+reachability. Confirm any available client and network billing before a
+live zero-cost trial; free-tier coverage depends on the billing account's
+eligibility and remaining allowance.
+[Apigee internal access](https://docs.cloud.google.com/apigee/docs/api-platform/get-started/accessing-internal-proxies),
+[VPC pricing](https://cloud.google.com/vpc/network-pricing),
+and [Google Cloud Free Tier](https://docs.cloud.google.com/free/docs/free-cloud-features).
+
+A local smoke test starts the actual Hello API over loopback HTTPS, requires a
+client certificate, and tests both route responses. It also inspects the
+Apigee proxy bundle's authentication policies and origin TLS configuration.
+Run it with Python 3 and OpenSSL from the repository root.
+
+```bash
+python3 blueprints/extensions/apigee-oke-api/sample-app/test-origin-tls.py
+```
+
+This verifies the configured Apigee policy and the sample application's HTTPS
+origin locally. A cloud end-to-end test must still send a request through an
+authorized Apigee environment to the OKE origin.
 
 For an access-only check, ask the project administrator for a short-lived,
 federated identity restricted to the approved project, with

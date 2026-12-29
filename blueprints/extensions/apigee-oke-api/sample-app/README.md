@@ -20,6 +20,10 @@ curl --fail http://127.0.0.1:8080/hello
 curl --fail http://127.0.0.1:8080/healthz
 ```
 
+Run `python3 test-origin-tls.py` to exercise the Hello API with a temporary
+local CA and client certificate. The test also checks the Apigee bundle's
+TLS, routing, and API key policy wiring. It requires OpenSSL on `PATH`.
+
 ## Temporary OKE Smoke Test
 
 Use an approved existing cluster with worker capacity and access to the
