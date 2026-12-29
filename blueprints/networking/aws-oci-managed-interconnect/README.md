@@ -49,11 +49,11 @@ no application ingress. Routes alone do not authorize traffic.
 1. Verify current OCI/AWS offering access, supported local region pair, account ownership, quota, bandwidth and charges. The disabled example's regions are placeholders, not an approved pair.
 2. Set `costs_approved=true` and `enable_foundation=true`; inspect the plan before any apply. This creates both cloud networks and the VGW/DXGW association.
 3. Confirm provider service selection specifically identifies the managed AWS Interconnect offering; do not substitute a generic partner connection.
-4. Set `region_pair_verified=true`, the verified `provider_service_id` and `enable_interconnect=true`. Review the OCI-first private circuit request targeting the selected AWS account and region.
+4. Set `region_pair_verified=true`, the verified `provider_service_id` and `enable_interconnect=true`. Review the OCI-first private circuit request targeting the selected AWS account and region. Oracle currently lists Ashburn (`us-ashburn-1`) and AWS Northern Virginia (`us-east-1`) as the supported pair for this service.
 5. Copy the activation key securely from OCI and accept the managed multicloud Interconnect in AWS against the created Direct Connect gateway. This acceptance and the AWS managed object are operator/provider managed, outside this Terraform root.
 6. Wait for provider provisioning and BGP UP. Verify the DRG and DXGW/VGW route scope and bidirectional application traffic with separately approved workloads.
 7. Test provider-path resilience and capture runtime evidence before any production acceptance. No customer VIF or manually configured managed-service BGP peer is required by this blueprint.
-8. Before teardown, coordinate termination of the managed object in both consoles. Remove the OCI circuit and gateway association, then the remaining foundations; verify both inventories.
+8. Coordinate teardown with both owners. Terminate the managed circuit from either OCI or AWS; the managed service removes the peer circuit automatically. Reconcile the OCI circuit with Terraform and verify termination in both inventories before removing the gateway association and remaining foundations.
 
 ## Local Validation
 
@@ -83,8 +83,9 @@ variables. This request authorizes code and diagrams, not cloud deployment.
 
 No VPN fallback, workloads, DNS resolver/records, customer IAM policies or
 traffic probes are created. The cloud backbones remain provider-owned.
-Private transport alone does not establish application encryption or an SLA.
-Provider/account support and live circuit behavior remain unverified.
+Oracle documents MACsec between its FastConnect devices and AWS network
+devices. Validate application-layer encryption and service acceptance
+separately. [Oracle Interconnect for AWS](https://docs.oracle.com/en-us/iaas/Content/multicloud/interconnect-aws.htm)
 
 ## Official References
 

@@ -6,6 +6,11 @@ behavior is opt-in through dedicated landing zone blueprint folders:
 - `blueprints/cis/level1/`
 - `blueprints/cis/level2/`
 
+Use CIS Oracle Cloud Infrastructure Foundations Benchmark 3.1.2 for current
+assessments. Evaluate the selected level against the actual tenancy, including
+controls managed outside Terraform and documented exceptions. The profile names
+identify the repository's Terraform presets. See the [CIS Oracle Cloud benchmark](https://www.cisecurity.org/benchmark/Oracle_Cloud).
+
 ## Supported Values
 
 | Folder | Fixed Profile | Intent |

@@ -24,10 +24,11 @@ Traffic Management failover resources for the application FQDN.
 
 Use the latest Kubernetes minor version supported by both OKE and AKS in the
 target regions, and keep both clusters on the same minor version for this
-blueprint. The examples keep `1.36` / `v1.36.0` as the intended version when it
-is supported by the selected cloud regions. If one provider or region has not
-exposed that version yet, pin both clusters to the newest common supported
-minor version for the E2E run.
+blueprint. The examples pair AKS `1.36` with OKE `v1.36.6`. Confirm the
+[OKE supported versions](https://docs.oracle.com/en-us/iaas/Content/ContEng/Concepts/contengaboutk8sversions.htm)
+and [AKS release availability](https://learn.microsoft.com/en-us/azure/aks/supported-kubernetes-versions)
+before promoting the example to a deployment. If the regions do not share
+that minor, choose the newest common supported minor.
 
 ## When To Use This Deployment
 

@@ -69,7 +69,7 @@ def dr(title,index):
  for i,cidr in enumerate(['10.84.10.0/24','10.84.20.0/24']):
   d.group('thirdparty','AZ '+str(i+1)+' subnet / '+cidr,40+550*i,95,510,95,parent=vpc)
  rds=cloud.icon(d,'AWS::RDS::DBInstance',180,300,parent=vpc,size=70,label='Optional private RDS MySQL',label_pos='top')
- d.text('MySQL 8.0 / db.t4g.micro / 20 GB / MultiAZ=false\nEncrypted / 7-day backups / deletion protection / OCI-scoped TCP 3306\nTwo AZ subnets do not make the RDS instance multi-AZ.',340,250,735,110,parent=vpc,size=15)
+ d.text('MySQL 8.0 default / 8.4 opt-in / db.t4g.micro / 20 GB / MultiAZ=false\nEncrypted / 7-day backups / deletion protection / OCI-scoped TCP 3306\nTwo AZ subnets do not make the RDS instance multi-AZ.',340,250,735,110,parent=vpc,size=15)
  edge=cloud.icon(d,'AWS::DirectConnect::Connection',600,600,parent=aws,size=95,label='EXTERNAL AWS private connection\nManaged Interconnect or partner Direct Connect',label_pos='top')
  d.connect(drg,edge,kind='fastconnect',label='PRIMARY / FastConnect + AWS private connection\nExternal activation, gateway association and symmetric routes',straight=True,label_offset=(0,65))
  vpn=d.group('optional','',70,850,1060,110,parent=reg)

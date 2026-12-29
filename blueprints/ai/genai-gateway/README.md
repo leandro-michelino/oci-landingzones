@@ -60,6 +60,13 @@ outputs here.
 4. Run `terraform plan` or `ansible-playbook ansible/plan.yml`.
 5. Apply only after gateway routes, IAM, and logging destinations are reviewed.
 
+If the OCI backend uses the [smart model router](https://docs.oracle.com/en-us/iaas/releasenotes/generative-ai/smart-model-router-preferred-regions.htm),
+enforce permitted commercial OCI regions through a reviewed routing profile or
+request allowlist on the trusted backend. The service now supports region
+controls for eligible embedding, reranking and speech calls as well as model
+inference. Test model availability and responses when no permitted region is
+eligible. API Gateway route selection alone does not enforce inference residency.
+
 ## Outputs
 
 | Output | Meaning |

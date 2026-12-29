@@ -35,15 +35,22 @@ the topology.
 
 ZPR onboarding is tenancy-wide and only supported in the tenancy home region.
 ZPR policies must be created at tenancy root, not in the workload compartment.
-Keep both ZPR flags disabled for compartment-only network tests. The corrected
-module scope must be published in a new immutable dependency revision before
-this blueprint can consume it remotely.
+Keep both ZPR flags disabled for compartment-only network tests. The pinned ZPR
+module creates configuration and policies in the tenancy root.
 
 This blueprint does not assign security attributes to VCNs or workload resources.
 Creating a policy alone does not protect unlabeled resources. Assign approved
 attributes and test permitted and denied flows separately. See
 [Oracle ZPR onboarding](https://docs.oracle.com/en-us/iaas/Content/zero-trust-packet-routing/enable-zpr.htm)
 and [policy scope](https://docs.oracle.com/en-us/iaas/Content/zero-trust-packet-routing/create-zpr-policy.htm).
+
+OCI ZPR supports explicit `deny` statements as of December 10, 2026. Pass
+reviewed statements through `zpr_policies[*].statements` with
+`enable_zpr_policies=true`. A matching `deny` takes precedence over `allow`
+and is bidirectional by default. Specify `bidirection=false` for a one-way
+denial where the policy syntax permits it. Test the intended and reverse
+flows for tagged endpoints before production rollout.
+[Oracle ZPR policy syntax](https://docs.oracle.com/en-us/iaas/Content/zero-trust-packet-routing/zpr-policy-syntax.htm)
 
 Everything needed for this deployment starts in this folder: Terraform composes the OCI resource
 graph, while the local Ansible files provide the same plan/apply/destroy rhythm everywhere

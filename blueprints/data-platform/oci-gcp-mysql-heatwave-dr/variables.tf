@@ -126,6 +126,12 @@ variable "db_shape_name" {
   default     = null
 }
 
+variable "mysql_version" {
+  description = "OCI MySQL release to pair with the selected Cloud SQL major version. Null lets OCI select the release."
+  type        = string
+  default     = null
+}
+
 variable "admin_username" {
   description = "Database administrator name."
   type        = string

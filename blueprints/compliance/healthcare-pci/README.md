@@ -123,6 +123,11 @@ CONFIRM_DESTROY=true ansible-playbook -i localhost, ansible/destroy.yml
 3. Populate `terraform.tfvars` with real values from approved sources.
 4. Run plan and review optional resource enable flags.
 5. Apply only after the platform or service owner approves the output shape.
+6. If Data Safe registration is enabled, hand off the target OCID to the audit
+   owner. Manage [audit collection for target database groups](https://docs.oracle.com/en-us/iaas/releasenotes/data-safe/audit-collection.htm)
+   and [attestations for custom reports](https://docs.oracle.com/en-us/iaas/releasenotes/data-safe/attestations.htm)
+   in Data Safe after registration when those controls are in scope. This
+   Terraform root registers the target and exposes its OCID.
 
 ## Architecture
 

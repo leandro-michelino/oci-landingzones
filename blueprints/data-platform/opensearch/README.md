@@ -105,6 +105,14 @@ so the cluster can remain available for manual database/index validation.
 | `create_snapshot_bucket`, `snapshot_bucket_name`, `kms_key_id` | Snapshot/export bucket and encryption behavior. |
 | `policy_statements` | Admin, writer, and read-only consumer access. |
 
+The `software_version` input can select a current version offered by OCI for
+the deployment. Compare OCI's [supported versions](https://docs.oracle.com/en-us/iaas/Content/search-opensearch/Concepts/supportedversions.htm)
+before creating a cluster. [OpenSearch 3.9](https://docs.oracle.com/en-us/iaas/releasenotes/search-opensearch/opensearch-v39-support.htm)
+adds native neural sparse search and new vector storage and compression
+options. The blueprint keeps its 2.11 default for existing configurations. For a
+major upgrade, check the [OCI upgrade path](https://docs.oracle.com/en-us/iaas/Content/search-opensearch/Tasks/inlineupgradingacluster.htm),
+snapshot and test API, plugin and index compatibility before changing the input.
+
 ## Deployment Order
 
 1. Confirm whether this blueprint creates the private network or consumes an

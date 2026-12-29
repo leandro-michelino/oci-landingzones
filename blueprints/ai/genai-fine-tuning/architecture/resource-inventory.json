@@ -25,7 +25,7 @@
         "node_id": "n4",
         "source_symbol": "training",
         "provider_icon": null,
-        "oci_icon": "OCI Object Storage"
+        "oci_icon": "OCI Object Storage Buckets"
       }
     },
     {
@@ -43,7 +43,7 @@
       "diagram": {
         "file": "oci-resources.drawio",
         "page_name": "OCI resources",
-        "node_id": "n14",
+        "node_id": "n15",
         "source_symbol": "this",
         "provider_icon": null,
         "oci_icon": "OCI Generative AI"
@@ -64,7 +64,7 @@
       "diagram": {
         "file": "oci-resources.drawio",
         "page_name": "OCI resources",
-        "node_id": "n24",
+        "node_id": "n25",
         "source_symbol": "this",
         "provider_icon": null,
         "oci_icon": "OCI Generative AI"
@@ -85,7 +85,7 @@
       "diagram": {
         "file": "oci-resources.drawio",
         "page_name": "OCI resources",
-        "node_id": "n34",
+        "node_id": "n35",
         "source_symbol": "this",
         "provider_icon": null,
         "oci_icon": "OCI Generative AI"
@@ -106,7 +106,7 @@
       "diagram": {
         "file": "oci-resources.drawio",
         "page_name": "OCI resources",
-        "node_id": "n44",
+        "node_id": "n45",
         "source_symbol": "access",
         "provider_icon": null,
         "oci_icon": "Policies"

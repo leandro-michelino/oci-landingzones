@@ -50,8 +50,8 @@ handoff contracts, not evidence that DR is operational.
 | Contracts | `terraform_data.oci_network_contract`, `terraform_data.connectivity_contract`, `terraform_data.replication_contract`, `terraform_data.dns_failover_contract`, `terraform_data.runbook_contract` | Machine-readable runbook and integration metadata. |
 
 The primary subnet permits application MySQL ingress from
-`oci_app_ingress_allowed_cidr`. Its AWS replication ingress rule appears only
-when `enable_ipsec_connectivity = true`.
+`oci_app_ingress_allowed_cidr`. It also permits MySQL ingress from the explicit
+`aws_replication_cidr` when either dedicated Interconnect or IPSec is enabled.
 
 AWS standby deployment artifacts are under `aws/` and executed through
 `ansible/aws-plan.yml`, `ansible/aws-apply.yml`, and `ansible/aws-destroy.yml`.
@@ -88,6 +88,14 @@ blueprints/data-platform/oci-aws-mysql-heatwave-dr/
 
 Start from `terraform.tfvars.example`, then fill a local ignored
 `terraform.tfvars` with real OCI, AWS, and endpoint values.
+
+For a new OCI DB system, set `db_shape_name` to an ECPU shape such as the
+example's `MySQL.2`. OCI stopped allowing new OCPU DB systems on March 13,
+2026. The legacy variable default is retained for existing deployments. Review
+size, availability, cost and the Terraform plan before changing an existing
+instance's shape. The [Interconnect overlay](interconnect.tfvars.example)
+assumes the base input file supplies the database settings.
+[MySQL supported shapes](https://docs.oracle.com/en-us/iaas/mysql-database/doc/supported-shapes.html)
 
 ### Base Tenancy And Naming
 

@@ -165,6 +165,9 @@ Ansible output at the end of the deployment.
 - Confirm display name, description, and license type.
 - Review replica regions and IAM permissions.
 - Plan federation and application registration separately.
+- Verify delivery of administrator enrollment email. If OCI suppresses a user's
+  address, resolve the delivery issue and have an authorized domain operator
+  [remove the suppression in the Console](https://docs.oracle.com/en-us/iaas/Content/Identity/notifications/removing-email-suppressions-user.htm).
 - Confirm the local `architecture/README.md` still matches `main.tf`, `variables.tf`, and `outputs.tf`.
 - Confirm no generated Terraform files, state files, plans, or local tfvars are committed.
 

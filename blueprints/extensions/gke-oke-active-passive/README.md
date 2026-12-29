@@ -37,6 +37,13 @@ Review the OCI and GCP plans independently. No directory reads the other's outpu
 Exchange only the required non-secret identifiers through approved handoff records.
 Never commit tokens, passwords, private keys, pairing keys, PSKs or saved plans.
 
+The GKE companion uses the Regular release channel, which receives version
+updates independently. Compare the target region's channel versions with the
+[GKE release schedule](https://cloud.google.com/kubernetes-engine/docs/release-schedule)
+and [OKE supported versions](https://docs.oracle.com/en-us/iaas/Content/ContEng/Concepts/contengaboutk8sversions.htm).
+Recheck workload API versions and add-on compatibility in both clusters before
+failover exercises and after a channel upgrade.
+
 ## Deployment Workflow
 
 1. Review ownership, billing, required APIs, versions, quota and address plan.

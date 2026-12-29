@@ -17312,7 +17312,7 @@
       },
       {
         "path": "blueprints/data-platform/oci-aws-mysql-heatwave-dr/aws/main.yaml",
-        "sha256": "6f453269381d455ab8bdbe77d509d80cfcecd45d0b379106d25dce9ceb3b585b"
+        "sha256": "3723573c97cd1788c936283641e9036e86f578912278279cd272876b20c5125a"
       }
     ]
   },
@@ -21126,7 +21126,7 @@
   "extensions/oke-service-mesh": {
     "relationships": [
       {
-        "source": "OKE add-on definition / enable_service_mesh_addon=false\naddon_name=ServiceMesh / addon_version=null\noverride_existing=false / remove resources on delete=false\naddon_configurations=[] / operator supplied key/value entries",
+        "source": "OKE add-on definition / enable_service_mesh_addon=false\naddon_name=ServiceMesh (legacy; Oracle service ended May 31, 2025) / addon_version=null\noverride_existing=false / remove resources on delete=false\naddon_configurations=[] / operator supplied key/value entries",
         "target": "Existing OKE cluster\ncluster_id=null / not created",
         "source_kind": "group:component",
         "target_kind": "icon",
@@ -24658,7 +24658,7 @@
       },
       {
         "source": "Optional Cloud Storage recovery bucket\nUniform IAM / public access prevented / versioning on\nforce_destroy=false / no transfer job or data objects",
-        "target": "Optional private standby VM / enable_workload=false\nExplicit compatible image / no public IP / Shielded VM / OS Login\nDedicated SA / deletion protection / no workload app installed",
+        "target": "Optional private standby VM / enable_workload=false\nExplicit compatible image / no public IP / Shielded VM / OS Login\nDedicated SA / deletion protection default true / no workload app installed",
         "source_kind": "icon",
         "target_kind": "icon",
         "label": "External restore + explicit data-access grants / not configured",
@@ -24731,7 +24731,7 @@
       {
         "path": "blueprints/disaster-recovery/gcp-oci-cross-cloud-dr/gcp/infrastructure.tf",
         "revision": "working-tree",
-        "sha256": "409316a47dd457ca40c2ecb6eab4a73bbf4b2228fdb102ecb3fb57966accf5db"
+        "sha256": "fcc9df30d3114330eec092fd8dc46fa5e22bde10fea9d9405608b7ed79318628"
       },
       {
         "path": "modules/networking/gcp-private-network/main.tf",
@@ -24766,7 +24766,7 @@
       {
         "path": "blueprints/disaster-recovery/gcp-oci-cross-cloud-dr/gcp/variables.tf",
         "revision": "working-tree",
-        "sha256": "5a41c851ea286b4902cd7ac051898558cbe8794829677957b050b3179c9231c1"
+        "sha256": "898c4075e0b680a2a3cfdd9c1dde5de88240232870c53157c895cf2dfb4de5e3"
       },
       {
         "path": "blueprints/disaster-recovery/gcp-oci-cross-cloud-dr/gcp/versions.tf",
@@ -24779,7 +24779,7 @@
     "relationships": [
       {
         "source": "Optional primary OKE cluster + separately gated node pool\nExisting prepared VCN / private endpoint + worker subnet IDs\nExplicit version, shape and image / no manifests",
-        "target": "Optional standby regional GKE Autopilot\nPrivate nodes + endpoint / dedicated node SA + node-role IAM\nWorkload Identity / deletion protection / no manifests",
+        "target": "Optional standby regional GKE Autopilot\nPrivate nodes + endpoint / dedicated node SA + node-role IAM\nWorkload Identity / deletion protection default true / no manifests",
         "source_kind": "icon",
         "target_kind": "icon",
         "label": "External image / manifest / state replication, recovery and DNS cutover",
@@ -24818,7 +24818,7 @@
         "straight": true
       },
       {
-        "source": "Optional standby regional GKE Autopilot\nPrivate nodes + endpoint / dedicated node SA + node-role IAM\nWorkload Identity / deletion protection / no manifests",
+        "source": "Optional standby regional GKE Autopilot\nPrivate nodes + endpoint / dedicated node SA + node-role IAM\nWorkload Identity / deletion protection default true / no manifests",
         "target": "Created VPC + private subnet / flow logs\nNamed pod range 10.97.0.0/16 + service range 10.98.0.0/20\nControl-plane example 172.28.0.0/28 / check overlap\nOptional NAT is separately billed / private API access needs routes",
         "source_kind": "icon",
         "target_kind": "group:component",
@@ -24897,7 +24897,7 @@
       {
         "path": "blueprints/extensions/gke-oke-active-passive/gcp/infrastructure.tf",
         "revision": "working-tree",
-        "sha256": "3131465fde606bfeda043237b461cc4dd8be3a1d029cac2b057ced828c0d0d9a"
+        "sha256": "0c9951ca75dfd3399b3acaf4fd7472c74e351190f179eb845e5630ccbb8edea7"
       },
       {
         "path": "modules/networking/gcp-private-network/main.tf",
@@ -24932,7 +24932,7 @@
       {
         "path": "blueprints/extensions/gke-oke-active-passive/gcp/variables.tf",
         "revision": "working-tree",
-        "sha256": "84b3bbc86371005d627c28852ff90e072a34f907aeef8e5ec6509250cd2e86ea"
+        "sha256": "3f012feb9ccb6c596ed04baa1a91313464e2ae3e7f64fc15a274e4b08e8c925c"
       },
       {
         "path": "blueprints/extensions/gke-oke-active-passive/gcp/versions.tf",
@@ -24944,8 +24944,8 @@
   "data-platform/oci-gcp-mysql-heatwave-dr": {
     "relationships": [
       {
-        "source": "Optional OCI MySQL primary / enable_database=false\nPrivate VCN/subnet + scoped TCP 3306 NSG\nReviewed shape / AD / protected admin credentials",
-        "target": "Optional independent Cloud SQL MySQL 8.0 instance\nPrivate IP only / regional HA / encrypted-only connections\nBackups + binlogs / protected admin user / deletion protection",
+        "source": "Optional OCI MySQL primary / enable_database=false\nPrivate VCN/subnet + scoped TCP 3306 NSG\nReviewed shape, version and AD / protected admin credentials",
+        "target": "Optional Cloud SQL MySQL / 8.0 default / 8.4 opt-in\nPrivate IP only / regional HA / encrypted-only connections\nBackups + binlogs / protected user / deletion protection default true",
         "source_kind": "icon",
         "target_kind": "icon",
         "label": "External-source registration / TLS + GTID/binlog compatibility / replication job NOT configured",
@@ -24965,7 +24965,7 @@
       },
       {
         "source": "Optional HeatWave cluster / enable_heatwave=false\nRequires created MySQL DB System\nAnalytics capacity does not replicate to Cloud SQL",
-        "target": "Optional OCI MySQL primary / enable_database=false\nPrivate VCN/subnet + scoped TCP 3306 NSG\nReviewed shape / AD / protected admin credentials",
+        "target": "Optional OCI MySQL primary / enable_database=false\nPrivate VCN/subnet + scoped TCP 3306 NSG\nReviewed shape, version and AD / protected admin credentials",
         "source_kind": "icon",
         "target_kind": "icon",
         "label": "db_system_id / analytics cluster binding",
@@ -24984,7 +24984,7 @@
         "straight": true
       },
       {
-        "source": "Optional independent Cloud SQL MySQL 8.0 instance\nPrivate IP only / regional HA / encrypted-only connections\nBackups + binlogs / protected admin user / deletion protection",
+        "source": "Optional Cloud SQL MySQL / 8.0 default / 8.4 opt-in\nPrivate IP only / regional HA / encrypted-only connections\nBackups + binlogs / protected user / deletion protection default true",
         "target": "Private VPC + subnet / separate allocated peering range\nService Networking connection / private_network binding\nCustom-route export and service-range return advertisements\nNeed explicit transport, DNS, security and TLS acceptance",
         "source_kind": "icon",
         "target_kind": "group:component",
@@ -25008,7 +25008,7 @@
       {
         "path": "blueprints/data-platform/oci-gcp-mysql-heatwave-dr/main.tf",
         "revision": "working-tree",
-        "sha256": "fd847a201ffa12267219b3a1bb33cca41da1dc60f5593409f0307ac3b8c10091"
+        "sha256": "d367330a073c5a9151302ae478bdbae6dc20e5f3afd3113978af177332a444ec"
       },
       {
         "path": "blueprints/data-platform/mysql-heatwave/locals.tf",
@@ -25053,7 +25053,7 @@
       {
         "path": "blueprints/data-platform/oci-gcp-mysql-heatwave-dr/variables.tf",
         "revision": "working-tree",
-        "sha256": "a9fe6e38c30794860fbe5558a2a0304d383e788427194fbd804c0b68068e0659"
+        "sha256": "2ff74e93a3bf9adf73e0a1490466c845adf0cb117d5cb525ab4fd5b562f14e52"
       },
       {
         "path": "blueprints/data-platform/oci-gcp-mysql-heatwave-dr/versions.tf",
@@ -25063,7 +25063,7 @@
       {
         "path": "blueprints/data-platform/oci-gcp-mysql-heatwave-dr/gcp/infrastructure.tf",
         "revision": "working-tree",
-        "sha256": "fb98cd19da49cc88e0ddb7ed5fc88c4e15c8e7e9e75dc490bf61ef686d778272"
+        "sha256": "4a7daf7d8c911ece8a7417276bdf874076b505d433109336381f24041a01f750"
       },
       {
         "path": "modules/networking/gcp-private-network/main.tf",
@@ -25098,7 +25098,7 @@
       {
         "path": "blueprints/data-platform/oci-gcp-mysql-heatwave-dr/gcp/variables.tf",
         "revision": "working-tree",
-        "sha256": "f83ade73161ba93a6ba561099eb97fad62d3abd133121f9016d03b12a00f6964"
+        "sha256": "ba97154170916b2894484b1990b2d73b4edb42a3b4d57694ef8a18b93261772a"
       },
       {
         "path": "blueprints/data-platform/oci-gcp-mysql-heatwave-dr/gcp/versions.tf",
@@ -25111,7 +25111,7 @@
     "relationships": [
       {
         "source": "Optional PRIVATE OCI API Gateway / existing subnet\nOptional /ai/oci/inference + /ai/gcp/inference HTTPS backends\nDeployment gated by adapter_auth_verified + reviewed URLs",
-        "target": "Optional internal-only Cloud Run adapter / explicit image\nDedicated SA / Vertex AI IAM role / explicit run.invoker identities\nDirect VPC ALL_TRAFFIC egress / deletion protection",
+        "target": "Optional internal-only Cloud Run adapter / explicit image\nDedicated SA / Vertex AI IAM role / explicit run.invoker identities\nDirect VPC ALL_TRAFFIC egress / deletion protection default true",
         "source_kind": "icon",
         "target_kind": "icon",
         "label": "External secure adapter URL handoff / private route + Google caller token required",
@@ -25150,7 +25150,7 @@
         "straight": true
       },
       {
-        "source": "Optional internal-only Cloud Run adapter / explicit image\nDedicated SA / Vertex AI IAM role / explicit run.invoker identities\nDirect VPC ALL_TRAFFIC egress / deletion protection",
+        "source": "Optional internal-only Cloud Run adapter / explicit image\nDedicated SA / Vertex AI IAM role / explicit run.invoker identities\nDirect VPC ALL_TRAFFIC egress / deletion protection default true",
         "target": "Existing Vertex AI model/API + separately prepared service APIs\nAdapter image must implement Google ADC inference calls\nNo custom model, dedicated endpoint, image build or token broker",
         "source_kind": "icon",
         "target_kind": "group:component",
@@ -25229,7 +25229,7 @@
       {
         "path": "blueprints/ai/gcp-oci-ai-gateway/gcp/infrastructure.tf",
         "revision": "working-tree",
-        "sha256": "ecbf33494208aaafbf63702976f937f28ddefe97d420c1f5bc0b46a38592e1d0"
+        "sha256": "78b3e1fadc800ce94b0c4491d5daf90d90e883384b66e2962082a44525395c79"
       },
       {
         "path": "modules/networking/gcp-private-network/main.tf",
@@ -25264,7 +25264,7 @@
       {
         "path": "blueprints/ai/gcp-oci-ai-gateway/gcp/variables.tf",
         "revision": "working-tree",
-        "sha256": "ddfede1e5f49cd668d353a339f2ffa6e02e94ec59faa9f2cf508aa8662ea2335"
+        "sha256": "7081d55821fc6b5b4703876ee11da6d7cd46a6b95ed8fff34e99bf49216cbcef"
       },
       {
         "path": "blueprints/ai/gcp-oci-ai-gateway/gcp/versions.tf",

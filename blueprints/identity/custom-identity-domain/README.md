@@ -155,6 +155,9 @@ Ansible output at the end of the deployment.
 - Confirm domain names and license type.
 - Review replica region list.
 - Coordinate federation and app integration after the domain exists.
+- Check administrator notification delivery in each domain. If an address is
+  suppressed, have an authorized operator resolve the delivery issue and
+  [remove the suppression in the affected domain](https://docs.oracle.com/en-us/iaas/Content/Identity/notifications/removing-email-suppressions-user.htm).
 - Confirm the local `architecture/README.md` still matches `main.tf`, `variables.tf`, and `outputs.tf`.
 - Confirm no generated Terraform files, state files, plans, or local tfvars are committed.
 

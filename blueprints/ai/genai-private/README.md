@@ -143,6 +143,10 @@ architecture/README.md
 
 ## Review Before Apply
 
+- Oracle now offers [dual-stack OCI Generative AI API endpoints in OC1](https://docs.oracle.com/en-us/iaas/releasenotes/generative-ai/ipv6-support.htm).
+  Treat API transport and the provisioned inference private endpoint as separate
+  connectivity checks. Confirm DNS, route and client reachability from the
+  intended private workload network before requiring IPv6 in a deployment.
 - Confirm private endpoint subnet and DNS prefix.
 - Confirm model access statements match approved groups.
 - Confirm archive bucket lifecycle and KMS settings before enabling storage.

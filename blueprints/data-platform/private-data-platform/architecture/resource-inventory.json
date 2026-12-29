@@ -428,7 +428,7 @@
         "node_id": "n100",
         "source_symbol": "data",
         "provider_icon": null,
-        "oci_icon": "OCI Object Storage"
+        "oci_icon": "OCI Object Storage Buckets"
       }
     },
     {
@@ -446,7 +446,7 @@
       "diagram": {
         "file": "oci-resources.drawio",
         "page_name": "OCI resources",
-        "node_id": "n110",
+        "node_id": "n111",
         "source_symbol": "object_storage_endpoint",
         "provider_icon": null,
         "oci_icon": "NSG"
@@ -467,7 +467,7 @@
       "diagram": {
         "file": "oci-resources.drawio",
         "page_name": "OCI resources",
-        "node_id": "n116",
+        "node_id": "n117",
         "source_symbol": "object_storage_https_ingress",
         "provider_icon": null,
         "oci_icon": "NSG"
@@ -488,7 +488,7 @@
       "diagram": {
         "file": "oci-resources.drawio",
         "page_name": "OCI resources",
-        "node_id": "n122",
+        "node_id": "n123",
         "source_symbol": "data",
         "provider_icon": null,
         "oci_icon": null
@@ -509,7 +509,7 @@
       "diagram": {
         "file": "oci-resources.drawio",
         "page_name": "OCI resources",
-        "node_id": "n124",
+        "node_id": "n125",
         "source_symbol": "streaming_endpoint",
         "provider_icon": null,
         "oci_icon": "NSG"
@@ -530,7 +530,7 @@
       "diagram": {
         "file": "oci-resources.drawio",
         "page_name": "OCI resources",
-        "node_id": "n130",
+        "node_id": "n131",
         "source_symbol": "streaming_client_ingress",
         "provider_icon": null,
         "oci_icon": "NSG"
@@ -567,7 +567,7 @@
       "diagram": {
         "file": "oci-resources.drawio",
         "page_name": "OCI resources",
-        "node_id": "n136",
+        "node_id": "n137",
         "source_symbol": "this",
         "provider_icon": null,
         "oci_icon": "OCI Streaming"
@@ -604,7 +604,7 @@
       "diagram": {
         "file": "oci-resources.drawio",
         "page_name": "OCI resources",
-        "node_id": "n167",
+        "node_id": "n168",
         "source_symbol": "this",
         "provider_icon": null,
         "oci_icon": "OCI Streaming"

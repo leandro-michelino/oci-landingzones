@@ -6,6 +6,9 @@ Copy the disabled example inputs, enable only approved APIs and review `terrafor
 
 Use `ansible/gcp-plan.yml`, `gcp-apply.yml` and `gcp-destroy.yml` from the parent blueprint. The shared Terraform runner enforces apply/destroy confirmation. Do not point this directory at OCI deployment state.
 
-All creation flags default false. Protected inputs, credentials and saved plans must remain out of Git. Deletion protection and non-empty versioned buckets require explicit reviewed removal and data handling before teardown; do not force-destroy backups.
+All creation flags default false. The standby VM has deletion protection by default. For a reviewed teardown or replacement, keep the workload enabled, set `standby_vm_deletion_protection=false`, and apply the deletion-protection change first. Once that update succeeds, plan the removal or replacement separately. Restore deletion protection after replacing the VM. Preserve required backups and remove remaining object versions under the applicable data retention policy before destroying the bucket.
+[Google provider deletion protection](https://registry.terraform.io/providers/hashicorp/google/7.46.2/docs/resources/compute_instance)
+
+Keep protected inputs, credentials and saved plans out of Git.
 
 Local schema/mocked checks are configuration evidence only. No Google API discovery, deployment, workload execution, connectivity, replication or recovery test has been run.

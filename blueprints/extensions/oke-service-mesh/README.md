@@ -1,4 +1,4 @@
-# OKE Service Mesh
+# OKE Service Mesh and APM Handoff
 
 Start here for `blueprints/extensions/oke-service-mesh`: what it builds, which inputs deserve a careful look, how to run Terraform or the local Ansible wrappers, and where the detailed architecture notes live.
 
@@ -7,7 +7,7 @@ Start here for `blueprints/extensions/oke-service-mesh`: what it builds, which i
 | Item | Details |
 |---|---|
 | Folder | `blueprints/extensions/oke-service-mesh` |
-| Best fit | OKE clusters that need managed mesh controls, mTLS policy preparation, and tracing integration. |
+| Best fit | Existing OKE mesh configuration review and optional APM infrastructure for separately managed tracing. |
 | Terraform shape | `oci_containerengine_addon.service_mesh`, `oci_apm_apm_domain.tracing` |
 | Inputs to settle first | Base tenancy values plus the deployment-specific enable flags and service IDs in `variables.tf`. |
 | Outputs to hand off | `blueprint_name`, `name_prefix`, `resource_ids`, `service_mesh_addon_id`, `apm_domain_id` |
@@ -15,23 +15,28 @@ Start here for `blueprints/extensions/oke-service-mesh`: what it builds, which i
 
 ## Deployment Purpose
 
-Deploys the OKE service mesh add-on shell with optional APM domain for distributed tracing hand-off.
+OCI Service Mesh reached end of life on May 31, 2025. Keep `enable_service_mesh_addon`
+disabled for new deployments with the historical `ServiceMesh` add-on name.
+This blueprint retains the original Terraform address and inputs for existing
+state and provides an independent optional APM domain.
+
+For new mesh deployments, choose an Istio release compatible with the target
+OKE version and manage the mesh through the Kubernetes deployment workflow.
+Configure the telemetry exporter and secrets separately if using the APM domain.
+[OCI Service Mesh lifecycle](https://docs.oracle.com/en-us/iaas/Content/ContEng/Tasks/contengservice-mesh-intro-topic.htm)
+· [Istio on OKE](https://docs.oracle.com/en-us/iaas/Content/ContEng/Tasks/conteng-using-istio.htm)
 
 ## When To Use This Deployment
 
-- OKE clusters that need managed mesh controls, mTLS policy preparation, and tracing integration.
-- You need a reusable, reviewable OCI deployment folder with local Terraform and Ansible runners.
-- Outputs from this pattern must be handed off to application, platform, or security teams.
+- The OKE platform already owns a supported mesh and needs an APM tracing domain.
+- A maintainer needs to inspect the legacy add-on's Terraform configuration before a migration.
 
 ## Use Cases
 
 | Use Case | Why This Blueprint Fits |
 |---|---|
-| Service-to-service security | Enables the OKE service mesh add-on foundation for mTLS and traffic-policy preparation. |
-| Microservice traffic governance | Gives platform teams a mesh control point before teams add complex routing or policy rules. |
-| Distributed tracing hand-off | Optionally creates an APM domain for tracing integration with mesh-enabled workloads. |
-| OKE platform maturity step | Adds mesh capabilities after the base OKE cluster exists and app teams need stronger service controls. |
-| Regulated Kubernetes workloads | Captures mesh add-on and observability IDs for security, audit, and operations review. |
+| Legacy configuration review | Retains add-on identifiers and settings for operators reviewing the previous deployment. |
+| Distributed tracing handoff | Provisions the optional APM domain for telemetry exported from separately managed workloads. |
 
 ## What This Deploys
 
@@ -95,7 +100,7 @@ All cost-bearing resources are disabled by default where possible. Turn on only 
 | `blueprint_name` | Hand-off value for OKE Service Mesh. |
 | `name_prefix` | Hand-off value for OKE Service Mesh. |
 | `resource_ids` | Hand-off value for OKE Service Mesh. |
-| `service_mesh_addon_id` | Hand-off value for OKE Service Mesh. |
+| `service_mesh_addon_id` | Add-on identifier when the legacy resource configuration is enabled. |
 | `apm_domain_id` | Hand-off value for OKE Service Mesh. |
 
 ## Terraform And Ansible Workflow

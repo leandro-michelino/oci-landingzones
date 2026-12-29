@@ -276,7 +276,7 @@
         "page_name": "AWS resources",
         "node_id": "n22",
         "source_symbol": "this",
-        "provider_icon": null,
+        "provider_icon": "aws_dx_gateway",
         "oci_icon": null
       }
     },
@@ -295,7 +295,7 @@
       "diagram": {
         "file": "aws-resources.drawio",
         "page_name": "AWS resources",
-        "node_id": "n24",
+        "node_id": "n26",
         "source_symbol": "this",
         "provider_icon": null,
         "oci_icon": null
@@ -316,7 +316,7 @@
       "diagram": {
         "file": "aws-resources.drawio",
         "page_name": "AWS resources",
-        "node_id": "n26",
+        "node_id": "n28",
         "source_symbol": "oci",
         "provider_icon": "aws_route",
         "oci_icon": null
@@ -337,7 +337,7 @@
       "diagram": {
         "file": "aws-resources.drawio",
         "page_name": "AWS resources",
-        "node_id": "n30",
+        "node_id": "n32",
         "source_symbol": "this",
         "provider_icon": "aws_security_group",
         "oci_icon": null
@@ -358,7 +358,7 @@
       "diagram": {
         "file": "aws-resources.drawio",
         "page_name": "AWS resources",
-        "node_id": "n34",
+        "node_id": "n36",
         "source_symbol": "this",
         "provider_icon": "aws_vpc_security_group_ingress_rule",
         "oci_icon": null
@@ -379,7 +379,7 @@
       "diagram": {
         "file": "aws-resources.drawio",
         "page_name": "AWS resources",
-        "node_id": "n38",
+        "node_id": "n40",
         "source_symbol": "this",
         "provider_icon": "aws_vpc_security_group_egress_rule",
         "oci_icon": null

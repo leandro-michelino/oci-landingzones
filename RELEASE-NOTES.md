@@ -2,6 +2,17 @@
 
 ## Unreleased
 
+### December 2026 review
+
+- Refreshed cloud service guidance for OKE versions, OCI Service Mesh retirement,
+  Generative AI, managed databases, identity domains, and ZPR. See the
+  [blueprint-by-blueprint review](docs/REPOSITORY-REVIEW-20261229.md).
+- Added opt-in MySQL 8.4 examples for the OCI/AWS and OCI/GCP recovery
+  foundations, and explicit two-stage teardown controls for protected GCP
+  companion workloads.
+- Refreshed editable architecture diagrams and PNGs using the corresponding
+  AWS, OCI, Azure, and Google Cloud icons.
+
 ### Added
 
 - Eight deployable roadmap blueprints: Autonomous Database, OCI Generative AI

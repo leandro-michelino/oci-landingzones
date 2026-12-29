@@ -36,6 +36,7 @@ module "mysql" {
   create_heatwave_cluster = var.enable_oci && var.costs_approved && var.enable_database && var.enable_heatwave
   availability_domain     = var.availability_domain
   db_shape_name           = var.db_shape_name
+  mysql_version           = var.mysql_version
   admin_username          = var.admin_username
   admin_password          = var.admin_password
 }

@@ -130,7 +130,7 @@
         "node_id": "n36",
         "source_symbol": "lakehouse",
         "provider_icon": null,
-        "oci_icon": "OCI Object Storage"
+        "oci_icon": "OCI Object Storage Buckets"
       }
     },
     {
@@ -148,7 +148,7 @@
       "diagram": {
         "file": "oci-resources.drawio",
         "page_name": "OCI resources",
-        "node_id": "n46",
+        "node_id": "n47",
         "source_symbol": "this",
         "provider_icon": null,
         "oci_icon": "MySQL Database System"
@@ -169,7 +169,7 @@
       "diagram": {
         "file": "oci-resources.drawio",
         "page_name": "OCI resources",
-        "node_id": "n55",
+        "node_id": "n56",
         "source_symbol": "this",
         "provider_icon": null,
         "oci_icon": "MySQL HeatWave"
@@ -190,7 +190,7 @@
       "diagram": {
         "file": "oci-resources.drawio",
         "page_name": "OCI resources",
-        "node_id": "n65",
+        "node_id": "n66",
         "source_symbol": "access",
         "provider_icon": null,
         "oci_icon": "Policies"

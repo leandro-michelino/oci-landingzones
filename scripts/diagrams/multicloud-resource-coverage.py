@@ -126,7 +126,7 @@ ICONS={
  'oci_core_service_gateway':'Service Gateway','oci_core_route_table':'Route Table',
  'oci_core_security_list':'Security Lists','oci_core_cpe':'Customer Premises Equipment',
  'oci_core_ipsec':None,'oci_core_virtual_circuit':None,
- 'oci_objectstorage_bucket':'OCI Object Storage','oci_ons_notification_topic':'Notifications',
+ 'oci_objectstorage_bucket':'OCI Object Storage Buckets','oci_ons_notification_topic':'Notifications',
  'oci_database_autonomous_database':'Oracle Autonomous Database',
  'oci_psql_db_system':'OCI Database with PostgreSQL',
  'oci_kms_vault':'Vault','oci_streaming_stream_pool':'OCI Streaming',
@@ -399,15 +399,15 @@ def main():
     if 'oci_icon' in mapping and mapping['oci_icon']!=ICONS.get(e['type']):raise RuntimeError('OCI icon mapping stale')
     if expected_icon:
      glyphs=[n for n in nodes.values() if n.get('parent') in {child.get('id') for child in descendants}]
-     if not glyphs: raise RuntimeError('Provider glyph missing')
-     for glyph in glyphs:
-      style=glyph.get('style','')
-      if e['cloud']=='Azure':
-       encoded=re.search(r'image=data:image/svg\+xml,([^;]+);',style)
-       if not encoded: raise RuntimeError('Azure SVG embedding invalid')
-       ET.fromstring(base64.b64decode(encoded[1]))
-      elif 'shape=mxgraph.'+('aws4.' if e['cloud']=='AWS' else 'gcp2.') not in style:
-       raise RuntimeError('Wrong provider stencil')
+     style=cloud_icons.glyph_style(e['type'])
+     if len(glyphs)!=1 or glyphs[0].get('style')!=style:
+      raise RuntimeError('Provider glyph differs from the registered icon: '+e['address'])
+     main_glyph=page_nodes.get(glyphs[0].get('id'))
+     if main_glyph is None or main_glyph.get('style')!=style:
+      raise RuntimeError('Main document provider glyph differs from companion: '+e['address'])
+     if e['type'] in cloud_icons.SVG_FILES:
+      svg=ET.fromstring(base64.b64decode(style.split('image=data:image/svg+xml,',1)[1].removesuffix(';'),validate=True))
+      if svg.tag!='{http://www.w3.org/2000/svg}svg': raise RuntimeError('Provider SVG embedding invalid: '+e['address'])
     png=path.with_suffix('.png').read_bytes()
     if png[:8]!=b'\x89PNG\r\n\x1a\n': raise RuntimeError('PNG missing or invalid')
    if 'input_references' in saved:

@@ -197,6 +197,9 @@ Terraform + Ansible output at the end of the deployment.
 - Confirm tag defaults are applied only to the compartments that should enforce
   them.
 - Confirm budget targets, thresholds, reset period, and recipients.
+- Plan for the [24-hour OCI Budget alert evaluation cycle](https://docs.oracle.com/en-us/iaas/Content/Billing/Concepts/budgetsoverview.htm)
+  when setting escalation expectations. Verify actual delivery with the budget's
+  recipient list before adopting it for incident response.
 - Confirm ONS subscriptions use approved distribution lists or webhook targets.
 - Confirm Optimizer scope before enabling tenancy-wide recommendations.
 - Confirm FinOps IAM statements grant the minimum useful access.

@@ -25,6 +25,26 @@ do not provide a functional disaster recovery path.
 | `main.yaml` | AWS standby stack template. |
 | `parameters.example.json` | Example parameters for test and nonproduction sessions. |
 
+## MySQL Version Selection
+
+Use `DbEngineVersion=8.4` for a new standby after checking regional availability
+and the selected DB instance class. The example uses MySQL 8.4 with
+`db.t4g.micro` and leaves Performance Insights disabled because that class
+does not support Database Insights for MySQL. The template keeps `8.0` as the
+default for existing callers. RDS standard support for MySQL 8.0 ended on
+July 31, 2026. Check the selected version and Extended Support pricing before
+reusing an 8.0 deployment file.
+[RDS MySQL support](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/MySQL.Concepts.VersionMgmt.html)
+· [Database Insights support](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_DatabaseInsights.Engines.html)
+
+For an in-place 8.0 to 8.4 upgrade, review a CloudFormation change set using the
+existing stack's parameter file. Allow the major version change only for the
+approved upgrade using `DbAllowMajorVersionUpgrade=true`. Rehearse restore and
+test client authentication, TLS and the replication procedures before applying.
+For MySQL 8.4, external replication uses `mysql.rds_set_external_source`.
+[AWS major-upgrade guide](https://aws.amazon.com/blogs/database/upgrade-strategies-for-amazon-rds-for-mysql-8-0-to-8-4/)
+· [AWS external replication](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/MySQL.Procedural.Importing.External.Repl.html)
+
 ## Run AWS Sessions
 
 Plan:

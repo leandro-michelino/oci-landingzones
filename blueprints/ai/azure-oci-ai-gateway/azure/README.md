@@ -28,6 +28,13 @@ checks and demo flows.
 Start from `parameters.example.json` and copy to a local file (for example
 `parameters.dev.json`) with your real names, mail addresses, and tags.
 
+Before enabling `deployOpenAiModel`, select an active model and version for the
+target Azure region and deployment SKU. The disabled example retains the
+historical `gpt-4o-mini` `2024-07-18` pair for reference. Check the Foundry model
+catalog and retirement schedule for a supported deployment, then test the
+application adapter against its API, response format and quota.
+[Microsoft Foundry model retirement schedule](https://learn.microsoft.com/en-us/azure/ai-foundry/concepts/model-lifecycle-retirement)
+
 ## Outputs To Feed Terraform
 
 Use Azure deployment outputs in Terraform tfvars:

@@ -25,7 +25,7 @@
         "node_id": "n4",
         "source_symbol": "reports",
         "provider_icon": null,
-        "oci_icon": "OCI Object Storage"
+        "oci_icon": "OCI Object Storage Buckets"
       }
     },
     {
@@ -43,7 +43,7 @@
       "diagram": {
         "file": "oci-resources.drawio",
         "page_name": "OCI resources",
-        "node_id": "n14",
+        "node_id": "n15",
         "source_symbol": "this",
         "provider_icon": null,
         "oci_icon": "Notifications"
@@ -64,7 +64,7 @@
       "diagram": {
         "file": "oci-resources.drawio",
         "page_name": "OCI resources",
-        "node_id": "n46",
+        "node_id": "n47",
         "source_symbol": "this",
         "provider_icon": null,
         "oci_icon": "Cloud Guard"
@@ -85,7 +85,7 @@
       "diagram": {
         "file": "oci-resources.drawio",
         "page_name": "OCI resources",
-        "node_id": "n53",
+        "node_id": "n54",
         "source_symbol": "this",
         "provider_icon": null,
         "oci_icon": "Vulnerability Scanning"
@@ -106,7 +106,7 @@
       "diagram": {
         "file": "oci-resources.drawio",
         "page_name": "OCI resources",
-        "node_id": "n63",
+        "node_id": "n64",
         "source_symbol": "this",
         "provider_icon": null,
         "oci_icon": "Vulnerability Scanning"
@@ -127,7 +127,7 @@
       "diagram": {
         "file": "oci-resources.drawio",
         "page_name": "OCI resources",
-        "node_id": "n73",
+        "node_id": "n74",
         "source_symbol": "this",
         "provider_icon": null,
         "oci_icon": "Events"
@@ -148,7 +148,7 @@
       "diagram": {
         "file": "oci-resources.drawio",
         "page_name": "OCI resources",
-        "node_id": "n79",
+        "node_id": "n80",
         "source_symbol": "this",
         "provider_icon": null,
         "oci_icon": "Alarms"
@@ -169,7 +169,7 @@
       "diagram": {
         "file": "oci-resources.drawio",
         "page_name": "OCI resources",
-        "node_id": "n99",
+        "node_id": "n100",
         "source_symbol": "access",
         "provider_icon": null,
         "oci_icon": "Policies"

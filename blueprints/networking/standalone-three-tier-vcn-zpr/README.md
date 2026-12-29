@@ -192,7 +192,17 @@ cleanup of generated Terraform artifacts.
 
 Provider configuration ignores only OCI-managed `Oracle-Tags.CreatedBy` and `Oracle-Tags.CreatedOn`; customer-defined tags remain managed. Live validation covers network provisioning and cleanup, without workload packet-flow tests.
 
-ZPR is disabled by default. Onboarding and ZPR policies are tenancy-root administrative resources, outside a compartment-only test. Onboarding requires the tenancy home region. This blueprint does not assign security attributes to workload resources, so provisioning policies alone does not prove enforcement. The corrected local ZPR module requires publication and a refreshed module pin before remote consumers receive its root-scope fix. Public HTTP/HTTPS ingress belongs only to the web subnet; app and database use an ingress-empty baseline.
+ZPR is disabled by default. The pinned module creates configuration and policies in the tenancy root. Onboarding requires the tenancy home region. Apply approved security attributes to workloads separately to enforce the policies. Public HTTP/HTTPS ingress belongs only to the web subnet; app and database use an ingress-empty baseline.
+
+## Explicit ZPR Deny Statements
+
+OCI ZPR supports explicit `deny` statements as of December 10, 2026. Pass
+reviewed statements through `zpr_policies[*].statements` with
+`enable_zpr_policies=true`. A matching `deny` takes precedence over `allow`
+and is bidirectional by default. Specify `bidirection=false` for a one-way
+denial where the policy syntax permits it. Test allowed and denied traffic
+between tagged tiers in both directions before production rollout.
+[Oracle ZPR policy syntax](https://docs.oracle.com/en-us/iaas/Content/zero-trust-packet-routing/zpr-policy-syntax.htm)
 
 ## Networking review — 2026-11-03
 

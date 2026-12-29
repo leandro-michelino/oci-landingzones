@@ -253,7 +253,7 @@
         "node_id": "n36",
         "source_symbol": "lakehouse",
         "provider_icon": null,
-        "oci_icon": "OCI Object Storage"
+        "oci_icon": "OCI Object Storage Buckets"
       }
     },
     {
@@ -288,7 +288,7 @@
       "diagram": {
         "file": "oci-resources.drawio",
         "page_name": "OCI resources",
-        "node_id": "n46",
+        "node_id": "n47",
         "source_symbol": "this",
         "provider_icon": null,
         "oci_icon": "MySQL Database System"
@@ -326,7 +326,7 @@
       "diagram": {
         "file": "oci-resources.drawio",
         "page_name": "OCI resources",
-        "node_id": "n55",
+        "node_id": "n56",
         "source_symbol": "this",
         "provider_icon": null,
         "oci_icon": "MySQL HeatWave"
@@ -364,7 +364,7 @@
       "diagram": {
         "file": "oci-resources.drawio",
         "page_name": "OCI resources",
-        "node_id": "n65",
+        "node_id": "n66",
         "source_symbol": "access",
         "provider_icon": null,
         "oci_icon": "Policies"
@@ -836,7 +836,7 @@
     {
       "path": "blueprints/data-platform/oci-gcp-mysql-heatwave-dr/main.tf",
       "revision": "working-tree",
-      "sha256": "fd847a201ffa12267219b3a1bb33cca41da1dc60f5593409f0307ac3b8c10091"
+      "sha256": "d367330a073c5a9151302ae478bdbae6dc20e5f3afd3113978af177332a444ec"
     },
     {
       "path": "blueprints/data-platform/mysql-heatwave/locals.tf",
@@ -881,7 +881,7 @@
     {
       "path": "blueprints/data-platform/oci-gcp-mysql-heatwave-dr/variables.tf",
       "revision": "working-tree",
-      "sha256": "a9fe6e38c30794860fbe5558a2a0304d383e788427194fbd804c0b68068e0659"
+      "sha256": "2ff74e93a3bf9adf73e0a1490466c845adf0cb117d5cb525ab4fd5b562f14e52"
     },
     {
       "path": "blueprints/data-platform/oci-gcp-mysql-heatwave-dr/versions.tf",
@@ -891,7 +891,7 @@
     {
       "path": "blueprints/data-platform/oci-gcp-mysql-heatwave-dr/gcp/infrastructure.tf",
       "revision": "working-tree",
-      "sha256": "fb98cd19da49cc88e0ddb7ed5fc88c4e15c8e7e9e75dc490bf61ef686d778272"
+      "sha256": "4a7daf7d8c911ece8a7417276bdf874076b505d433109336381f24041a01f750"
     },
     {
       "path": "modules/networking/gcp-private-network/main.tf",
@@ -926,7 +926,7 @@
     {
       "path": "blueprints/data-platform/oci-gcp-mysql-heatwave-dr/gcp/variables.tf",
       "revision": "working-tree",
-      "sha256": "f83ade73161ba93a6ba561099eb97fad62d3abd133121f9016d03b12a00f6964"
+      "sha256": "ba97154170916b2894484b1990b2d73b4edb42a3b4d57694ef8a18b93261772a"
     },
     {
       "path": "blueprints/data-platform/oci-gcp-mysql-heatwave-dr/gcp/versions.tf",

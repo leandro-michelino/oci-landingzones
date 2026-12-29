@@ -113,7 +113,7 @@ real OCIDs, CIDRs, names, recipients, and enable flags.
 | --- | --- |
 | `compartment_ocid` | Compartment OCID where telco cloud-native resources are created. Defaults to tenancy_ocid. |
 | `cluster_label` | Short OKE cluster label used in names. |
-| `kubernetes_version` | Kubernetes version for the OKE cluster and node pool. |
+| `kubernetes_version` | OKE Kubernetes version for the cluster and node pool. Check [supported versions and worker images](https://docs.oracle.com/en-us/iaas/Content/ContEng/Concepts/contengaboutk8sversions.htm), then qualify the selected pair with the CNF and CNI versions before upgrade. |
 | `oke_endpoint_subnet_key` | Hub subnet key used for the OKE API endpoint. |
 | `oke_service_lb_subnet_key` | Hub subnet key used for OKE service load balancers. |
 | `oke_node_subnet_key` | Hub subnet key used for OKE worker nodes. |

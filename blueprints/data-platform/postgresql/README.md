@@ -125,7 +125,7 @@ Start with `terraform.tfvars.example`, then create a local ignored `terraform.tf
 | `instance_count`, `instance_ocpu_count`, `instance_memory_size_in_gbs` | HA and sizing model. |
 | `admin_username`, `admin_password_type`, `admin_password`, `admin_password_secret_id`, `admin_password_secret_version` | `PLAIN_TEXT` requires a password; `VAULT_SECRET` requires a secret OCID and version ([OCI provider contract](https://docs.oracle.com/en-us/iaas/tools/terraform-provider-oci/latest/docs/r/psql_db_system.html)). Keep secrets out of committed tfvars and protect the state file. |
 | `subnet_id`, `nsg_ids` | Private endpoint subnet and source controls. |
-| `is_reader_endpoint_enabled` | Reader endpoint behavior when supported by the chosen shape and topology. |
+| `is_reader_endpoint_enabled` | Reader endpoint behavior when supported by the chosen shape and topology. The reader endpoint is required for service-managed read replica autoscaling. |
 | `storage_system_type`, `is_regionally_durable`, `availability_domain`, `iops` | Storage durability, placement, and performance. |
 | `backup_policy`, `maintenance_window_start` | Backup start time, retention, and maintenance window. |
 | `db_source` | Optional restore or clone source. |
@@ -188,6 +188,12 @@ architecture/README.md
 
 ## Review Before Apply
 
+- If the deployment needs [read replica autoscaling](https://docs.oracle.com/en-us/iaas/Content/postgresql/autoscale-read-replicas.htm),
+  review reader endpoint access, replica capacity limits, IAM, available quota
+  and whether to use metric or scheduled policies. The current Terraform stack
+  manages a fixed instance count and emits no autoscaling policy. Coordinate
+  management of the instance count and lifecycle policy before enabling this
+  feature separately, then review the Terraform plan for unintended edits.
 - Confirm PostgreSQL version, shape, memory, OCPU count, and instance count.
 - Confirm private subnet, NSGs, optional created network CIDRs, and reader endpoint behavior.
 - The created subnet attaches a dedicated ingress-empty security list. For an existing subnet, inspect every attached security list in addition to the supplied NSGs.

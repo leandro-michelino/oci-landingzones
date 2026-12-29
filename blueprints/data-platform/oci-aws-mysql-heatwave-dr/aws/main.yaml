@@ -26,6 +26,14 @@ Parameters:
   DbName:
     Type: String
     Default: appdr
+  DbEngineVersion:
+    Type: String
+    AllowedValues: ['8.0', '8.4']
+    Default: '8.0'
+  DbAllowMajorVersionUpgrade:
+    Type: String
+    AllowedValues: ['true', 'false']
+    Default: 'false'
   DbInstanceClass:
     Type: String
     Default: db.t4g.micro
@@ -58,6 +66,7 @@ Parameters:
 
 Conditions:
   EnableRdsStandby: !Equals [!Ref CreateRdsStandby, 'true']
+  AllowDbMajorUpgrade: !Equals [!Ref DbAllowMajorVersionUpgrade, 'true']
   EnableDbDeletionProtection: !Equals [!Ref DbDeletionProtection, 'true']
   EnableDbPerformanceInsights: !Equals [!Ref DbPerformanceInsightsEnabled, 'true']
 
@@ -218,7 +227,8 @@ Resources:
     Properties:
       DBInstanceIdentifier: !Ref DbIdentifier
       Engine: mysql
-      EngineVersion: '8.0'
+      EngineVersion: !Ref DbEngineVersion
+      AllowMajorVersionUpgrade: !If [AllowDbMajorUpgrade, true, !Ref AWS::NoValue]
       DBName: !Ref DbName
       DBInstanceClass: !Ref DbInstanceClass
       AllocatedStorage: !Ref DbAllocatedStorage

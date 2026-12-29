@@ -49,7 +49,7 @@ resource "google_compute_instance" "standby" {
     enable_vtpm                 = true
     enable_integrity_monitoring = true
   }
-  deletion_protection = true
+  deletion_protection = var.standby_vm_deletion_protection
 }
 resource "terraform_data" "guard" {
   lifecycle {

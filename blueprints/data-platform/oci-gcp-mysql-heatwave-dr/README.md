@@ -12,7 +12,7 @@
 
 OCI MySQL primary with optional HeatWave and a private GCP MySQL recovery foundation.
 
-OCI composes the generic MySQL HeatWave blueprint with optional private network, DB System and optional HeatWave cluster. GCP creates private networking, a dedicated service-peering range/connection, regional MySQL 8.0 Cloud SQL instance, encrypted-only connections, automated binlogs/backups and an explicitly supplied sensitive admin password.
+OCI composes the generic MySQL HeatWave blueprint with optional private network, DB System and optional HeatWave cluster. GCP creates private networking, a dedicated service-peering range/connection, a regional MySQL 8.0 or 8.4 Cloud SQL instance, encrypted-only connections, automated binlogs/backups and an explicitly supplied sensitive admin password.
 
 ## Architecture
 
@@ -36,6 +36,18 @@ Copy both disabled `terraform.tfvars.example` files into ignored local inputs.
 Review the OCI and GCP plans independently. No directory reads the other's outputs automatically.
 Exchange only the required non-secret identifiers through approved handoff records.
 Never commit tokens, passwords, private keys, pairing keys, PSKs or saved plans.
+
+The examples pair OCI `mysql_version = "8.4.13"` with GCP
+`cloud_sql_database_version = "MYSQL_8_4"`. Confirm that both services offer the
+target versions in the deployment regions. Cloud SQL's external replication
+API and CLI workflow requires the destination to match the source release
+series or be at most one series later. Review prerequisites for the exact HeatWave configuration before relying
+on cross-cloud replication. Existing inputs still default the GCP instance to
+8.0 and allow OCI to select its release. Review upgrades explicitly. Google
+lists January 1, 2027 as the start of extended support for Cloud SQL MySQL 8.0.
+[OCI patch release](https://docs.oracle.com/en-us/iaas/releasenotes/mysql-database/heatwave-261001-9741-84131.htm)
+· [Cloud SQL versions](https://docs.cloud.google.com/sql/docs/mysql/db-versions)
+· [External replication prerequisites](https://docs.cloud.google.com/sql/docs/mysql/replication/configure-replication-from-external)
 
 ## Deployment Workflow
 

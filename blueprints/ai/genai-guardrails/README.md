@@ -47,6 +47,13 @@ Deploy this after the GenAI endpoint or gateway emits logs. For extension-only
 use, supply existing log, bucket, topic, and detector values. For full use,
 deploy Core, Operations, and the GenAI serving blueprint first.
 
+For application-defined classification of English inputs and outputs, use
+[topic management through `ApplyGuardrails`](https://docs.oracle.com/en-us/iaas/releasenotes/generative-ai/topic-management.htm).
+Use a supported guardrail system version of `1.2.0` or later and configure the
+topics per request. Test the application's allow, block and error handling with
+representative inputs, and redact any sensitive content before logging. The
+application owns runtime enforcement and reporting to this stack's log sinks.
+
 ## Outputs
 
 | Output | Meaning |

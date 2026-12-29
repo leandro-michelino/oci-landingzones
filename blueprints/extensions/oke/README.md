@@ -18,6 +18,23 @@ Start here for `blueprints/extensions/oke`: what it builds, which inputs deserve
 Adds OCI Container Engine for Kubernetes as a platform extension with cluster, node pool,
 subnet, endpoint, IAM, and logging decisions visible.
 
+## Kubernetes Versions And Load Balancers
+
+Choose `kubernetes_version` and a compatible worker image using the
+[OKE supported versions](https://docs.oracle.com/en-us/iaas/Content/ContEng/Concepts/contengaboutk8sversions.htm).
+The December 21 release made `v1.37.1`, `v1.36.6` and `v1.35.10` supported
+choices. Check the release calendar before upgrading the control plane and
+then the node pools. OKE recommends its own worker images for 1.35 and later.
+When upgrading clusters with a customer-managed KMS key to 1.36.1 or later,
+follow the documented KMS v2 migration procedure for existing secrets.
+
+From 1.37, new Kubernetes `LoadBalancer` Services use a 100 Mbps flexible load
+balancer by default. Keep explicit ingress sizing in workload manifests where
+needed. This Terraform stack still exposes its existing `service_lb_subnet_ids`
+input. Review the separate public and private default subnet options with the
+network owner before using them outside this stack.
+[OKE load balancer subnet release](https://docs.oracle.com/en-us/iaas/releasenotes/services/conteng/index.htm)
+
 ## When To Use This Deployment
 
 - Kubernetes is the workload platform.

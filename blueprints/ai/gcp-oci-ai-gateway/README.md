@@ -50,6 +50,11 @@ Never commit tokens, passwords, private keys, pairing keys, PSKs or saved plans.
 
 ## Scope And Limitations
 
+For OCI on-demand models using [smart model routing](https://docs.oracle.com/en-us/iaas/releasenotes/generative-ai/smart-model-router-preferred-regions.htm),
+apply a trusted OCI region allowlist or routing profile in the backend. Review
+Vertex AI endpoint location and any cross-provider fallback separately. The
+infrastructure in the two roots provides endpoints for an application-owned router.
+
 A compatible immutable adapter image must implement request validation, Google ADC/Vertex calls and the chosen OCI adapter authentication. No anonymous invoker is granted, and API Gateway does not mint Google ID tokens or sign OCI inference requests. OCI route deployment requires adapter_auth_verified plus HTTPS URLs; these attestations do not prove runtime authentication. No model, custom Vertex endpoint, container build, token broker or private DNS is created. Internal Cloud Run access over cross-cloud connectivity requires separately verified ingress/PGA/DNS/routing and identity. ALL_TRAFFIC egress is blocked without suitable explicit routes/NAT/API access.
 
 Paid creation is disabled by default. Local schema validation and mocked plans are not

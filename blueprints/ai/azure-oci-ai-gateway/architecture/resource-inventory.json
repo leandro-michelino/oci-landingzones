@@ -214,7 +214,7 @@
         "node_id": "n79",
         "source_symbol": "audit",
         "provider_icon": null,
-        "oci_icon": "OCI Object Storage"
+        "oci_icon": "OCI Object Storage Buckets"
       }
     },
     {
@@ -232,7 +232,7 @@
       "diagram": {
         "file": "oci-resources.drawio",
         "page_name": "OCI resources",
-        "node_id": "n89",
+        "node_id": "n90",
         "source_symbol": "routing",
         "provider_icon": null,
         "oci_icon": "Logging"
@@ -253,7 +253,7 @@
       "diagram": {
         "file": "oci-resources.drawio",
         "page_name": "OCI resources",
-        "node_id": "n111",
+        "node_id": "n112",
         "source_symbol": "access",
         "provider_icon": null,
         "oci_icon": "Policies"

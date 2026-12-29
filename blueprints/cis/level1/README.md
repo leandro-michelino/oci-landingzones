@@ -18,6 +18,9 @@ Start here for `blueprints/cis/level1`: what it builds, which inputs deserve a c
 Builds the Level 1 CIS-aligned landing-zone baseline for teams that need pragmatic security
 controls without the stricter Level 2 posture.
 
+See [CIS Profiles](../../../docs/CIS-PROFILES.md) for the benchmark version and
+the evidence to collect for an assessment.
+
 ## When To Use This Deployment
 
 - A customer asks for CIS Level 1 alignment.

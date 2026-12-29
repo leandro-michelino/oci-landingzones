@@ -49,6 +49,13 @@ variable "enable_nat" {
   default     = false
 }
 
+variable "enable_deletion_protection" {
+  description = "Protect the Cloud Run service from Terraform deletion. Set false only in a reviewed apply before teardown."
+  type        = bool
+  default     = true
+  nullable    = false
+}
+
 variable "enable_workload" {
   description = "Create the pattern-specific workload resources; paid and disabled by default."
   type        = bool

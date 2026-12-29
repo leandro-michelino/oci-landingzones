@@ -25,7 +25,7 @@
         "node_id": "n4",
         "source_symbol": "this",
         "provider_icon": null,
-        "oci_icon": "OCI Object Storage"
+        "oci_icon": "OCI Object Storage Buckets"
       }
     },
     {
@@ -43,7 +43,7 @@
       "diagram": {
         "file": "oci-resources.drawio",
         "page_name": "OCI resources",
-        "node_id": "n14",
+        "node_id": "n15",
         "source_symbol": "this",
         "provider_icon": null,
         "oci_icon": "OCI Streaming"
@@ -64,7 +64,7 @@
       "diagram": {
         "file": "oci-resources.drawio",
         "page_name": "OCI resources",
-        "node_id": "n45",
+        "node_id": "n46",
         "source_symbol": "tasks",
         "provider_icon": null,
         "oci_icon": "OCI Streaming"
@@ -85,7 +85,7 @@
       "diagram": {
         "file": "oci-resources.drawio",
         "page_name": "OCI resources",
-        "node_id": "n76",
+        "node_id": "n77",
         "source_symbol": "this",
         "provider_icon": null,
         "oci_icon": null
@@ -106,7 +106,7 @@
       "diagram": {
         "file": "oci-resources.drawio",
         "page_name": "OCI resources",
-        "node_id": "n78",
+        "node_id": "n79",
         "source_symbol": "orchestrator",
         "provider_icon": null,
         "oci_icon": null
@@ -127,7 +127,7 @@
       "diagram": {
         "file": "oci-resources.drawio",
         "page_name": "OCI resources",
-        "node_id": "n80",
+        "node_id": "n81",
         "source_symbol": "specialist",
         "provider_icon": null,
         "oci_icon": null
@@ -148,7 +148,7 @@
       "diagram": {
         "file": "oci-resources.drawio",
         "page_name": "OCI resources",
-        "node_id": "n82",
+        "node_id": "n83",
         "source_symbol": "orchestrator",
         "provider_icon": null,
         "oci_icon": null
@@ -169,7 +169,7 @@
       "diagram": {
         "file": "oci-resources.drawio",
         "page_name": "OCI resources",
-        "node_id": "n84",
+        "node_id": "n85",
         "source_symbol": "this",
         "provider_icon": null,
         "oci_icon": null
@@ -190,7 +190,7 @@
       "diagram": {
         "file": "oci-resources.drawio",
         "page_name": "OCI resources",
-        "node_id": "n86",
+        "node_id": "n87",
         "source_symbol": "access",
         "provider_icon": null,
         "oci_icon": "Policies"

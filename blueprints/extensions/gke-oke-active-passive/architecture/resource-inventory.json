@@ -597,7 +597,7 @@
     {
       "path": "blueprints/extensions/gke-oke-active-passive/gcp/infrastructure.tf",
       "revision": "working-tree",
-      "sha256": "3131465fde606bfeda043237b461cc4dd8be3a1d029cac2b057ced828c0d0d9a"
+      "sha256": "0c9951ca75dfd3399b3acaf4fd7472c74e351190f179eb845e5630ccbb8edea7"
     },
     {
       "path": "modules/networking/gcp-private-network/main.tf",
@@ -632,7 +632,7 @@
     {
       "path": "blueprints/extensions/gke-oke-active-passive/gcp/variables.tf",
       "revision": "working-tree",
-      "sha256": "84b3bbc86371005d627c28852ff90e072a34f907aeef8e5ec6509250cd2e86ea"
+      "sha256": "3f012feb9ccb6c596ed04baa1a91313464e2ae3e7f64fc15a274e4b08e8c925c"
     },
     {
       "path": "blueprints/extensions/gke-oke-active-passive/gcp/versions.tf",

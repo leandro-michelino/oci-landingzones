@@ -188,6 +188,11 @@ architecture/README.md
 
 ## Review Before Apply
 
+Autonomous AI Database now ships [Oracle APEX 26.2](https://docs.oracle.com/en-us/iaas/releasenotes/autonomous-database-serverless/2026-12-oracleapex-26ai.htm).
+Verify the managed APEX version on the target database and run application and
+authentication acceptance checks. This blueprint selects the database and
+front door configuration. The service manages the APEX release.
+
 - Confirm the ADB OCID and private endpoint IP are correct.
 - Confirm load balancer subnets and NSGs allow only approved app/admin paths.
 - Confirm HTTPS listener certificates and DNS ownership.

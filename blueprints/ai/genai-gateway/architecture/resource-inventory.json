@@ -25,7 +25,7 @@
         "node_id": "n4",
         "source_symbol": "audit",
         "provider_icon": null,
-        "oci_icon": "OCI Object Storage"
+        "oci_icon": "OCI Object Storage Buckets"
       }
     },
     {
@@ -43,7 +43,7 @@
       "diagram": {
         "file": "oci-resources.drawio",
         "page_name": "OCI resources",
-        "node_id": "n14",
+        "node_id": "n15",
         "source_symbol": "gateway",
         "provider_icon": null,
         "oci_icon": "Logging"
@@ -64,7 +64,7 @@
       "diagram": {
         "file": "oci-resources.drawio",
         "page_name": "OCI resources",
-        "node_id": "n36",
+        "node_id": "n37",
         "source_symbol": "this",
         "provider_icon": null,
         "oci_icon": "API Gateway"
@@ -85,7 +85,7 @@
       "diagram": {
         "file": "oci-resources.drawio",
         "page_name": "OCI resources",
-        "node_id": "n51",
+        "node_id": "n52",
         "source_symbol": "this",
         "provider_icon": null,
         "oci_icon": null
@@ -106,7 +106,7 @@
       "diagram": {
         "file": "oci-resources.drawio",
         "page_name": "OCI resources",
-        "node_id": "n53",
+        "node_id": "n54",
         "source_symbol": "this",
         "provider_icon": null,
         "oci_icon": null
@@ -127,7 +127,7 @@
       "diagram": {
         "file": "oci-resources.drawio",
         "page_name": "OCI resources",
-        "node_id": "n55",
+        "node_id": "n56",
         "source_symbol": "access",
         "provider_icon": null,
         "oci_icon": "Policies"

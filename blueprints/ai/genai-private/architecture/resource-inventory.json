@@ -46,7 +46,7 @@
         "node_id": "n6",
         "source_symbol": "archive",
         "provider_icon": null,
-        "oci_icon": "OCI Object Storage"
+        "oci_icon": "OCI Object Storage Buckets"
       }
     },
     {
@@ -64,7 +64,7 @@
       "diagram": {
         "file": "oci-resources.drawio",
         "page_name": "OCI resources",
-        "node_id": "n16",
+        "node_id": "n17",
         "source_symbol": "access",
         "provider_icon": null,
         "oci_icon": "Policies"

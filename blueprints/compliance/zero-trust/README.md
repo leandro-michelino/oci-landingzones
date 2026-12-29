@@ -39,8 +39,8 @@ in the repo.
 
 | Kind | Name | Source Or Role |
 | --- | --- | --- |
-| Module | `core` | `../../../blueprints/core` |
-| Module | `network` | `../../../blueprints/networking/standalone-three-tier-vcn-zpr` |
+| Module | `core` | `blueprints/core @ fffa8dae83ef178236b3187dc4ba7b82ea2a5f84` |
+| Module | `network` | `blueprints/networking/standalone-three-tier-vcn-zpr @ 7ed3eb9b344ce7ff5cc184975ec947d511fcdace` |
 
 Use `variables.tf` as the input contract, then keep real OCIDs, CIDRs, names, and enable flags in an ignored local `terraform.tfvars`.
 
@@ -179,6 +179,11 @@ Ansible output at the end of the deployment.
 ## Review Before Apply
 
 - Confirm ZPR configuration and policy readiness.
+- Include explicit `deny` statements in `zpr_policies` when the design requires
+  them. Review the combined allow and deny policy for the affected endpoints.
+  Verify the intended denial in VCN flow logs or Network Path Analyzer before
+  relying on it for an isolation boundary. See the
+  [OCI ZPR deny release note](https://docs.oracle.com/en-us/iaas/releasenotes/zero-trust-packet-routing/add-zpr-deny-statements-for-explicit-resource-protection.htm).
 - Review private endpoint and service gateway paths.
 - Avoid treating the internal network as an implicit trust zone.
 - Confirm the local `architecture/README.md` still matches `main.tf`, `variables.tf`, and `outputs.tf`.

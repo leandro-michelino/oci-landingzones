@@ -82,6 +82,12 @@ workload cluster can override the VCF BYOL allocation and initial workload CIDR.
 At least one WORKLOAD entry is required for SDDC creation; inspection can cover
 only the management network before that entry is supplied.
 
+For an existing SDDC, use the service's [rolling upgrade workflow](https://docs.oracle.com/en-us/iaas/releasenotes/oracle-cloud-vmware-solution/enhanced-upgrades.htm)
+when targeting an eligible VMware bundle. Verify the current management
+component and host versions, free capacity and maintenance window. Changing
+the provisioning input `vmware_software_version` does not execute a rolling
+upgrade of existing infrastructure.
+
 Generated SDDC names use `org-environment-region_key-sddc` and must fit 16
 characters. Cluster names must fit 22. Shorten the naming segments or supply
 valid display-name overrides; names are never silently truncated.

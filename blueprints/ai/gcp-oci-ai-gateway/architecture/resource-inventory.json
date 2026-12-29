@@ -605,7 +605,7 @@
     {
       "path": "blueprints/ai/gcp-oci-ai-gateway/gcp/infrastructure.tf",
       "revision": "working-tree",
-      "sha256": "ecbf33494208aaafbf63702976f937f28ddefe97d420c1f5bc0b46a38592e1d0"
+      "sha256": "78b3e1fadc800ce94b0c4491d5daf90d90e883384b66e2962082a44525395c79"
     },
     {
       "path": "modules/networking/gcp-private-network/main.tf",
@@ -640,7 +640,7 @@
     {
       "path": "blueprints/ai/gcp-oci-ai-gateway/gcp/variables.tf",
       "revision": "working-tree",
-      "sha256": "ddfede1e5f49cd668d353a339f2ffa6e02e94ec59faa9f2cf508aa8662ea2335"
+      "sha256": "7081d55821fc6b5b4703876ee11da6d7cd46a6b95ed8fff34e99bf49216cbcef"
     },
     {
       "path": "blueprints/ai/gcp-oci-ai-gateway/gcp/versions.tf",

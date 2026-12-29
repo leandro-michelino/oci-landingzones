@@ -33,9 +33,10 @@ resource "google_sql_database_instance" "standby" {
   project             = var.project_id
   region              = var.region
   name                = var.name
-  database_version    = "MYSQL_8_0"
-  deletion_protection = true
+  database_version    = var.cloud_sql_database_version
+  deletion_protection = var.enable_deletion_protection
   settings {
+    edition           = var.cloud_sql_database_version == "MYSQL_8_4" ? "ENTERPRISE" : null
     tier              = "db-custom-2-7680"
     availability_type = "REGIONAL"
     disk_autoresize   = true

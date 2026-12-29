@@ -210,3 +210,5 @@ Current commercial connection locations and design choices: [OCI multicloud Inte
 Networking source review, corrections and local validation: [2026-11-03 review](docs/NETWORKING-REVIEW-20261103.md) · [Networking index](blueprints/networking/README.md).
 
 Repository-wide source/transport review and local evidence: [2026-11-04 review](docs/REPOSITORY-REVIEW-20261104.md).
+
+Latest blueprint-by-blueprint update and validation evidence: [2026-12-29 review](docs/REPOSITORY-REVIEW-20261229.md).

@@ -195,7 +195,7 @@
         "node_id": "n71",
         "source_symbol": "lakehouse",
         "provider_icon": null,
-        "oci_icon": "OCI Object Storage"
+        "oci_icon": "OCI Object Storage Buckets"
       }
     },
     {
@@ -213,7 +213,7 @@
       "diagram": {
         "file": "oci-resources.drawio",
         "page_name": "OCI resources",
-        "node_id": "n81",
+        "node_id": "n82",
         "source_symbol": "primary",
         "provider_icon": null,
         "oci_icon": "MySQL Database System"
@@ -234,7 +234,7 @@
       "diagram": {
         "file": "oci-resources.drawio",
         "page_name": "OCI resources",
-        "node_id": "n90",
+        "node_id": "n91",
         "source_symbol": "primary",
         "provider_icon": null,
         "oci_icon": "MySQL HeatWave"
@@ -255,7 +255,7 @@
       "diagram": {
         "file": "oci-resources.drawio",
         "page_name": "OCI resources",
-        "node_id": "n100",
+        "node_id": "n101",
         "source_symbol": "dr_alert",
         "provider_icon": null,
         "oci_icon": "Notifications"
@@ -741,7 +741,7 @@
     },
     {
       "path": "blueprints/data-platform/oci-aws-mysql-heatwave-dr/aws/main.yaml",
-      "sha256": "6f453269381d455ab8bdbe77d509d80cfcecd45d0b379106d25dce9ceb3b585b"
+      "sha256": "3723573c97cd1788c936283641e9036e86f578912278279cd272876b20c5125a"
     }
   ]
 }

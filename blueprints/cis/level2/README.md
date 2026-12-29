@@ -18,6 +18,9 @@ Start here for `blueprints/cis/level2`: what it builds, which inputs deserve a c
 Builds the stricter CIS-aligned landing-zone baseline for regulated environments where
 hardened controls and tighter operational review are expected.
 
+See [CIS Profiles](../../../docs/CIS-PROFILES.md) for the benchmark version and
+the evidence to collect for an assessment.
+
 ## When To Use This Deployment
 
 - A customer explicitly selects CIS Level 2.

@@ -33,7 +33,7 @@ resource "google_container_cluster" "standby" {
   network             = module.network.network_id
   subnetwork          = module.network.subnet_id
   enable_autopilot    = true
-  deletion_protection = true
+  deletion_protection = var.enable_deletion_protection
   ip_allocation_policy {
     cluster_secondary_range_name  = "pods"
     services_secondary_range_name = "services"

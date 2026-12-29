@@ -24,10 +24,11 @@ Traffic Management failover resources for the application FQDN.
 
 Use the latest Kubernetes minor version supported by both OKE and EKS in the
 target regions, and keep both clusters on the same minor version for this
-blueprint. The examples keep `1.36` / `v1.36.0` as the intended version when it
-is supported by the selected cloud regions. In the real E2E test run on May 26,
-2026, AWS EKS in `eu-west-1` did not accept `1.36`, so the test used `1.35` on
-EKS and `v1.35.2` on OKE.
+blueprint. The examples pair EKS `1.36` with OKE `v1.36.6`. Confirm regional
+availability using the [OKE supported versions](https://docs.oracle.com/en-us/iaas/Content/ContEng/Concepts/contengaboutk8sversions.htm)
+and [EKS version lifecycle](https://docs.aws.amazon.com/eks/latest/userguide/kubernetes-versions.html).
+The May 26, 2026 E2E test in `eu-west-1` used EKS `1.35` and OKE `v1.35.2`
+because EKS had not accepted `1.36` there at the time.
 
 ## When To Use This Deployment
 
@@ -135,7 +136,7 @@ Start with `terraform.tfvars.example`, then create a local ignored
 | `enable_oke_cluster` | Create the OCI primary OKE cluster. Disabled by default to avoid cost in smoke tests. |
 | `enable_oke_node_pool` | Create the OCI primary OKE node pool. Disabled by default to avoid compute cost. |
 | `oke_cluster_id` | Existing OKE cluster OCID used when only creating node pools. |
-| `oke_kubernetes_version` | Kubernetes version for OKE resources. Use the latest common minor version supported by both OKE and EKS; override to `v1.35.2` when EKS region support requires `1.35`. |
+| `oke_kubernetes_version` | Kubernetes version for OKE resources. Use a supported OKE patch on the latest minor version shared by both target regions. |
 | `oke_vcn_id` | VCN OCID for OKE cluster networking. |
 | `oke_endpoint_subnet_id` | Optional endpoint subnet OCID for OKE API server. |
 | `oke_node_subnet_ids` | Node subnet OCIDs for OKE worker nodes. |

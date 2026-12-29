@@ -54,6 +54,27 @@ reviewed state and role migration; do not apply a replacement plan blindly.
 | Database stack orchestration | FSDR DRPGs and plan hand-off points. | Data Guard, Autonomous Database refreshable clone/cross-region design, or the database-specific DR topology required by the service. |
 | Customer demo or lab | A stable DRPG baseline plus the optional lab in `examples/real-dr-lab`. | Disposable workload resources, IAM approval, and cleanup discipline after the drill. |
 
+### PostgreSQL and Isolated Compute Drills
+
+OCI Full Stack Disaster Recovery supports switchover and failover for an
+existing PostgreSQL DB System and its cross-region warm standby. Verify
+replication health first. Register each system in its regional protection
+group with the other system as its peer.
+[Oracle PostgreSQL member setup](https://docs.oracle.com/en-us/iaas/disaster-recovery/doc/manage-disaster-recovery-protection-groups/add-a-postgresql-db-system-to-a-disaster-recovery-protection-group.html)
+
+For moving compute instances, OCI supports destination reserved private IPs
+and drill-specific VNIC mappings. Use drill-specific mappings for an isolated
+standby network. When configuring the reserved private IP, follow the
+provider's mutually exclusive rules for the legacy private IP and hostname
+fields and the source VNIC's reservation tag.
+[Oracle moving instance setup](https://docs.oracle.com/en-us/iaas/disaster-recovery/doc/manage-disaster-recovery-protection-groups/add-a-moving-instance-to-a-disaster-recovery-protection-group.html) ·
+[OCI provider DRPG schema](https://docs.oracle.com/en-us/iaas/tools/terraform-provider-oci/latest/docs/r/disaster_recovery_dr_protection_group.html)
+
+This root's member inputs carry the member OCID, type, and movability. Use a
+reviewed protection-group configuration that owns the peer-system and VNIC
+settings for these workloads. Inspect Terraform plans for membership drift
+when using an external configuration workflow.
+
 ## What This Deploys
 
 Everything needed for this deployment starts in this folder: Terraform composes the OCI resource

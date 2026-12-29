@@ -451,7 +451,7 @@
           ]
         }
       ],
-      "overview_png_sha256": "e6e862c94bc27b11ae080b6f6d4d3756fdf46a1f5489c35dae4957c8b83b6274",
+      "overview_png_sha256": "0d06836876fcd42de21f8f7f34a992bd71620d312cda35558d5a6ec3db12318e",
       "layout_warnings": []
     },
     {
@@ -600,7 +600,7 @@
       "blueprint": "extensions/oke-service-mesh",
       "connections": 1,
       "cross_cloud_bridges": [],
-      "overview_png_sha256": "98a6659bde32535c8eeae33bcf0c4a3293f308c493cf49382bd2c918fa8222d8",
+      "overview_png_sha256": "4ea39e38725751731754cccf3276780ece26fdbd4df9fc1fc4dfdf88f7aa08d9",
       "layout_warnings": []
     },
     {
@@ -732,7 +732,7 @@
           ]
         }
       ],
-      "overview_png_sha256": "795f4db7247b5a0b2eb6b499ecf8cc22fed497299afd2eee2d8aec999cabf412",
+      "overview_png_sha256": "709fdd2e604d1cc1c0d339700e4565e3275bfc72a310e2811077627009641edf",
       "layout_warnings": []
     },
     {
@@ -834,7 +834,7 @@
           ]
         }
       ],
-      "overview_png_sha256": "22b9e9786b832e31b7155489b96eeaec3e2a8fd0c4eef338c8e208da2a27be8d",
+      "overview_png_sha256": "17da1083b3cee1cae6314f07d4ac4af02fab6910a082225dbd93a8a3445583e5",
       "layout_warnings": []
     },
     {
@@ -851,7 +851,7 @@
           ]
         }
       ],
-      "overview_png_sha256": "f02827dd9708779ffbb4fa4b291b1ff74ebad31057ee1c36170462427b0cba3d",
+      "overview_png_sha256": "f22b9676e108174733450817930cdf403810bf34799da3478c639380d33ba7ce",
       "layout_warnings": []
     },
     {
@@ -868,7 +868,7 @@
           ]
         }
       ],
-      "overview_png_sha256": "6c8255b1e8828143f16c7cd8fb95cef0b4c81a9634c755734a685b65c0d88583",
+      "overview_png_sha256": "3b149f350b013ca98b10b251497d20b852b421f527671cdc1a3504324b178b0e",
       "layout_warnings": []
     },
     {
@@ -885,7 +885,7 @@
           ]
         }
       ],
-      "overview_png_sha256": "55c5800626414554abed2bf62399ef4fc73601b3801f42cd3c20d579d7b479a8",
+      "overview_png_sha256": "864bf2994723316f7069112517b3ef886f01c7b636620d4a0fc29380a920a73d",
       "layout_warnings": []
     },
     {
@@ -902,7 +902,7 @@
           ]
         }
       ],
-      "overview_png_sha256": "1b133542b3bf28a021359e4d1dd45dcea9a13b0fc4072db7ed7bf7d2f20e3e96",
+      "overview_png_sha256": "37bb563eb3d5c4157eb71e1d098b3a6497f280a63a5083039a50e683d0ad5b92",
       "layout_warnings": []
     },
     {

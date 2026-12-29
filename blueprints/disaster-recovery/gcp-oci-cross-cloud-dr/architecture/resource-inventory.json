@@ -324,7 +324,7 @@
         "node_id": "n79",
         "source_symbol": "backup",
         "provider_icon": null,
-        "oci_icon": "OCI Object Storage"
+        "oci_icon": "OCI Object Storage Buckets"
       }
     },
     {
@@ -835,7 +835,7 @@
     {
       "path": "blueprints/disaster-recovery/gcp-oci-cross-cloud-dr/gcp/infrastructure.tf",
       "revision": "working-tree",
-      "sha256": "409316a47dd457ca40c2ecb6eab4a73bbf4b2228fdb102ecb3fb57966accf5db"
+      "sha256": "fcc9df30d3114330eec092fd8dc46fa5e22bde10fea9d9405608b7ed79318628"
     },
     {
       "path": "modules/networking/gcp-private-network/main.tf",
@@ -870,7 +870,7 @@
     {
       "path": "blueprints/disaster-recovery/gcp-oci-cross-cloud-dr/gcp/variables.tf",
       "revision": "working-tree",
-      "sha256": "5a41c851ea286b4902cd7ac051898558cbe8794829677957b050b3179c9231c1"
+      "sha256": "898c4075e0b680a2a3cfdd9c1dde5de88240232870c53157c895cf2dfb4de5e3"
     },
     {
       "path": "blueprints/disaster-recovery/gcp-oci-cross-cloud-dr/gcp/versions.tf",

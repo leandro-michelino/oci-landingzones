@@ -4,3 +4,6 @@ name = "mysql-oci-dr"
 enabled = false
 enable_workload = false
 costs_approved = false
+
+# Example for a new 8.4-series deployment. Review an existing instance's upgrade plan separately.
+cloud_sql_database_version = "MYSQL_8_4"

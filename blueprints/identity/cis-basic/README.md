@@ -24,6 +24,11 @@ their next plan: omitting flags that were previously enabled by default can
 schedule group and policy deletion. Set both flags explicitly when retaining
 those resources.
 
+Validate MFA enrollment separately in the target identity domain. OCI applies
+an [SMS enrollment limit per phone number](https://docs.oracle.com/en-us/iaas/releasenotes/identity/sms-enrollment-rate-limits-per-phone-number.htm)
+independently of per-user enrollment and notification limits. Include this
+constraint when planning a bulk enrollment or break-glass exercise.
+
 ## When To Use This Deployment
 
 - Identity baseline is needed as a standalone task.
@@ -38,9 +43,9 @@ in the repo.
 
 | Kind | Name | Source Or Role |
 | --- | --- | --- |
-| Module | `groups` | `../../../modules/iam/groups` |
-| Module | `dynamic_groups` | `../../../modules/iam/dynamic-groups` |
-| Module | `policies` | `../../../modules/iam/policies` |
+| Module | `groups` | `modules/iam/groups @ v0.2.0` |
+| Module | `dynamic_groups` | `modules/iam/dynamic-groups @ v0.2.0` |
+| Module | `policies` | `modules/iam/policies @ v0.2.0` |
 
 Use `variables.tf` as the input contract, then keep real OCIDs, CIDRs, names, and enable flags in an ignored local `terraform.tfvars`.
 

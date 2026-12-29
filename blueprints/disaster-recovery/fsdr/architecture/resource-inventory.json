@@ -25,7 +25,7 @@
         "node_id": "n4",
         "source_symbol": "primary_dr_logs",
         "provider_icon": null,
-        "oci_icon": "OCI Object Storage"
+        "oci_icon": "OCI Object Storage Buckets"
       }
     },
     {
@@ -43,10 +43,10 @@
       "diagram": {
         "file": "oci-resources.drawio",
         "page_name": "OCI resources",
-        "node_id": "n14",
+        "node_id": "n15",
         "source_symbol": "standby_dr_logs",
         "provider_icon": null,
-        "oci_icon": "OCI Object Storage"
+        "oci_icon": "OCI Object Storage Buckets"
       }
     },
     {
@@ -64,7 +64,7 @@
       "diagram": {
         "file": "oci-resources.drawio",
         "page_name": "OCI resources",
-        "node_id": "n24",
+        "node_id": "n26",
         "source_symbol": "primary",
         "provider_icon": null,
         "oci_icon": "Fullstack Disaster Recovery"
@@ -85,7 +85,7 @@
       "diagram": {
         "file": "oci-resources.drawio",
         "page_name": "OCI resources",
-        "node_id": "n38",
+        "node_id": "n40",
         "source_symbol": "standby",
         "provider_icon": null,
         "oci_icon": "Fullstack Disaster Recovery"
@@ -106,7 +106,7 @@
       "diagram": {
         "file": "oci-resources.drawio",
         "page_name": "OCI resources",
-        "node_id": "n52",
+        "node_id": "n54",
         "source_symbol": "standby",
         "provider_icon": null,
         "oci_icon": "Fullstack Disaster Recovery"

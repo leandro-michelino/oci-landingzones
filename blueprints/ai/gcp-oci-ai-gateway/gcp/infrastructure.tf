@@ -30,7 +30,7 @@ resource "google_cloud_run_v2_service" "adapter" {
   name                = var.name
   location            = var.region
   ingress             = "INGRESS_TRAFFIC_INTERNAL_ONLY"
-  deletion_protection = true
+  deletion_protection = var.enable_deletion_protection
   template {
     service_account = google_service_account.adapter[0].email
     scaling { max_instance_count = 2 }

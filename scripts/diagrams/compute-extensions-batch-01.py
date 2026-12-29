@@ -60,7 +60,8 @@ def mesh(title,index):
  d=header(title,index)
  r=d.group('region','OCI / optional cluster add-on and independent tracing container',20,160,2460,900)
  cluster=d.icon('OCI Container Engine for Kubernetes',380,280,parent=r,size=75,label='Existing OKE cluster\ncluster_id=null / not created',label_pos='top')
- addon=d.box('OKE add-on definition / enable_service_mesh_addon=false\naddon_name=ServiceMesh / addon_version=null\noverride_existing=false / remove resources on delete=false\naddon_configurations=[] / operator supplied key/value entries',850,180,1450,200,parent=r)
+ addon=d.box('OKE add-on definition / enable_service_mesh_addon=false\naddon_name=ServiceMesh (legacy; Oracle service ended May 31, 2025) / addon_version=null\noverride_existing=false / remove resources on delete=false\naddon_configurations=[] / operator supplied key/value entries',850,180,1450,200,parent=r)
+ d.icon('Service Mesh',1330,100,parent=addon,size=64)
  d.connect(addon,cluster,kind='plain',label='cluster_id',straight=True)
  apm=d.icon('Application Performance Monitoring',380,680,parent=r,size=70,label='Optional APM domain / enable_apm_domain=false\nis_free_tier=true',label_pos='top')
  return d

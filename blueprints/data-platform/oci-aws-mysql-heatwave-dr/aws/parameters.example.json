@@ -28,8 +28,16 @@
     "ParameterValue": "appdr"
   },
   {
+    "ParameterKey": "DbEngineVersion",
+    "ParameterValue": "8.4"
+  },
+  {
     "ParameterKey": "DbInstanceClass",
     "ParameterValue": "db.t4g.micro"
+  },
+  {
+    "ParameterKey": "DbPerformanceInsightsEnabled",
+    "ParameterValue": "false"
   },
   {
     "ParameterKey": "DbAllocatedStorage",

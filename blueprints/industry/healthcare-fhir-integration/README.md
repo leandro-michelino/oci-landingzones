@@ -56,11 +56,23 @@ only OSN HTTPS egress is granted to that NSG, with no inbound listener by defaul
 Oracle lists Queue API in its [SGW-supported services](https://www.oracle.com/cloud/networking/private-service-access/service-gateway-and-psa-supported-services/);
 verify the selected regional endpoint and actual private access before acceptance.
 
+If the workers require ordered delivery, use a separately designed and owned
+[FIFO queue](https://docs.oracle.com/en-us/iaas/Content/queue/fifo-queues.htm).
+Define channel keys, deduplication and idempotent consumption, then replay a
+fixture before switching producers. A queue's type is chosen at creation. The
+existing queue in this blueprint uses the service's standard creation path.
+
 ## Existing Hospital Systems And Data Project
 
 Supply an approved FHIR server URL and its private prefixes. It may be hosted in
 the hospital, an approved existing project or another separately designed cloud
 foundation. No unknown external-cloud resources are inferred from a URL.
+
+If the backend uses [OCI Device Data FHIR Service](https://docs.oracle.com/en-us/iaas/releasenotes/device-data-fhir/conditional-updates-collection-bundles.htm),
+review its current CapabilityStatement for conditional updates, collection
+bundles and validation. Expose only the approved interactions through explicit
+gateway routes and backend authorization. The blueprint's existing allowlist
+covers instance writes and selected collection interactions.
 
 The companion patient-data project provides an application/data foundation, but
 it does not install a FHIR server or establish database compatibility for a chosen

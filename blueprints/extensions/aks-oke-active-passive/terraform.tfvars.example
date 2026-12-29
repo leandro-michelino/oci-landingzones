@@ -45,7 +45,7 @@ oke_service_lb_allowed_cidr = "0.0.0.0/0"
 # oke_endpoint_subnet_id = "ocid1.subnet.oc1..example"
 # Keep OKE and AKS on the latest common supported minor version for this pattern.
 # The intended baseline is 1.36 where both providers and regions support it.
-# oke_kubernetes_version = "v1.36.0"
+# oke_kubernetes_version = "v1.36.6"
 # oke_node_subnet_ids    = ["ocid1.subnet.oc1..example"]
 
 # AKS is referenced as existing secondary cluster in this blueprint variant.

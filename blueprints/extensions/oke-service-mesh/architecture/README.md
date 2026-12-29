@@ -4,14 +4,18 @@ This is the deployment architecture for `blueprints/extensions/oke-service-mesh`
 
 ## Deployment Purpose
 
-Deploys the OKE service mesh add-on shell with optional APM domain for distributed tracing hand-off.
+Retains the historical OKE add-on definition for deployments already managed by this blueprint and
+provides an optional APM domain for distributed tracing. OCI Service Mesh
+reached end of life on May 31, 2025. Keep the historical `ServiceMesh` add-on
+disabled for new deployments and manage a supported mesh separately.
+[OCI Service Mesh lifecycle](https://docs.oracle.com/en-us/iaas/Content/ContEng/Tasks/contengservice-mesh-intro-topic.htm)
 
 ## Architecture At A Glance
 
 | Item | Details |
 |---|---|
 | Boundary | `blueprints/extensions/oke-service-mesh` owns this deployment folder and its Terraform + Ansible runners. |
-| Purpose | Deploys the OKE service mesh add-on shell with optional APM domain for distributed tracing hand-off. |
+| Purpose | Optional APM domain for independently managed mesh telemetry. The historical add-on definition remains available for existing deployments. |
 | Terraform components | `oci_containerengine_addon.service_mesh`, `oci_apm_apm_domain.tracing` |
 | Primary architecture view | The Architecture diagram below shows the OCI components, dependency order, and traffic or control flow for this exact deployment. |
 

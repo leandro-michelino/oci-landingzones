@@ -30,3 +30,17 @@ run "private_enabled_branch" {
     error_message = "Enabled resources must retain private access, explicit destinations and deletion protection."
   }
 }
+
+run "allow_reviewed_teardown_preparation" {
+  command = plan
+  variables {
+    enabled                    = true
+    costs_approved             = true
+    enable_workload            = true
+    enable_deletion_protection = false
+  }
+  assert {
+    condition     = !google_container_cluster.standby[0].deletion_protection
+    error_message = "An explicit false value must clear Terraform deletion protection during teardown preparation."
+  }
+}

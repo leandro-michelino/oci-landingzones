@@ -31,3 +31,35 @@ run "private_enabled_branch" {
     error_message = "Enabled resources must retain private access, explicit destinations and deletion protection."
   }
 }
+
+run "disable_deletion_protection_before_removal" {
+  command = plan
+  variables {
+    enabled                        = true
+    costs_approved                 = true
+    enable_workload                = true
+    standby_image                  = "projects/debian-cloud/global/images/family/debian-12"
+    standby_vm_deletion_protection = false
+  }
+
+  assert {
+    condition     = length(google_compute_instance.standby) == 1 && !google_compute_instance.standby[0].deletion_protection
+    error_message = "The standby VM must stay enabled while Terraform clears deletion protection."
+  }
+}
+
+run "null_preserves_deletion_protection" {
+  command = plan
+  variables {
+    enabled                        = true
+    costs_approved                 = true
+    enable_workload                = true
+    standby_image                  = "projects/debian-cloud/global/images/family/debian-12"
+    standby_vm_deletion_protection = null
+  }
+
+  assert {
+    condition     = google_compute_instance.standby[0].deletion_protection
+    error_message = "An explicitly null input must preserve the default deletion protection."
+  }
+}

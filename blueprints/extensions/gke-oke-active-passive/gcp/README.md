@@ -8,4 +8,12 @@ Use `ansible/gcp-plan.yml`, `gcp-apply.yml` and `gcp-destroy.yml` from the paren
 
 All creation flags default false. Protected inputs, credentials and saved plans must remain out of Git. Deletion protection and non-empty versioned buckets require explicit reviewed removal and data handling before teardown; do not force-destroy backups.
 
+## Approved Teardown
+
+The GKE cluster has Terraform deletion protection enabled by default.
+Keep the current workload and foundation flags enabled while you review and
+apply `enable_deletion_protection = false` in this root. Verify that the change
+only clears protection. Review the destroy plan and use the guarded
+`gcp-destroy.yml` runner in a separate step. Restore `true` if teardown is canceled.
+
 Local schema/mocked checks are configuration evidence only. No Google API discovery, deployment, workload execution, connectivity, replication or recovery test has been run.

@@ -1,7 +1,7 @@
 """Provider icons for the OCI skill builder. SVGs are embedded for offline export.
 
-Azure assets come from the installed draw.io azure2 library; AWS/GCP use native
-vendor stencils bundled in draw.io. Unmapped types retain explicit named boxes.
+Azure assets come from the draw.io azure2 library. AWS/GCP use bundled vendor
+stencils when available. Unmapped types retain explicit named boxes.
 """
 import base64
 from pathlib import Path
@@ -32,6 +32,9 @@ AZURE={
  'Microsoft.App/managedEnvironments':'Container_App_Environments',
  'Microsoft.OperationalInsights/workspaces':'Log_Analytics_Workspaces',
 }
+# The AWS package has an exact Direct Connect gateway glyph that is absent from aws4.
+SVG_FILES={typ:ASSETS/'azure'/(name+'.svg') for typ,name in AZURE.items()}
+SVG_FILES['aws_dx_gateway']=ASSETS/'aws'/'Res_AWS-Direct-Connect_Gateway_48.svg'
 AWS={
  'AWS::DirectConnect::Connection':('direct_connect','#8C4FFF'),
  'AWS::EKS::Cluster':('eks','#ED7100'),
@@ -67,7 +70,7 @@ GCP={
  'google_sql_database_instance':'cloud_sql',
  'google_container_cluster':'container_engine',
  'google_compute_router_nat':'cloud_nat',
- 'google_compute_ha_vpn_gateway':'cloud_vpn',
+ 'google_compute_ha_vpn_gateway':'vpn_gateway',
  'google_compute_interconnect_attachment':'partner_interconnect',
  'google_compute_firewall':'cloud_firewall_rules',
  'google_compute_instance':'compute_engine',
@@ -86,7 +89,20 @@ VMWARE = {
 }
 
 def available(typ):
- return typ in AZURE or typ in AWS or typ in GCP or typ in VMWARE
+ return typ in SVG_FILES or typ in AWS or typ in GCP or typ in VMWARE
+
+
+def glyph_style(typ):
+ """Return the exact style used for the mapped provider glyph."""
+ if typ in SVG_FILES:
+  svg=base64.b64encode(SVG_FILES[typ].read_bytes()).decode('ascii')
+  return 'shape=image;imageAspect=1;aspect=fixed;image=data:image/svg+xml,'+svg+';'
+ if typ in AWS:
+  shape,color=AWS[typ]
+  return f'shape=mxgraph.aws4.{shape};fillColor={color};strokeColor=none;'
+ if typ in VMWARE:
+  return f'shape=mxgraph.vvd.{VMWARE[typ]};fillColor=#FFFFFF;strokeColor=#555555;strokeWidth=1.5;'
+ return f'shape=mxgraph.gcp2.{GCP[typ]};fillColor=#4285F4;strokeColor=none;'
 
 
 def icon(d,typ,cx,cy,parent=None,size=48,label='',label_pos='bottom'):
@@ -94,17 +110,7 @@ def icon(d,typ,cx,cy,parent=None,size=48,label='',label_pos='bottom'):
  if not available(typ): return None
  ident=d._id(); st=ICON_WRAP+LABEL_POS.get(label_pos,'')
  d._vertex(ident,_htmltext(label),st,cx-size/2,cy-size/2,size,size,d._pid(parent))
- if typ in AZURE:
-  svg=(ASSETS/'azure'/(AZURE[typ]+'.svg')).read_bytes()
-  style='shape=image;imageAspect=1;aspect=fixed;image=data:image/svg+xml,'+base64.b64encode(svg).decode()+';'
- elif typ in AWS:
-  shape,color=AWS[typ]
-  style=f'shape=mxgraph.aws4.{shape};fillColor={color};strokeColor=none;'
- elif typ in VMWARE:
-  style=f'shape=mxgraph.vvd.{VMWARE[typ]};fillColor=#FFFFFF;strokeColor=#555555;strokeWidth=1.5;'
- else:
-  style=f'shape=mxgraph.gcp2.{GCP[typ]};fillColor=#4285F4;strokeColor=none;'
- d._vertex(d._id(),'',style,0,0,size,size,ident,' connectable="0"')
+ d._vertex(d._id(),'',glyph_style(typ),0,0,size,size,ident,' connectable="0"')
  node=Node(d,ident,'icon',cx-size/2,cy-size/2,size,size,parent,label=label,name=typ)
  node.border=False;node.label_pos=label_pos;d.nodes.append(node)
  return node

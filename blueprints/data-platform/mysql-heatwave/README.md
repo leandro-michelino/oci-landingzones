@@ -135,6 +135,14 @@ architecture/README.md
 
 ## Review Before Apply
 
+- Check the selected MySQL release and maintenance schedule against Oracle's
+  [November 2026 critical patch update](https://docs.oracle.com/en-us/iaas/releasenotes/mysql-database/heatwave-261001-9741-84131.htm).
+  For releases `26.10.0`, `9.7.4` and `8.4.13`, new systems include the matching
+  patch and existing systems receive it during maintenance. Verify the version
+  and patch on the actual DB system before a cutover.
+- If an operator enables [Log Analytics export for DB systems with read replicas](https://docs.oracle.com/en-us/iaas/releasenotes/mysql-database/heatwave-logs-oci-loganalytics-read-replica.htm),
+  include the `MySQL OpenTelemetry Logs` source in error, general and slow-query
+  searches. Configure recommended alarms and charts in the service as needed.
 - Confirm the target region supports the selected MySQL shape and HeatWave shape.
 - Confirm the executing OCI principal has MySQL, networking, Object Storage, and IAM policy permissions required by the enabled resources.
 - Confirm private subnet, NSGs, optional created network CIDRs, and app access paths.

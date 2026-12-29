@@ -54,7 +54,7 @@ in the repo.
 | Kind | Name | Source Or Role |
 | --- | --- | --- |
 | Module | `network` | `blueprints/networking/hub-spoke-with-drg-and-three-tier-vcns @ d7938f4baef1aa512fc8dcee99a545ec17e0dab2` |
-| Module | `network_firewall` | `modules/networking/net-firewall @ v0.2.0` |
+| Module | `network_firewall` | `modules/networking/net-firewall @ 2369fef3285b79670b842a5072a6bebf38c4796d` |
 
 Use `variables.tf` as the input contract, then keep real OCIDs, CIDRs, names, and enable flags in an ignored local `terraform.tfvars`.
 
@@ -110,6 +110,18 @@ real OCIDs, CIDRs, names, recipients, and enable flags.
 | Input | What To Decide |
 | --- | --- |
 | `enable_network_firewall` | Create OCI Network Firewall resources. Keep false for cheap topology-only smoke tests. |
+
+### Advanced URL Filtering
+
+OCI introduced URL filtering profiles on December 22, 2026, initially in
+Toronto, Chicago, and Frankfurt. To use one here, create the profile in an
+externally managed policy, attach it to a security rule in that policy, and
+provide its **policy OCID** as `network_firewall_policy_id`. Verify regional
+availability before deploying. Configure logging separately. For HTTPS path
+matching, configure decryption in the external policy. Without decryption,
+OCI uses the TLS SNI hostname on a best-effort basis.
+[Oracle release note](https://docs.oracle.com/en-us/iaas/releasenotes/network-firewall/advanced-url-filtering.htm) ·
+[Oracle URL filtering configuration](https://docs.oracle.com/en-us/iaas/Content/network-firewall/creating-lists.htm)
 
 ## Outputs And Hand-Off
 

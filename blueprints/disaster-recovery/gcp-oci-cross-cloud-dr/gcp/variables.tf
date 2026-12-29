@@ -65,3 +65,10 @@ variable "standby_image" {
   type        = string
   default     = null
 }
+
+variable "standby_vm_deletion_protection" {
+  description = "Protect the standby VM from deletion. Set to false and apply while the VM is still enabled before a reviewed teardown or replacement."
+  type        = bool
+  default     = true
+  nullable    = false
+}

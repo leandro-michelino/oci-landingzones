@@ -5,3 +5,6 @@ region = "sa-saopaulo-1"
 oci_config_profile = "DEFAULT"
 enable_oci = false
 costs_approved = false
+
+# Pair the OCI source release with the companion Cloud SQL major version.
+mysql_version = "8.4.13"

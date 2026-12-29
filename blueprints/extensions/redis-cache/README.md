@@ -39,10 +39,19 @@ hooks, and IAM policy scaffolding.
 | Input | What To Decide |
 | --- | --- |
 | `subnet_id`, `nsg_ids` | Which private app subnets may reach Redis. |
+| `software_version` | OCI Cache engine version. Use the service/API version for the selected engine and region. |
 | `node_count`, `node_memory_in_gbs` | Capacity and HA posture. |
 | `cluster_mode`, `shard_count` | Standalone cache or sharded cache. |
 | `oci_cache_config_set_id` | Whether to apply a customer config set. |
 | `alarms` | Memory pressure, evictions, connection saturation, and failover signals. |
+
+OCI Cache added [Valkey 9.2](https://docs.oracle.com/en-us/iaas/releasenotes/oci-cache/dec2026-valkey-9-2-support.htm)
+as the Console default for new clusters. When selecting it at creation, supply
+the corresponding API version for `software_version`. Upgrade existing Redis
+7.0 or Valkey 7.2 clusters through Valkey 8.1 first. OCI offers configurable
+database counts on Valkey 9.2 sharded clusters through a matching configuration
+set. Verify the client and configuration set before migrating. The Terraform
+default remains Redis 7.0.5.
 
 ## Deployment Order
 

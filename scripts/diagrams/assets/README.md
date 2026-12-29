@@ -7,8 +7,9 @@ use the respective provider's icon vocabulary from draw.io, as requested.
 - Azure SVGs in `azure/` preserve unmodified icon artwork from draw.io Desktop 32.6.1,
   `drawio/src/main/webapp/img/lib/azure2/`. They are embedded into generated
   draw.io files as SVG data URLs so PNG export needs no remote image request.
-- AWS icons use the bundled `mxgraph.aws4` library. GCP mappings use
-  `mxgraph.gcp2`. `cloud-icons.py` records exact resource-to-icon mappings.
+- AWS icons use the bundled `mxgraph.aws4` library or an exact official AWS icon
+  embedded as SVG. GCP mappings use `mxgraph.gcp2`. `cloud-icons.py` records
+  the resource-to-icon mappings.
 - Provider names, marks and artwork remain the property of their respective
   owners. Icons identify architecture components; they do not imply endorsement.
 - An association, metadata contract or resource without a mapped icon remains
@@ -27,6 +28,11 @@ The GCP Partner Interconnect blueprint now declares Google Cloud resources.
 Its diagrams use the verified Cloud Network, Cloud Router, Partner Interconnect
 and Cloud Firewall Rules stencils. Named boxes retain unmapped subnet, router
 interface and peer types. No live GCP deployment is implied.
+
+The GCP hybrid backbone uses the `mxgraph.gcp2.vpn_gateway` stencil for its HA VPN
+gateway. The AWS managed Interconnect blueprint embeds `Res_AWS-Direct-Connect_Gateway_48.svg`
+from the AWS Architecture Icons July 2026 package, in `Resource-Icons_07312026/Res_Networking-Content-Delivery/`.
+OCI bucket declarations use the toolkit's dedicated `OCI Object Storage Buckets` glyph.
 
 The Azure AI gateway additionally uses unmodified `Azure_OpenAI.svg` from
 `azure2/ai_machine_learning/` and `API_Management_Services.svg` from

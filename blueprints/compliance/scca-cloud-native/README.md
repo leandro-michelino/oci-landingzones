@@ -39,9 +39,9 @@ in the repo.
 
 | Kind | Name | Source Or Role |
 | --- | --- | --- |
-| Module | `core` | `../../../blueprints/core` |
-| Module | `network` | `../../../blueprints/networking/hub-spoke-with-hub-vcn-net-firewall` |
-| Module | `os_management` | `../../../modules/operations/os-management` |
+| Module | `core` | `blueprints/core @ fffa8dae83ef178236b3187dc4ba7b82ea2a5f84` |
+| Module | `network` | `blueprints/networking/hub-spoke-with-hub-vcn-net-firewall @ 7ed3eb9b344ce7ff5cc184975ec947d511fcdace` |
+| Module | `os_management` | `modules/operations/os-management @ v0.2.0` |
 
 Use `variables.tf` as the input contract, then keep real OCIDs, CIDRs, names, and enable flags in an ignored local `terraform.tfvars`.
 

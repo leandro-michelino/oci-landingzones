@@ -151,7 +151,7 @@
         "node_id": "n60",
         "source_symbol": "dr_evidence",
         "provider_icon": null,
-        "oci_icon": "OCI Object Storage"
+        "oci_icon": "OCI Object Storage Buckets"
       }
     },
     {
@@ -169,7 +169,7 @@
       "diagram": {
         "file": "oci-resources.drawio",
         "page_name": "OCI resources",
-        "node_id": "n70",
+        "node_id": "n71",
         "source_symbol": "dr_alert",
         "provider_icon": null,
         "oci_icon": "Notifications"

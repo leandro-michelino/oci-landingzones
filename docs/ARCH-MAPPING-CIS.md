@@ -1,8 +1,9 @@
 # CIS OCI Benchmark Mapping
 
-This document maps target landing zone capabilities to CIS OCI Benchmark
-requirements. The mapping starts as an delivery guide and should become a
-traceability record as modules are added.
+This table is a historical design map for the repository. The section numbers
+serve as legacy identifiers. For an assessment, map each implemented control
+to the current [CIS OCI Foundations Benchmark](https://www.cisecurity.org/benchmark/Oracle_Cloud)
+and record tenancy evidence and exceptions for the selected level.
 
 The generic landing zone blueprints do not enable CIS behavior by default. Use
 the dedicated CIS landing zone folders when a CIS profile is required:

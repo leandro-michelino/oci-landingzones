@@ -258,6 +258,11 @@ blueprint.
 
 ## Review Before Apply
 
+For OCI on-demand models using [smart model routing](https://docs.oracle.com/en-us/iaas/releasenotes/generative-ai/smart-model-router-preferred-regions.htm),
+configure permitted OCI inference regions at the trusted backend through a
+routing profile or request allowlist. Check that fallback respects the workload's
+approved data locations across both providers before enabling it.
+
 - Confirm connectivity mode and corresponding circuit values are intentional.
 - Confirm OCI and Azure backend endpoints are real and reachable.
 - Confirm route policies for region, cost, and data residency map to intended providers.

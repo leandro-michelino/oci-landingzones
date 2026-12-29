@@ -189,6 +189,11 @@ architecture/README.md
 
 ## Review Before Apply
 
+For databases used with Select AI, the service now accepts [Select AI Guardrails](https://docs.oracle.com/en-us/iaas/releasenotes/autonomous-database-serverless/2026-12-selectai-guardrails.htm)
+with OCI Generative AI or AWS Bedrock in detect or enforce mode. The database
+application owner configures and tests the policies and credentials separately
+from this database infrastructure.
+
 - Confirm admin password handling uses a secure variable source.
 - Confirm `license_model` matches approved Oracle Database licensing rights.
 - Confirm private endpoint subnet, NSGs, KMS key, workload type, and storage sizing.

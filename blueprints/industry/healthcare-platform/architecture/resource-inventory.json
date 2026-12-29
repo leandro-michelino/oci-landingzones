@@ -423,7 +423,7 @@
         "node_id": "n4",
         "source_symbol": "documents",
         "provider_icon": null,
-        "oci_icon": "OCI Object Storage"
+        "oci_icon": "OCI Object Storage Buckets"
       }
     },
     {
@@ -441,7 +441,7 @@
       "diagram": {
         "file": "oci-resources-02.drawio",
         "page_name": "OCI resources 2",
-        "node_id": "n14",
+        "node_id": "n15",
         "source_symbol": "network",
         "provider_icon": null,
         "oci_icon": "Logging"
@@ -462,7 +462,7 @@
       "diagram": {
         "file": "oci-resources-02.drawio",
         "page_name": "OCI resources 2",
-        "node_id": "n36",
+        "node_id": "n37",
         "source_symbol": "flow",
         "provider_icon": null,
         "oci_icon": "Logging"
