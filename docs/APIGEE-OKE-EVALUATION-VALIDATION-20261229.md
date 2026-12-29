@@ -74,6 +74,9 @@ request credentials, private keys, and provider resource identifiers.
   group, global IPv4 address, subnet, and VPC. The Evaluation instance and
   organization were deleted. The organization was absent in both a direct
   API read and the organization inventory.
+- The project administrator's Google Cloud CLI output confirmed removal
+  of the three temporary project IAM bindings and deletion of the lab
+  service account.
 
 See the [lab runbook](multicloud/OKE-HELLO-API-LAB.md) and the
 [Evaluation edge Terraform root](../blueprints/extensions/apigee-oke-api/evaluation-edge/).
